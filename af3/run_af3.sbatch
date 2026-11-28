@@ -69,6 +69,8 @@ if [ "$MODE" != data ]; then
   # newer GPUs use the Dockerfile default.
   if [[ "$CAP" == 7.* ]]; then
     export XLA_FLAGS="${XLA_FLAGS:---xla_disable_hlo_passes=custom-kernel-fusion-rewriter}"
+    # run_alphafold.py refuses Triton flash attention on 7.x GPUs (V100, RTX 20xx)
+    FLAGS+=(--flash_attention_implementation=xla)
   else
     export XLA_FLAGS="${XLA_FLAGS:---xla_gpu_enable_triton_gemm=false}"
   fi
