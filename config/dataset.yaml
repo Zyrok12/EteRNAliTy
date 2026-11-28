@@ -20,14 +20,17 @@ reference:
   apply_quality_filters: false  # brief: "all RNA chains released before the cutoff"
   length_min: 10
 
+similarity:
+  contexts: [rna_monomer, rna_homomer]   # MVP targets; add protein_rna etc. for the stretch goal
+
 seeds: [1, 2, 3]               # shared with the Boltz-2 / Chai-1 runners
 rfam_release: "15.1"
 
-# Heavy data lives here, never in the Dropbox project folder. RNA_CACHE env var overrides.
-cache_dir: "C:/Users/ipery/rna_cache"
+# Heavy data lives here (outside the repo). ~ = your home folder. RNA_CACHE env var overrides.
+cache_dir: "~/rna_cache"
 
 tools:
-  use_wsl: true          # on Windows, run tools inside WSL Ubuntu; set false on the cluster
+  use_wsl: true          # only used on Windows (tools run inside WSL Ubuntu); ignored on Linux
   wsl_prefix: ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc"]
   mmseqs: "mmseqs"
   cmscan: "cmscan"

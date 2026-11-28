@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import platform
 import shlex
+import shutil
 import subprocess
 from pathlib import Path, PurePath, PureWindowsPath
 
@@ -46,11 +47,10 @@ def run_tool(cfg: dict, name: str, args: list, **kw) -> subprocess.CompletedProc
 
 def tool_available(cfg: dict, name: str) -> bool:
     exe = cfg["tools"].get(name, name)
+    if not wsl_enabled(cfg):
+        return shutil.which(exe) is not None
     try:
-        if wsl_enabled(cfg):
-            cmd = list(cfg["tools"]["wsl_prefix"]) + [f"command -v {shlex.quote(exe)}"]
-        else:
-            cmd = ["bash", "-lc", f"command -v {shlex.quote(exe)}"]
+        cmd = list(cfg["tools"]["wsl_prefix"]) + [f"command -v {shlex.quote(exe)}"]
         return subprocess.run(cmd, capture_output=True, timeout=60).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False

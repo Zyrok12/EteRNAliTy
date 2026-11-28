@@ -15,3 +15,16 @@ def test_cache_dir_env_override(monkeypatch, tmp_path):
     d = cache_dir(load_config())
     assert d == target
     assert d.is_dir()
+
+
+def test_cache_dir_expands_home(monkeypatch):
+    monkeypatch.delenv("RNA_CACHE", raising=False)
+    d = cache_dir({"cache_dir": "~/rnadata_test_cache_xyz"})
+    try:
+        assert d == Path.home() / "rnadata_test_cache_xyz" and d.is_dir()
+    finally:
+        d.rmdir()
+
+
+def test_default_cache_dir_is_portable():
+    assert load_config()["cache_dir"].startswith("~")

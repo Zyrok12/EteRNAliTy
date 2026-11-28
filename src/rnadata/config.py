@@ -30,6 +30,6 @@ def primary_cutoff(cfg: dict) -> date:
 
 def cache_dir(cfg: dict) -> Path:
     """Data cache outside Dropbox; RNA_CACHE overrides the config. Created if missing."""
-    d = Path(os.environ.get("RNA_CACHE") or cfg["cache_dir"])
+    d = Path(os.environ.get("RNA_CACHE") or cfg["cache_dir"]).expanduser()
     d.mkdir(parents=True, exist_ok=True)
     return d

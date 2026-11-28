@@ -43,6 +43,21 @@ def select_mvp(meta: pd.DataFrame) -> pd.DataFrame:
     return m.sort_values(["length", "pdb_id"]).reset_index(drop=True)
 
 
+def write_af3_inputs(mvp: pd.DataFrame, cfg: dict, root: Path) -> None:
+    """AF3 JSONs for both conditions plus a length-sorted order.txt, in <root>/af3_inputs/."""
+    if "length" in mvp.columns:
+        mvp = mvp.sort_values(["length", "pdb_id"])
+    for cond, msa in (("single_seq", False), ("msa", True)):
+        d = root / "af3_inputs" / cond
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.glob("*.json"):   # targets dropped since the last export must not be run
+            old.unlink()
+        for r in mvp.to_dict("records"):
+            (d / f"{target_id(r)}.json").write_text(json.dumps(af3_input(r, cfg["seeds"], msa)))
+        (d / "order.txt").write_text("".join(f"{target_id(r)}.json\n" for r in mvp.to_dict("records")),
+                                     newline="\n")
+
+
 def _versions() -> dict:
     import gemmi, requests  # noqa: E401
     return {"rnadata": __version__, "python": platform.python_version(), "gemmi": gemmi.__version__,
@@ -77,16 +92,7 @@ def write_outputs(meta: pd.DataFrame, excl: pd.DataFrame, flow: list[tuple], cfg
             if r["structure_path"] and src.is_file():
                 shutil.copyfile(src, nat / f"{target_id(r)}.pdb.gz")
 
-    for cond, msa in (("single_seq", False), ("msa", True)):
-        d = root / "af3_inputs" / cond
-        d.mkdir(parents=True, exist_ok=True)
-        for old in d.glob("*.json"):   # targets dropped since the last export must not be run
-            old.unlink()
-        for r in mvp.to_dict("records"):
-            (d / f"{target_id(r)}.json").write_text(json.dumps(af3_input(r, cfg["seeds"], msa)))
-        # length-sorted list for chunking jobs (af3/README.md)
-        (d / "order.txt").write_text("".join(f"{target_id(r)}.json\n" for r in mvp.to_dict("records")),
-                                     newline="\n")
+    write_af3_inputs(mvp, cfg, root)
 
     cand = root / CANDIDATES_NAME
     query_info = {}

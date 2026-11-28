@@ -151,9 +151,18 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("run_dir", type=Path)
     c.add_argument("--condition", required=True, choices=["single_seq", "msa"])
     c.add_argument("--predictions", type=Path, default=None)
+    i = sub.add_parser("af3-inputs", help="write AF3 input JSONs from a targets table (no cache needed)")
+    i.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
+    i.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    if a.cmd == "run":
+    if a.cmd == "af3-inputs":
+        from .export import write_af3_inputs
+        cfg = load_config(a.config)
+        targets = read_table(a.targets)
+        write_af3_inputs(targets, cfg, cache_dir(cfg))
+        print(f"{len(targets)} targets -> {cache_dir(cfg) / 'af3_inputs'}")
+    elif a.cmd == "run":
         run(parse_stages(a.stages), a.limit, a.workers, a.results, a.config,
             splits=a.splits.split(",") if a.splits else None)
     else:

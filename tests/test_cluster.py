@@ -52,3 +52,19 @@ def test_choose_representatives():
     ])
     reps = choose_representatives(df)
     assert list(df.loc[reps, "pdb_id"]) == ["B", "D", "E"]
+
+
+def test_tool_available_native_uses_path(monkeypatch):
+    import rnadata.tools as tools
+    monkeypatch.setattr(tools.platform, "system", lambda: "Linux")
+    cfg = {"tools": {"use_wsl": True, "python": "python", "nope": "no-such-tool-xyz"}}
+    assert tools.tool_available(cfg, "python") is True
+    assert tools.tool_available(cfg, "nope") is False
+
+
+def test_rfam_only_for_target_splits():
+    from rnadata.cluster import rfam_sequences
+    df = pd.DataFrame({"seqres_seq": ["AAA", "CCC", "GGG", "AAA"],
+                       "split": ["test", "reference", "grey", "reference"]})
+    useqs = {"s1": "AAA", "s2": "CCC", "s3": "GGG"}
+    assert rfam_sequences(df, useqs) == {"s1": "AAA", "s3": "GGG"}

@@ -70,11 +70,18 @@ def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: 
     return parse_m8_max_identity(m8, {k: len(v) for k, v in qrec.items()})
 
 
+def similarity_queries(df: pd.DataFrame, cfg: dict) -> pd.Series:
+    """Targets that get a max_seqid / max_tm: representatives of test/grey in the configured contexts."""
+    contexts = cfg.get("similarity", {}).get("contexts", ["rna_monomer", "rna_homomer"])
+    return (df["is_rep"].astype(bool) & df["split"].isin(["test", "grey"])
+            & df["context"].isin(contexts))
+
+
 def run_similarity(df: pd.DataFrame, cfg: dict, workers: int = 8) -> pd.DataFrame:
     root = cache_dir(cfg)
     work = root / "work" / "similarity"
     work.mkdir(parents=True, exist_ok=True)
-    is_q = df["is_rep"].astype(bool) & df["split"].isin(["test", "grey"])
+    is_q = similarity_queries(df, cfg)
     queries, refs = df[is_q], df[df["split"] == "reference"]
     ident = _seq_similarity(cfg, queries, refs, work)
 

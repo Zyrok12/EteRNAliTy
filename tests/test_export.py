@@ -76,3 +76,14 @@ def test_write_outputs(tmp_path, monkeypatch):
     # a re-export with fewer targets removes stale AF3 inputs
     write_outputs(_meta().iloc[1:], excl, flow, load_config(), results_dir=res)
     assert not (tmp_path / "cache" / "af3_inputs" / "single_seq" / "T1_A.json").exists()
+
+
+def test_af3_inputs_from_targets_table(tmp_path, monkeypatch):
+    from rnadata.cli import main
+    monkeypatch.setenv("RNA_CACHE", str(tmp_path / "cache"))
+    tsv = tmp_path / "targets_mvp.tsv"
+    _meta().iloc[:1].assign(length=9).to_csv(tsv, sep="\t", index=False)
+    main(["af3-inputs", "--targets", str(tsv)])
+    d = tmp_path / "cache" / "af3_inputs" / "single_seq"
+    assert (d / "order.txt").read_text() == "T1_A.json\n"
+    assert json.loads((d / "T1_A.json").read_text())["sequences"][0]["rna"]["unpairedMsa"] == ""
