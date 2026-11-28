@@ -1,0 +1,36 @@
+# Frozen protocol values for Brief 1 dataset curation (spec §3).
+# Any change after the protocol freeze goes into docs/protocol_changelog.md with its reason.
+
+cutoffs:                 # date semantics recorded per model; "verify" = check documentation before freeze
+  boltz2:    {date: 2023-06-01, semantics: release, source: "Boltz-2 report / model card"}
+  chai1:     {date: 2021-01-12, semantics: unknown, source: "Chai-1 technical report (brief: Jan 2021) - verify"}
+  af3:       {date: 2021-09-30, semantics: release, source: "AF3 paper - verify"}
+  protenix:  {date: null,       semantics: unknown, source: "depends on version - verify for the version run"}
+  openfold3: {date: null,       semantics: unknown, source: "depends on version - verify"}
+primary_cutoff: latest   # = max of known dates (2023-06-01 today)
+
+filters:
+  resolution_max: 4.0        # Å, resolution_combined[0]; entries without resolution (NMR) excluded
+  length_min: 20             # entity SEQRES length
+  length_max: 500
+  unknown_res_max_frac: 0.10 # N/X in canonical sequence
+  coverage_min: 0.70         # modelled residues (C4' present) / SEQRES length
+
+reference:
+  apply_quality_filters: false  # brief: "all RNA chains released before the cutoff"
+  length_min: 10
+
+seeds: [1, 2, 3]               # shared with the Boltz-2 / Chai-1 runners
+rfam_release: "15.1"
+
+# Heavy data lives here, never in the Dropbox project folder. RNA_CACHE env var overrides.
+cache_dir: "C:/Users/ipery/rna_cache"
+
+tools:
+  use_wsl: true          # on Windows, run tools inside WSL Ubuntu; set false on the cluster
+  wsl_prefix: ["wsl.exe", "-d", "Ubuntu", "--", "bash", "-lc"]
+  mmseqs: "mmseqs"
+  cmscan: "cmscan"
+  usalign: "USalign"
+  rfam_cm: "rfam/Rfam.cm"        # relative to cache_dir
+  rfam_clanin: "rfam/Rfam.clanin"

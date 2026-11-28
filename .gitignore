@@ -1,0 +1,54 @@
+# ---- Never share ----------------------------------------------------------
+# AlphaFold 3 weights: licence forbids sharing them, even with teammates
+af3*.bin
+af3*.bin.zst
+*.bin.zst
+af3_weights/
+# credentials and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# ---- Too big / rebuildable from the code ------------------------------------
+# data cache (RNA_CACHE): raw metadata, all cleaned chains, AF3 inputs
+rna_cache/
+# structure files anywhere, except the 118 MVP natives the team needs
+*.cif
+*.cif.gz
+*.pdb
+*.pdb.gz
+!results/natives/*.pdb.gz
+!tests/data/*.cif.gz
+# prediction outputs and container images (share summary tables instead)
+af3_out/
+predictions/
+*.sif
+*.tar.gz
+*.zst
+
+# ---- Python / tooling noise ----------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.ipynb_checkpoints/
+*.log
+!tests/data/*.log
+*.tmp
+.venv/
+venv/
+
+# ---- OS / editor / Dropbox --------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.dropbox
+.dropbox.attr
+.vscode/
+.idea/
+
+# ---- Local notes, not shared -----------------------------------------------
+*.md
+docs/*.html

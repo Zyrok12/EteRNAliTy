@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rnadata"
+version = "0.1.0"
+description = "Brief 1 dataset curation (RCSB streaming) and AlphaFold 3 run logging"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "gemmi>=0.6", "pandas>=2.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["network: needs internet access to RCSB (run with -m network)"]
+# --basetemp: Windows Store Python cannot create pytest's default temp dir
+addopts = "-m 'not network' --basetemp=.pytest_tmp -p no:cacheprovider"

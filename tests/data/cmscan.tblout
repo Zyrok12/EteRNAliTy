@@ -1,0 +1,5 @@
+#idx target name          accession query name           accession clan name mdl mdl from   mdl to seq from   seq to strand trunc pass   gc  bias  score   E-value inc olp anyidx afrct1 afrct2 winidx wfrct1 wfrct2 description of target
+#--- -------------------- --------- -------------------- --------- --------- --- -------- -------- -------- -------- ------ ----- ---- ---- ----- ------ --------- --- --- ------ ------ ------ ------ ------ ------ ---------------------
+1    tRNA                 RF00005   1EHZ_A               -         CL00001    cm        1       71        1       73      +    no    1 0.55   0.0   80.1   2.1e-18  !   ^       -      -      -      -      -      -  tRNA
+2    tRNA-Sec             RF01852   1EHZ_A               -         CL00001    cm        1       90        1       73      +    no    1 0.55   0.0   30.2   1.0e-05  !   =       1  0.900  0.900      "      "      "  Selenocysteine transfer RNA
+3    FMN                  RF00050   9XYZ_B               -         -          cm        1      140        3      140      +    no    1 0.50   0.1   95.0   4.0e-22  !   *       -      -      -      -      -      -  FMN riboswitch

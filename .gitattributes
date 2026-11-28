@@ -1,0 +1,5 @@
+# Keep Linux line endings so scripts run on MyDocker / the cluster even when edited on Windows
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.pdf binary

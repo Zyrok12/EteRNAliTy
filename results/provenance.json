@@ -1,0 +1,59 @@
+{
+  "exported": "2026-11-28T16:52:57+00:00",
+  "primary_cutoff": "2023-06-01",
+  "cutoffs": {
+    "boltz2": "2023-06-01",
+    "chai1": "2021-01-12",
+    "af3": "2021-09-30"
+  },
+  "filters": {
+    "resolution_max": 4.0,
+    "length_min": 20,
+    "length_max": 500,
+    "unknown_res_max_frac": 0.1,
+    "coverage_min": 0.7
+  },
+  "reference": {
+    "apply_quality_filters": false,
+    "length_min": 10
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "rfam_release": "15.1",
+  "counts": {
+    "metadata_rows": 4409,
+    "exclusions": 9527,
+    "mvp_targets": 118
+  },
+  "versions": {
+    "rnadata": "0.1.0",
+    "python": "3.11.9",
+    "gemmi": "0.7.5",
+    "pandas": "2.3.2",
+    "requests": "2.34.2"
+  },
+  "query": {
+    "query": {
+      "type": "terminal",
+      "service": "text",
+      "parameters": {
+        "attribute": "entity_poly.rcsb_entity_polymer_type",
+        "operator": "in",
+        "value": [
+          "RNA",
+          "NA-hybrid"
+        ]
+      }
+    },
+    "return_type": "polymer_entity",
+    "request_options": {
+      "return_all_hits": true,
+      "results_verbosity": "compact"
+    }
+  },
+  "query_timestamp": "2026-11-25T20:47:00+00:00",
+  "n_candidate_entities": 22446
+}

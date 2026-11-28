@@ -1,0 +1,156 @@
+{
+ "data": {
+  "entries": [
+   {
+    "rcsb_id": "1EHZ",
+    "struct": {
+     "title": "The crystal structure of yeast phenylalanine tRNA at 1.93 A resolution"
+    },
+    "rcsb_accession_info": {
+     "deposit_date": "2000-02-23T00:00:00Z",
+     "initial_release_date": "2000-10-02T00:00:00Z"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.93
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1,
+     "polymer_entity_count_RNA": 1,
+     "polymer_entity_count_DNA": 0,
+     "polymer_entity_count_protein": 0,
+     "polymer_entity_count_nucleic_acid_hybrid": 0
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "1"
+      },
+      "entity_poly": {
+       "rcsb_entity_polymer_type": "RNA",
+       "rcsb_sample_sequence_length": 76,
+       "pdbx_seq_one_letter_code": "GCGGAUUUA(2MG)CUCAG(H2U)(H2U)GGGAGAGC(M2G)CCAGA(OMC)U(OMG)AA(YYG)A(PSU)(5MC)UGGAG(7MG)UC(5MC)UGUG(5MU)(PSU)CG(1MA)UCCACAGAAUUCGCACCA",
+       "pdbx_seq_one_letter_code_can": "GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACAGAAUUCGCACCA",
+       "rcsb_non_std_monomers": [
+        "1MA",
+        "2MG",
+        "5MC",
+        "5MU",
+        "7MG",
+        "H2U",
+        "M2G",
+        "OMC",
+        "OMG",
+        "PSU",
+        "YYG"
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "scientific_name": "Saccharomyces cerevisiae"
+       }
+      ],
+      "polymer_entity_instances": [
+       {
+        "rcsb_polymer_entity_instance_container_identifiers": {
+         "asym_id": "A",
+         "auth_asym_id": "A"
+        }
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     },
+     {
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MN"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "8T2P",
+    "struct": {
+     "title": "5TU-t1 - heterodimeric triplet polymerase ribozyme"
+    },
+    "rcsb_accession_info": {
+     "deposit_date": "2023-06-06T00:00:00Z",
+     "initial_release_date": "2024-01-24T00:00:00Z"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      5.0
+     ],
+     "experimental_method": "EM",
+     "polymer_entity_count": 2,
+     "polymer_entity_count_RNA": 2,
+     "polymer_entity_count_DNA": 0,
+     "polymer_entity_count_protein": 0,
+     "polymer_entity_count_nucleic_acid_hybrid": 0
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "2"
+      },
+      "entity_poly": {
+       "rcsb_entity_polymer_type": "RNA",
+       "rcsb_sample_sequence_length": 152,
+       "pdbx_seq_one_letter_code": "GGAUCUUCUCGAUCUAACAAAAAAGACAAAUCUGCCACAAAGCUUGAGAGCAUCUUCGGAUGCAGAGGCGGCAGCCUUCGGUGGCGCGAUAGCGCCAACGUUCUCAACUAUGACACGCAAAACGCGUGCUCCGUUGAAUGGAGUUUAUCAUG",
+       "pdbx_seq_one_letter_code_can": "GGAUCUUCUCGAUCUAACAAAAAAGACAAAUCUGCCACAAAGCUUGAGAGCAUCUUCGGAUGCAGAGGCGGCAGCCUUCGGUGGCGCGAUAGCGCCAACGUUCUCAACUAUGACACGCAAAACGCGUGCUCCGUUGAAUGGAGUUUAUCAUG",
+       "rcsb_non_std_monomers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "scientific_name": "synthetic construct"
+       }
+      ],
+      "polymer_entity_instances": [
+       {
+        "rcsb_polymer_entity_instance_container_identifiers": {
+         "asym_id": "B",
+         "auth_asym_id": "B"
+        }
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "1"
+      },
+      "entity_poly": {
+       "rcsb_entity_polymer_type": "RNA",
+       "rcsb_sample_sequence_length": 135,
+       "pdbx_seq_one_letter_code": "GACCAAUCUGCCCUCAGAGCUCGAGAACAUCUUCGGAUGCAGAGGAGGCAGGCUUCGGUGGCGCGAUAGCGCCAACGUCCUCAACCUCCAAUGCAUCCCACCACAUGAUGAUGCCUGAAGAGCCUUGGUUUUUUG",
+       "pdbx_seq_one_letter_code_can": "GACCAAUCUGCCCUCAGAGCUCGAGAACAUCUUCGGAUGCAGAGGAGGCAGGCUUCGGUGGCGCGAUAGCGCCAACGUCCUCAACCUCCAAUGCAUCCCACCACAUGAUGAUGCCUGAAGAGCCUUGGUUUUUUG",
+       "rcsb_non_std_monomers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "scientific_name": "synthetic construct"
+       }
+      ],
+      "polymer_entity_instances": [
+       {
+        "rcsb_polymer_entity_instance_container_identifiers": {
+         "asym_id": "A",
+         "auth_asym_id": "A"
+        }
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": null
+   }
+  ]
+ }
+}
