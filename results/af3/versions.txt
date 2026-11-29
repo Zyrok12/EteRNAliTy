@@ -1,0 +1,2 @@
+af3_version=v3.0.5
+weights_sha256=df8bbf2621f17dd3ee21c2a921e84a50bc2b80cdc0c7971cb915c2826fee1f9b
