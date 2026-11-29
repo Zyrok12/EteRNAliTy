@@ -52,9 +52,25 @@ def _fast(cfg: dict) -> bool:
     return bool(cfg.get("similarity", {}).get("usalign_fast", False))
 
 
+def _ref_level(cfg: dict) -> str | None:
+    return cfg.get("similarity", {}).get("reference_cluster") or None
+
+
 def done_name(cfg: dict) -> str:
-    """Progress file per method, so exact and -fast scores are never mixed."""
-    return f"similarity_chunks_{'fast' if _fast(cfg) else 'exact'}.tsv"
+    """Progress file per method and reference set, so different settings are never mixed."""
+    level = _ref_level(cfg)
+    return f"similarity_chunks_{'fast' if _fast(cfg) else 'exact'}{'_' + level if level else ''}.tsv"
+
+
+def structure_references(refs: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """One reference chain per sequence cluster (best resolution, then coverage, then earliest)
+    for the US-align step. Chains >= 90% identical have near-identical structures, and the PDB
+    holds hundreds of copies of the same ribosomes, which dominate the alignment time."""
+    level = _ref_level(cfg)
+    if not level or level not in refs.columns:
+        return refs
+    from .cluster import choose_representatives
+    return refs[choose_representatives(refs.assign(clu100=refs[level])).values]
 
 
 def chunk_units(query_refs: dict[str, list[str]], size: int) -> list[tuple[str, int, list[str]]]:
@@ -138,7 +154,11 @@ def run_similarity(df: pd.DataFrame, cfg: dict, workers: int = 8) -> pd.DataFram
     work.mkdir(parents=True, exist_ok=True)
     is_q = similarity_queries(df, cfg)
     queries, refs = df[is_q], df[df["split"] == "reference"]
-    ident = _seq_similarity(cfg, queries, refs, work)
+    ident = _seq_similarity(cfg, queries, refs, work)   # sequence search: every reference chain
+    all_refs = len(refs)
+    refs = structure_references(refs, cfg)              # structure search: one per cluster
+    log.info("stage 7: %d of %d reference chains used for US-align (%s)",
+             len(refs), all_refs, _ref_level(cfg) or "all chains")
 
     # slim C3'-only copies of every chain involved (made once, reused by later sessions)
     c3 = work / "c3"

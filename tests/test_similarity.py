@@ -58,10 +58,26 @@ def test_usalign_args_and_done_file_follow_fast_setting(tmp_path):
     cfg["similarity"]["usalign_fast"] = True
     args = usalign_args(cfg, tmp_path / "q.pdb", tmp_path / "c3", tmp_path / "list.txt")
     assert "-fast" in args and args[args.index("-mol") + 1] == "RNA"
-    assert done_name(cfg) == "similarity_chunks_fast.tsv"
+    assert done_name(cfg) == "similarity_chunks_fast_clu90.tsv"
     cfg["similarity"]["usalign_fast"] = False
     assert "-fast" not in usalign_args(cfg, tmp_path / "q.pdb", tmp_path / "c3", tmp_path / "l.txt")
+    assert done_name(cfg) == "similarity_chunks_exact_clu90.tsv"
+    cfg["similarity"]["reference_cluster"] = None
     assert done_name(cfg) == "similarity_chunks_exact.tsv"
+
+
+def test_structure_references_one_per_cluster():
+    import pandas as pd
+    from rnadata.config import load_config
+    from rnadata.similarity import structure_references
+    refs = pd.DataFrame({"pdb_id": ["A", "B", "C", "D"], "clu90": ["k1", "k1", "k1", "k2"],
+                         "resolution": [3.0, 2.0, None, 2.5], "coverage": [1, 1, 1, 1],
+                         "deposit_date": ["2001", "2002", "2003", "2004"]})
+    cfg = load_config()
+    assert list(structure_references(refs, cfg)["pdb_id"]) == ["B", "D"]   # best resolution per cluster
+    cfg["similarity"]["reference_cluster"] = None
+    assert len(structure_references(refs, cfg)) == 4
+    assert len(structure_references(refs.drop(columns="clu90"), load_config())) == 4
 
 
 def test_chunk_units_split_each_target():
