@@ -1,6 +1,7 @@
 """Stage 8: the output contract for the team (spec §4.6) and AlphaFold 3 input JSONs."""
 from __future__ import annotations
 
+import gzip
 import json
 import platform
 import shutil
@@ -10,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import __version__
-from .config import cache_dir, model_cutoffs, primary_cutoff
+from .config import cache_dir, frozen_targets, model_cutoffs, primary_cutoff
 from .query import CANDIDATES_NAME
 
 MVP_CONTEXTS = {"rna_monomer", "rna_homomer"}
@@ -32,7 +33,16 @@ def af3_input(row, seeds: list[int], msa: bool = False) -> dict:
             "sequences": [{"rna": rna}], "dialect": "alphafold3", "version": 2}
 
 
-def select_mvp(meta: pd.DataFrame) -> pd.DataFrame:
+def select_mvp(meta: pd.DataFrame, frozen: list[str] | None = None) -> pd.DataFrame:
+    """MVP targets. With a frozen ID list, exactly those (clustering changes cannot add or drop
+    any); without one, one test chain per identical sequence in the RNA-only contexts."""
+    if frozen is not None:
+        key = meta["pdb_id"].astype(str) + "_" + meta["label_asym_id"].astype(str)
+        missing = sorted(set(frozen) - set(key))
+        if missing:
+            raise ValueError(f"{len(missing)} frozen MVP targets are not in the table: {missing[:10]}")
+        return meta[key.isin(frozen)].drop_duplicates(["pdb_id", "label_asym_id"]) \
+            .sort_values(["length", "pdb_id"]).reset_index(drop=True)
     m = meta[(meta["split"] == "test") & meta["context"].isin(MVP_CONTEXTS)]
     if "is_rep" in m.columns:
         m = m[m["is_rep"].astype(bool)]
@@ -64,6 +74,17 @@ def _versions() -> dict:
             "pandas": pd.__version__, "requests": requests.__version__}
 
 
+def _same_content(a: Path, b: Path) -> bool:
+    """True if b exists with the same (decompressed) content as a: a re-extracted chain differs
+    only in its gzip timestamp, and rewriting it would show as a change in git."""
+    if not b.exists():
+        return False
+    try:
+        return gzip.decompress(a.read_bytes()) == gzip.decompress(b.read_bytes())
+    except OSError:
+        return a.read_bytes() == b.read_bytes()
+
+
 def write_outputs(meta: pd.DataFrame, excl: pd.DataFrame, flow: list[tuple], cfg: dict,
                   results_dir: str | Path = "results", tool_versions: dict | None = None) -> None:
     res = Path(results_dir)
@@ -74,7 +95,7 @@ def write_outputs(meta: pd.DataFrame, excl: pd.DataFrame, flow: list[tuple], cfg
     pd.DataFrame(flow, columns=["stage", "rule", "n_remaining"]).to_csv(res / "flow_counts.tsv", **TSV)
     meta[meta["split"].isin(["test", "grey"])].to_csv(res / "targets_all.tsv", **TSV)
     meta[meta["split"] == "reference"].to_csv(res / "reference.tsv", **TSV)
-    mvp = select_mvp(meta)
+    mvp = select_mvp(meta, frozen_targets(cfg))
     mvp.to_csv(res / "targets_mvp.tsv", **TSV)
     with open(res / "targets_mvp.fasta", "w", encoding="utf-8", newline="\n") as fh:
         for r in mvp.to_dict("records"):
@@ -84,13 +105,15 @@ def write_outputs(meta: pd.DataFrame, excl: pd.DataFrame, flow: list[tuple], cfg
     # native structures of the MVP targets, small enough to share through git (results/natives)
     nat = res / "natives"
     nat.mkdir(exist_ok=True)
+    wanted = {f"{target_id(r)}.pdb.gz" for r in mvp.to_dict("records")}
     for old in nat.glob("*.pdb.gz"):
-        old.unlink()
+        if old.name not in wanted:
+            old.unlink()
     if "structure_path" in mvp.columns:
         for r in mvp.to_dict("records"):
-            src = root / str(r["structure_path"])
-            if r["structure_path"] and src.is_file():
-                shutil.copyfile(src, nat / f"{target_id(r)}.pdb.gz")
+            src, dst = root / str(r["structure_path"]), nat / f"{target_id(r)}.pdb.gz"
+            if r["structure_path"] and src.is_file() and not _same_content(src, dst):
+                shutil.copyfile(src, dst)
 
     write_af3_inputs(mvp, cfg, root)
 

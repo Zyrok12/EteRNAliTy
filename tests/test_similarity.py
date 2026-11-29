@@ -28,6 +28,9 @@ def test_similarity_queries_mvp_contexts_only():
                        "context": ["rna_monomer", "protein_rna", "rna_homomer", "rna_monomer",
                                    "rna_monomer"]})
     assert list(similarity_queries(df, load_config())) == [True, False, True, False, False]
+    # a frozen MVP target is scored even when another chain represents its cluster
+    df = df.assign(pdb_id=["X1", "X2", "X3", "22MT", "X5"], label_asym_id="B")
+    assert list(similarity_queries(df, load_config())) == [True, False, True, True, False]
 
 
 def test_slim_c3_keeps_one_atom_per_nucleotide(tmp_path):

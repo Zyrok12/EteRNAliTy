@@ -16,6 +16,16 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict:
         return yaml.safe_load(fh)
 
 
+def frozen_targets(cfg: dict) -> list[str] | None:
+    """Frozen MVP target IDs (PDB_chain) from the file named by `mvp_targets`, or None if unset."""
+    p = cfg.get("mvp_targets")
+    if not p:
+        return None
+    path = Path(p) if Path(p).is_absolute() else REPO_ROOT / p
+    lines = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return [line for line in lines if line and not line.startswith("#")]
+
+
 def model_cutoffs(cfg: dict) -> dict[str, date]:
     """Known (non-null) training cutoffs per model."""
     return {m: v["date"] for m, v in cfg["cutoffs"].items() if v.get("date")}

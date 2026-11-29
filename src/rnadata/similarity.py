@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .config import cache_dir
+from .config import cache_dir, frozen_targets
 from .tools import run_tool, tool_path, unique_sequences, write_fasta
 
 log = logging.getLogger(__name__)
@@ -142,10 +142,15 @@ def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: 
 
 
 def similarity_queries(df: pd.DataFrame, cfg: dict) -> pd.Series:
-    """Targets that get a max_seqid / max_tm: representatives of test/grey in the configured contexts."""
+    """Targets that get a max_seqid / max_tm: representatives of test/grey in the configured
+    contexts, plus every frozen MVP target (a cluster representative may be another chain)."""
     contexts = cfg.get("similarity", {}).get("contexts", ["rna_monomer", "rna_homomer"])
-    return (df["is_rep"].astype(bool) & df["split"].isin(["test", "grey"])
-            & df["context"].isin(contexts))
+    q = (df["is_rep"].astype(str).str.lower() == "true") & df["split"].isin(["test", "grey"]) \
+        & df["context"].isin(contexts)
+    frozen = frozen_targets(cfg)
+    if frozen and {"pdb_id", "label_asym_id"} <= set(df.columns):
+        q = q | (df["pdb_id"].astype(str) + "_" + df["label_asym_id"].astype(str)).isin(frozen)
+    return q
 
 
 def run_similarity(df: pd.DataFrame, cfg: dict, workers: int = 8) -> pd.DataFrame:
