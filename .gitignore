@@ -19,6 +19,7 @@ rna_cache/
 *.pdb
 *.pdb.gz
 !results/natives/*.pdb.gz
+!results/af3/**/*.cif.gz
 !tests/data/*.cif.gz
 # prediction outputs and container images (share summary tables instead)
 af3_out/
