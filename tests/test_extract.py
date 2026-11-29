@@ -87,3 +87,12 @@ def test_extract_low_coverage_and_failures(tmp_path, monkeypatch):
     assert len(kept) == 0
     codes = dict(zip(excl["pdb_id"], excl["rule_code"]))
     assert codes == {"1EHZ": "LOW_COVERAGE", "FAIL": "DOWNLOAD_FAILED"}
+
+
+def test_write_chain_uses_unix_line_endings(tmp_path):
+    import gzip
+    from rnadata.extract import extract_chain, write_chain
+    cif = gzip.decompress((DATA / "1EHZ.cif.gz").read_bytes()).decode()
+    st, _ = extract_chain(cif, "A", 76)
+    write_chain(st, tmp_path / "x.pdb.gz")
+    assert b"\r" not in gzip.decompress((tmp_path / "x.pdb.gz").read_bytes())

@@ -89,7 +89,7 @@ def extract_chain(cif_text: str | gemmi.Structure, label_asym_id: str,
 def write_chain(st: gemmi.Structure, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    with gzip.open(tmp, "wt") as fh:
+    with gzip.open(tmp, "wt", newline="\n") as fh:   # same bytes on Windows and Linux
         fh.write(st.make_pdb_string())
     tmp.replace(path)
 
