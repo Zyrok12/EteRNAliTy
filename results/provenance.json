@@ -1,5 +1,5 @@
 {
-  "exported": "2026-11-28T16:52:57+00:00",
+  "exported": "2026-11-29T17:07:44+00:00",
   "primary_cutoff": "2023-06-01",
   "cutoffs": {
     "boltz2": "2023-06-01",
@@ -24,15 +24,15 @@
   ],
   "rfam_release": "15.1",
   "counts": {
-    "metadata_rows": 4409,
-    "exclusions": 9527,
+    "metadata_rows": 18258,
+    "exclusions": 11594,
     "mvp_targets": 118
   },
   "versions": {
     "rnadata": "0.1.0",
-    "python": "3.11.9",
+    "python": "3.12.3",
     "gemmi": "0.7.5",
-    "pandas": "2.3.2",
+    "pandas": "3.1.1",
     "requests": "2.34.2"
   },
   "query": {
@@ -54,6 +54,6 @@
       "results_verbosity": "compact"
     }
   },
-  "query_timestamp": "2026-11-25T20:47:00+00:00",
+  "query_timestamp": "2026-11-29T15:38:32+00:00",
   "n_candidate_entities": 22446
 }
