@@ -52,4 +52,5 @@ desktop.ini
 
 # ---- Local notes, not shared -----------------------------------------------
 *.md
+!results/af3/af3_results.md
 docs/*.html

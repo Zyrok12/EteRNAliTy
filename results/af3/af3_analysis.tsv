@@ -1,0 +1,119 @@
+target	length	context	method	resolution	rfam_id	clu90	max_tm	max_tm_ref	similarity_group	af3_tm	af3_rmsd	ptm	ranking_score	mean_plddt	title
+8UTG_B	21	rna_homomer	X-ray	1.97	none	s003867	0.2448	7Q6L_A	novel	0.1425	10.05	0.08	0.08	63.92	An RNA G-Quadruplex from the NS5 gene in the West Nile Virus Genome
+23JY_B	22	rna_homomer	X-ray	2.8	none	s004336	0.473	6M0X_B	related	0.2144	16.9	0.19	0.19	87.16	pre-miR-6074 internal loop
+9J6P_A	22	rna_homomer	X-ray	2.49	none	s004072	0.4552	7PTS_A	related	0.1718	18.41	0.17	0.17	77.67	pre-mir-125a internal loop in complex with G-clamp
+9VSN_B	23	rna_homomer	X-ray	3.1	none	s004350	0.3764	6JXM_A	novel	0.1975	19.9	0.21	0.21	85.39	Crystal structure of RNA duplex containing an IRES internal loop
+8TSV_D	25	rna_homomer	X-ray	1.51	none	s000906	0.4095	7OYC_C	novel	0.2268	21.96	0.23	0.23	86.32	Crystal structure of the Zika virus stem-loop A (SLA) top stem
+8VFS_B	27	rna_homomer	X-ray	2.7	none	s000535	0.3485	5MWI_A	novel	0.2171	23.81	0.39	0.39	93.17	oppF ROSE-like RNA thermometer structure
+9RB4_A	27	rna_monomer	X-ray	1.0	none	s004100	0.9155	7QP2_A	seen	0.457	3.79	0.36	0.36	92.84	Ecoli Sarcin Ricin Loop (SLR) including a Kappa-Xanthosine base pair
+9M6C_C	32	rna_homomer	X-ray	2.51	none	s002434	0.4795	7AS8_C	related	0.3169	4.02	0.29	0.29	73.75	Crystal structure of xanthine/guanine RNA aptamer with xanthine
+8YAM_A	33	rna_monomer	X-ray	2.15	none	s001389	0.8779	6E1T_A	seen	0.5945	0.77	0.51	0.51	89.29	Crystal structure of a class I PreQ1 riboswitch complexed with a synthetic compound
+9JA7_A	33	rna_monomer	X-ray	2.59	none	s002587	0.3934	4QK9_A	novel	0.3276	4.62	0.25	0.25	68.18	Crystal structure of theophylline aptamer obtained in the presence of caffeine
+23KA_A	35	rna_homomer	X-ray	2.59	none	s002069	0.6345	4PCJ_A	related	0.5449	2.04	0.42	0.42	88.88	pre-miR-6074 internal loop in complex with amiloride (Form 2)
+8U5J_A	36	rna_monomer	X-ray	1.7	none	s003429	0.5266	6E8S_B	related	0.2709	10.0	0.29	0.29	54.75	Structure of Mango III variant aptamer bound to T01-07M-B
+8U5K_C	36	rna_homomer	X-ray	2.8	none	s001967	0.6625	6C65_B	related	0.2718	11.9	0.38	0.38	71.48	Structure of Mango II aptamer bound to T01-6A
+8U5T_C	36	rna_homomer	X-ray	2.2	none	s001970	0.6072	6C65_B	related	0.2922	13.38	0.3	0.3	58.94	Structure of Mango II variant aptamer bound to T01-6A-B
+8U60_C	36	rna_homomer	X-ray	3.3	none	s001967	0.5647	6C65_B	related	0.2346	12.45	0.32	0.32	63.82	Structure of Mango II variant2 aptamer bound to T01-6A
+8Z8U_B	41	rna_homomer	X-ray	2.71	none	s002853	0.3905	1F7U_A	novel	0.3008	12.44	0.25	0.25	62.9	Crystal structure of LINE-1 ribozyme mutant - C39U
+8Z9K_B	41	rna_homomer	X-ray	3.86	none	s002853	0.3202	6TH6_AA	novel	0.2508	13.89	0.25	0.25	64.24	Crystal structure of LINE-1 ribozyme
+9M6D_B	42	rna_homomer	X-ray	2.18	none	s001864	0.5715	3CUL_A	related	0.4756	4.64	0.39	0.39	72.17	Crystal structure of xanthine/guanine RNA aptamer (P1-12bp) with 3-methylxanthine
+8Q6N_A	46	rna_monomer	X-ray	2.63	Xanthine	s001593	0.5203	7ELQ_B	related	0.4539	4.54	0.29	0.29	62.4	Xanthin riboswitch in complex with oxypurinol
+9G4R_A	47	rna_monomer	X-ray	2.53	DUF2693-FD	s001015	0.4756	486D_A	related	0.3702	5.61	0.42	0.42	68.2	Crystal structure of the DUF2693-FD RNA motif
+9BUN_D	48	rna_homomer	X-ray	2.1	none	s002221	0.3965	2BTE_D	novel	0.3008	17.29	0.28	0.28	48.89	RhoBAST aptamer RNA in complex with 5(6)-carboxytetramethylrhodamine
+8K7W_A	49	rna_monomer	X-ray	2.24	none	s002789	0.6369	5OB3_A	related	0.4319	9.74	0.3	0.3	57.7	Crystal structure of Broccoli aptamer with DFHBI-1T
+9G4Q_B	52	rna_homomer	X-ray	1.99	salivarius-1	s001077	0.5077	7UQ6_A	related	0.2221	17.2	0.27	0.27	44.35	Crystal structure of the salivarius-1 RNA motif
+8XZN_A	53	rna_monomer	X-ray	1.82	THF-II	s003096	0.454	6AZ1_HA	related	0.3813	12.31	0.3	0.3	62.26	Crystal structure of folE riboswitch with BH4
+8K0Y_B	56	rna_homomer	X-ray	2.28	mascRNA-menRNA	s001502	0.5317	5UD5_D	related	0.6663	1.56	0.39	0.39	72.95	Crystal structure of a medaka mascRNA U23G
+8K85_B	56	rna_homomer	X-ray	2.95	none	s002237	0.3945	7ELH_X	novel	0.2233	41.73	0.3	0.3	58.68	Crystal structure of Red Broccoli aptamer with OBI
+9X9N_A	56	rna_monomer	X-ray	2.97	none	s001432	0.4208	5UD5_D	novel	0.3136	9.27	0.36	0.36	62.91	Crystal structure of RhoBAST in complex with 5-TAMRA
+8K2Z_A	57	rna_homomer	X-ray	2.4	mascRNA-menRNA	s003269	0.5086	3AM1_B	related	0.5884	2.61	0.41	0.41	68.17	Crystal structure of a human mascRNA A2G
+8V1I_B	57	rna_homomer	X-ray	2.3	mascRNA-menRNA	s003269	0.5549	4YYE_D	related	0.6611	3.38	0.41	0.41	70.65	Crystal structure of human mascRNA
+9DE6_A	57	rna_homomer	X-ray	2.35	mir-TAR	s003233	0.5306	2NUE_A	related	0.4747	4.38	0.34	0.34	68.89	Structure of full-length HIV TAR RNA
+9DE8_A	57	rna_monomer	X-ray	2.76	mir-TAR	s003233	0.5122	7PTS_A	related	0.4383	3.71	0.29	0.29	63.2	Structure of full-length HIV TAR RNA soaked in CaCl2
+9L8F_A	57	rna_monomer	X-ray	2.51	none	s001432	0.451	3NDB_C	related	0.3227	11.69	0.36	0.36	60.63	Crystal structure of RhoBAST aptamer in complex with TMR
+9XAN_A	57	rna_monomer	X-ray	2.44	none	s001432	0.4517	3W1K_J	related	0.3068	8.96	0.36	0.36	60.71	Crystal structure of apo-state RhoBAST-G38A
+9XAQ_A	57	rna_monomer	X-ray	2.5	none	s001432	0.4355	7O80_K	novel	0.3313	11.81	0.35	0.35	57.93	Cryatal structure of apo-state RhoBAST-G38U
+8K1E_A	58	rna_homomer	X-ray	2.23	mascRNA-menRNA	s002618	0.5171	1IL2_A	related	0.6455	2.24	0.46	0.46	79.29	Crystal structure of a human menRNA
+9DE7_A	58	rna_monomer	X-ray	2.25	mir-TAR	s003233	0.5263	7ZJ4_A	related	0.5029	3.22	0.36	0.36	69.06	Structure of full-length HIV TAR RNA G16A/A17G
+9FN2_B	58	rna_homomer	X-ray	2.9	none	s002301	0.3969	6S0Z_B	novel	0.3115	11.63	0.33	0.33	67.18	Crystal structure of the alkyltransferase ribozyme SAMURI co-crystallized with SAM
+9CFN_A	59	rna_homomer	X-ray	2.9	none	s000232	0.3854	6D3P_A	novel	0.2817	12.83	0.23	0.23	45.02	Crystal structure of an exoribonuclease-resistant RNA from a Tombusvirus-like associated RNA
+8VT5_A	60	rna_monomer	X-ray	2.69	mascRNA-menRNA	s002618	0.5394	7N1P_DB	related	0.6543	1.8	0.47	0.47	80.19	Crystal structure of human menRNA
+8VVJ_A	64	rna_monomer	X-ray	2.15	ZMP-ZTP	s003050	0.7926	4XWF_A	seen	0.3896	7.97	0.33	0.33	56.9	Structure of S. odontolytica ZTP riboswitch bound to m-1-pyridinyl-AICA
+9UW0_A	65	rna_monomer	X-ray	1.97	none	s003414	0.687	3LA5_A	related	0.3122	10.82	0.27	0.27	41.34	Crystal structure of 2'-dG-III riboswitch with Guanosine, manganese saok
+9HRD_D	68	rna_homomer	X-ray	2.5	none	s002911	0.5244	7PTQ_A	related	0.2997	15.97	0.32	0.32	56.25	Crystal structure of the Class V GTP aptamer in complex with GTP
+9HRG_D	68	rna_homomer	X-ray	2.05	none	s002911	0.521	7PTQ_A	related	0.2901	15.57	0.37	0.37	57.22	Crystal structure of the Class V (G61A) GTP aptamer variant in complex with GTP
+8ZAU_A	69	rna_monomer	X-ray	2.43	none	s001266	0.9626	7V9E_A	seen	0.298	13.66	0.26	0.26	54.76	Crystal structure of a methyl transferase ribozyme mutant - C29U and A59G
+9IWF_B	69	rna_homomer	X-ray	2.06	Purine	s003291	0.6396	6P2H_A	related	0.5124	5.33	0.39	0.39	63.07	crystal structure of P. beijingensis xanthine-II riboswitch in complex with xanthine
+9IWG_B	69	rna_homomer	X-ray	2.48	Purine	s003291	0.6537	4FE5_A	related	0.4495	6.02	0.39	0.39	64.22	crystal structure of xanthine-II ML2/3 in complex with xanthine
+9HRF_A	70	rna_monomer	X-ray	1.6	none	s002911	0.5084	7PTQ_A	related	0.2799	15.15	0.33	0.33	55.39	Crystal structure of the Class V (UU) GTP aptamer variant in complex with GTP
+9LKE_A	70	rna_monomer	X-ray	2.26	Purine	s003403	0.6881	3LA5_A	related	0.3977	6.96	0.37	0.37	61.81	Crystal structure of Guanine-II riboswitch in complex with hypoxanthine
+8KHH_B	71	rna_homomer	X-ray	2.3	none	s003414	0.654	4FE5_A	related	0.4186	9.8	0.28	0.28	48.07	Crystal structure of 2'-dG-III riboswitch with guanosine
+8UPT_A	71	rna_monomer	EM	2.8	none	s002993	0.7255	8AM9_CB	seen	0.5469	4.1	0.39	0.39	69.07	Candidatus Methanomethylophilus alvus tRNAPyl in A-site of ribosome
+8Z8Q_B	71	rna_homomer	X-ray	3.01	none	s003414	0.6638	4TZX_A	related	0.4131	10.25	0.27	0.27	45.97	Crystal structure of 2'-dG riboswitch
+9V4U_A	71	rna_monomer	X-ray	2.54	Purine	s003403	0.6985	3LA5_A	related	0.4159	7.51	0.4	0.4	64.69	Crystal structure of Guanine-II riboswitch in complex with 7,8-dihydroneopterin
+8KED_A	72	rna_monomer	X-ray	2.11	none	s003414	0.6704	4TZX_A	related	0.441	9.9	0.3	0.3	49.58	Crystal structure of 2'-dG-III riboswitch with guanine
+8UPY_A	72	rna_monomer	EM	2.8	none	s002082	0.856	7N1P_DB	seen	0.5839	3.82	0.37	0.37	68.52	Methanosarcine mazei tRNAPyl in A-site of ribosome
+9LKV_A	73	rna_monomer	X-ray	2.13	none	s003414	0.6593	4TZX_A	related	0.3121	12.4	0.28	0.28	47.36	Crystal structure of the 2'-dG-III riboswitch bound to 2'-dG
+8V1H_A	75	rna_monomer	X-ray	2.89	mascRNA-menRNA	s002504	0.4996	7ZJ4_A	related	0.58	2.77	0.42	0.42	69.85	Crystal structure of human pre-mascRNA
+22MW_A	76	rna_monomer	X-ray	2.04	c-di-GMP-II	s003150	0.7425	3Q3Z_B	seen	0.3504	17.01	0.31	0.31	45.85	Crystal structure of a variant c-di-GMP-II Riboswitch c-di-GMP-II-Bh_A9G/U55C bound with 3',3'-cGAMP
+22MZ_A	76	rna_monomer	X-ray	1.7	c-di-GMP-II	s003150	0.7338	3Q3Z_B	seen	0.3093	17.32	0.35	0.35	53.24	Crystal structure of a variant c-di-GMP-II Riboswitch c-di-GMP-II-Bh bound with 3',3'-cGAMP
+9E5Q_B	76	rna_homomer	X-ray	1.36	AdoCbl-II	s003109	0.8142	4FRG_B	seen	0.4186	7.43	0.49	0.49	61.75	env2 cobalamin riboswitch aptamer domain in complex with ethynyl-N-phenylpropiolamide-cobalamin
+12CJ_B	77	rna_homomer	X-ray	2.93	none	s002211	0.5289	6P2H_A	related	0.4294	10.78	0.45	0.45	61.87	Apo structure of dopamine-binding aptamer, DGR-1B
+22MT_B	77	rna_homomer	X-ray	2.15	c-di-GMP-II	s003150	0.7393	3Q3Z_B	seen	0.4405	15.25	0.32	0.32	50.26	Crystal structure of the c-di-GMP-II Riboswitch c-di-GMP-II-Bh bound with 2',3'-cGAMP
+22MX_B	77	rna_homomer	X-ray	2.9	c-di-GMP-II	s003150	0.7483	3Q3Z_B	seen	0.2824	22.04	0.3	0.3	46.24	Crystal structure of a variant c-di-GMP-II Riboswitch c-di-GMP-II-Bh_A9G/U55C bound with 2',3'-cGAMP
+9EBV_B	81	rna_homomer	X-ray	2.519	azaaromatic	s002352	0.3603	6CU1_A	novel	0.3322	11.26	0.34	0.34	50.75	Structure of the Bacillus subtilis yjdF riboswitch aptamer domain in complex with lumichrome
+12CI_B	82	rna_homomer	X-ray	2.59	none	s002197	0.5226	6P2H_A	related	0.4981	9.43	0.48	0.48	64.88	Structure of dopamine-binding aptamer, DGR-1A, in complex with dopamine
+9J4N_A	85	rna_monomer	X-ray	2.9	tRNA	s001940	0.7017	7O80_K	seen	0.6039	4.48	0.5	0.5	75.68	Crystal structure of E. coli Leucine tRNA with UAG anticodon
+9BZC_A	89	rna_monomer	X-ray	2.52	ZMP-ZTP	s003806	0.5913	5BTP_B	related	0.5933	6.06	0.46	0.46	63.29	Cocrystal structure of Clostridium beijerinckii ZTP riboswitch with ZMP and Cs
+9J4O_A	89	rna_monomer	X-ray	2.5	tRNA	s001824	0.6926	6Z6M_EC	related	0.6229	5.05	0.49	0.49	77.62	Crystal structure of B. subtilis Leucine tRNA with UAA anticodon
+9NA1_B	99	rna_homomer	EM	3.51	none	s002869	0.4615	7PTQ_A	related	0.3649	17.87	0.34	0.34	53.69	RNA scaffold
+9NA7_B	99	rna_homomer	EM	3.56	none	s002869	0.4433	7ZJ4_A	novel	0.4244	11.78	0.29	0.29	46.19	RNA scaffold
+8VPV_A	100	rna_monomer	X-ray	3.04	PreQ1-III	s001548	0.7858	6XKN_A	seen	0.4372	18.25	0.35	0.35	56.24	Class III PreQ1 riboswitch mutant delta84
+8TOZ_A	101	rna_monomer	X-ray	3.0	PreQ1-III	s001548	0.8036	6XKN_A	seen	0.4724	10.17	0.27	0.27	48.62	Class III PreQ1 riboswitch double mutant U8C/A85G
+9E9Q_A	101	rna_monomer	X-ray	3.33	none	s001346	0.4445	7LHD_A	novel	0.3004	19.27	0.47	0.47	67.53	SARS-CoV-2 SL5 crystal structure native
+9JGM_D	105	rna_homomer	X-ray	3.73	none	s002124	0.653	4Y1M_A	related	0.3747	19.86	0.16	0.16	43.91	The Escherichia coli yybp riboswitch as a tandem riboswitch regulated by Mn2+ and pH
+8TKK_A	107	rna_monomer	EM	3.37	none	s000928	0.4593	3EGZ_B	related	0.5374	6.79	0.37	0.37	59.96	Cryo-EM structure of RNA device 43 truncation mutant 3 (U100C), apo state
+9DIB_B	111	rna_homomer	X-ray	2.68	none	s002863	0.3982	6XYW_QA	novel	0.2309	25.53	0.3	0.3	45.55	Rous sarcoma virus frameshifting pseudoknot RNA
+9DIG_B	111	rna_homomer	EM	3.22	none	s002863	0.3939	7PTQ_A	novel	0.2685	21.16	0.3	0.3	44.7	Rous sarcoma virus frameshifting pseudoknot RNA EM straight dimer
+9NAS_D	113	rna_homomer	EM	2.72	none	s002864	0.4277	7QDU_A	novel	0.3082	15.44	0.28	0.28	45.62	RNA scaffold attached to disordered U1A stem loop
+8T5O_A	124	rna_monomer	EM	2.98	Hammerhead_1	s000928	0.4519	3EGZ_B	related	0.4034	8.9	0.36	0.36	57.86	Cryo-EM structure of RNA device 43, holo state
+8UO6_B	134	rna_homomer	X-ray	2.85	tRNA	s001739	0.5987	7LYF_A	related	0.5673	11.79	0.38	0.38	61.13	HIV-1 Rev Response Element (RRE) Stem-Loop II (SLII)
+9NDD_D	160	rna_homomer	EM	2.67	Purine	s002866	0.3878	3J6B_A	novel	0.3721	12.96	0.25	0.25	44.67	RNA scaffold attached to 8-oxoguanine riboswitch aptamer, combined core plus aptamer
+9E75_A	165	rna_monomer	EM	3.5	raiA	s003117	0.3606	7UNW_Y	novel	0.1506	38.94	0.22	0.22	32.56	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+9NDX_B	166	rna_homomer	EM	2.94	none	s002865	0.4438	7ZJ4_A	novel	0.3633	17.81	0.26	0.26	48.81	Scaffold attached to quinine-I aptamer (Tonic) refinement of aptamer and core
+9NAK_A	168	rna_homomer	EM	3.67	tRNA	s002867	0.4395	6UGG_B	novel	0.5199	17.04	0.33	0.33	53.73	RNA scaffold attached to tRNA
+9X6B_A	201	rna_monomer	EM	2.86	none	s002554	0.8297	1U6B_A	seen	0.6639	6.83	0.6	0.6	75.64	Cryo-EM structure of the Azoarcus sp. BH72 pre-tRNA(ILE) intron after second-step cyclization (circular form)
+9V7Q_A	203	rna_monomer	EM	3.27	none	s002554	0.8512	1U6B_A	seen	0.7142	6.54	0.57	0.57	74.06	Cryo-EM structures of the Azoarcus pre-tRNA(ILE) intron conformation after the cyclization
+9E73_A	204	rna_monomer	EM	3.0	raiA	s004223	0.3531	5DM6_CA	novel	0.1734	38.78	0.19	0.19	34.29	Cryo-EM structure of RaiA RNA from Clostridium acetobutylicum
+9ELY_A	205	rna_monomer	EM	2.9	raiA	s004223	0.315	1VQ8_A	novel	0.2161	29.43	0.17	0.17	31.3	raiA RNA motif (Clostridium acetobutylicum)
+9V7P_A	207	rna_monomer	EM	3.01	none	s002554	0.8413	1U6B_A	seen	0.6632	7.44	0.56	0.56	71.75	Cryo-EM structures of the Azoarcus pre-tRNA(ILE) intron conformation after the self-splicing
+9G7C_A	224	rna_monomer	EM	3.27	raiA	s002809	0.3485	3J79_A	novel	0.1397	34.02	0.18	0.18	29.99	Cryo-EM structure of raiA ncRNA from Clostridium reveals a new RNA 3D fold
+9N3I_A	235	rna_monomer	EM	2.86	Glycine	s003223	0.8359	6WLT_A	seen	0.8617	3.31	0.69	0.69	75.99	Vibrio cholerae Glycine Riboswitch - glycine bound at 2.9A resolution
+9K9K_A	249	rna_monomer	EM	3.45	Intron_gpI	s000117	0.6831	1U6B_A	related	0.6793	9.32	0.53	0.53	62.79	Cryo-EM structure of circular intron of Anabaena tRNA(Leu) precursor
+9K9J_A	251	rna_monomer	EM	3.46	Intron_gpI	s000117	0.6836	1U6B_A	related	0.6445	9.98	0.5	0.5	59.82	Cryo-EM structure of linear intron of Anabaena tRNA(Leu) precursor
+9E74_A	255	rna_monomer	EM	3.0	raiA	s003221	0.3719	4V8P_VB	novel	0.2006	39.33	0.34	0.34	40.76	Cryo-EM structure of RaiA RNA from Nocardioides
+9KPH_B	255	rna_homomer	EM	3.93	ARRPOF	s000031	0.348	7P7Q_J	novel	0.26	28.08	0.23	0.23	33.08	Fusobacterium nucleatum ARRPOF RNA dimer conformation 2
+9KGH_A	264	rna_monomer	EM	3.3	Intron_gpI	s000291	0.7246	1Y0Q_A	seen	0.2292	33.34	0.2	0.2	33.19	Cryo-EM structure of circular intron of thymidylate synthase (td) gene of bacteriophage T4
+9KGG_A	267	rna_monomer	EM	3.12	Intron_gpI	s000291	0.7349	1Y0Q_A	seen	0.3347	35.26	0.21	0.21	33.21	Cryo-EM structure of linear intron of thymidylate synthase (td) gene of bacteriophage T4
+9V7O_A	284	rna_homomer	EM	3.06	none	s002895	0.8534	1U6B_A	seen	0.6261	7.2	0.48	0.48	69.94	Cryo-EM structures of the Azoarcus pre-tRNA(ILE) conformation b undergoing the first-step self-splicing
+9MQT_A	332	rna_monomer	EM	2.43	Intron_gpI	s001233	0.5845	1Y0Q_A	related	0.1887	36.07	0.25	0.25	36.24	CryoEM Structure of the Candida albicans Group I Intron-Compound 11 Complex under Magnesium Condition
+9G4J_A	334	rna_monomer	EM	3.74	group-II-D1D4-3	s003099	0.7724	4Y1O_A	seen	0.6392	11.77	0.55	0.55	63.93	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
+9K9G_A	334	rna_monomer	EM	3.38	Intron_gpI	s003011	0.471	1U6B_A	related	0.3359	33.27	0.42	0.42	54.78	Cryo-EM structure of Anabaena tRNA(Leu) precursor at Apo state
+9LEE_J	378	rna_homomer	EM	2.51	GOLLD	s002297	0.3268	7A18_A	novel	0.2134	41.53	0.2	0.2	30.7	Composite map of Sag-18RS21 Golld RNA
+9X21_A	381	rna_monomer	EM	3.28	Intron_gpI	s003063	0.5598	7R6L_A	related	0.3886	32.58	0.42	0.42	52.59	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+9UTI_A	382	rna_monomer	EM	2.34	Intron_gpI	s004126	0.9682	7YGA_C	seen	0.5136	20.05	0.41	0.41	54.58	Tetrahymena Ribozyme L-16 complex with small molecule inhibitor ZPT-005
+9CBU_A	387	rna_monomer	EM	2.2	Intron_gpI	s004126	0.9695	7YGA_C	seen	0.482	24.82	0.42	0.42	56.05	Tetrahymena ribozyme with consensus water and magnesium ions
+8RUJ_A	391	rna_monomer	X-ray	3.12	group-II-D1D4-3	s003556	0.9981	4FAW_A	seen	0.6025	25.42	0.5	0.5	59.72	Structure of Oceanobacillus iheyensis group II intron in the presence of K+, Mg2+, 5'-exon, and ARN25850 after 1h soaking
+8RUL_A	394	rna_monomer	X-ray	3.62	group-II-D1D4-3	s003556	0.9838	4FAW_A	seen	0.6998	23.95	0.49	0.49	59.4	Structure of Oceanobacillus iheyensis group II intron in the presence of Li+ and Mg2+
+9QU7_A	396	rna_homomer	EM	2.6	group-II-D1D4-3	s003556	0.9899	4FAW_A	seen	0.6839	20.99	0.48	0.48	57.77	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+8TJV_A	417	rna_monomer	EM	2.99	none	s002905	0.4963	7YGA_C	related	0.4157	29.99	0.37	0.37	46.82	Tetrahymena Ribozyme scaffolded Fluoride riboswitch
+9C6I_A	417	rna_monomer	EM	2.56	group-II-D1D4-3	s003556	0.9537	4FAW_A	seen	0.6774	27.17	0.46	0.46	54.87	Cryo-EM structure of a group IIC intron RNA
+9OY3_A	417	rna_monomer	EM	3.13	RNaseP_bact_b	s003572	0.6562	2A64_A	related	0.1387	53.73	0.17	0.17	30.2	Structure of Geobacillus stearothermophilus RNase P ribozyme tetraloop mutant (sub-conformation 2)
+9OY4_A	417	rna_monomer	EM	3.11	RNaseP_bact_b	s003572	0.6403	2A64_A	related	0.143	53.65	0.17	0.17	30.07	Structure of Geobacillus stearothermophilus RNase P ribozyme tetraloop mutant (sub-conformation 3)
+9ZGP_A	417	rna_monomer	EM	2.86	RNaseP_bact_b	s003572	0.6323	2A64_A	related	0.1578	40.61	0.15	0.15	29.26	Cryo-EM structure of RNase P RNA from Geobacillus stearothermophilus, conformer 7
+9ZGQ_A	417	rna_monomer	EM	2.9	RNaseP_bact_b	s003572	0.6355	2A64_A	related	0.179	51.31	0.17	0.17	29.75	Cryo-EM structure of RNase P RNA from Geobacillus stearothermophilus, conformer 8
+8TJX_A	440	rna_monomer	EM	2.44	Intron_gpI	s002905	0.5468	7R6L_A	related	0.3442	38.23	0.39	0.39	53.08	Tetrahymena Ribozyme cryo-EM scaffold
+9XRD_A	442	rna_monomer	EM	2.66	Intron_gpI	s000510	0.5011	7YGA_C	related	0.1682	41.6	0.24	0.24	37.24	Group I intron ribozyme from CboIStron at pre-1S state
+9LEL_A	476	rna_monomer	EM	2.98	GOLLD	s002298	0.3629	7PTQ_A	novel	0.207	63.22	0.17	0.17	29.73	Focused asymmetric unit of Sag-18RS21-tRNASer Golld RNA
+9QTJ_A	481	rna_monomer	EM	3.79	group-II-D1D4-3	s003557	0.8051	7UIN_A	seen	0.4736	24.81	0.4	0.4	52.82	Structure of Oceanobacillus iheyensis group II intron domains D1-D6
+9C6J_A	495	rna_monomer	EM	2.41	group-II-D1D4-3	s003586	0.9541	4FAW_A	seen	0.4733	20.94	0.4	0.4	52.36	Group IIC intron embedded with the TPP riboswitch
