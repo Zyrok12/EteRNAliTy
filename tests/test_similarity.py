@@ -28,3 +28,91 @@ def test_similarity_queries_mvp_contexts_only():
                        "context": ["rna_monomer", "protein_rna", "rna_homomer", "rna_monomer",
                                    "rna_monomer"]})
     assert list(similarity_queries(df, load_config())) == [True, False, True, False, False]
+
+
+def test_slim_c3_keeps_one_atom_per_nucleotide(tmp_path):
+    import gzip
+    from rnadata.extract import extract_chain, write_chain
+    from rnadata.similarity import slim_c3
+    cif = gzip.decompress((DATA / "1EHZ.cif.gz").read_bytes()).decode()
+    st, _ = extract_chain(cif, "A", 76)
+    full = tmp_path / "1EHZ_A.pdb.gz"
+    write_chain(st, full)
+    slim = tmp_path / "c3" / "1EHZ_A.pdb"
+    assert slim_c3(full, slim) == 76
+    atoms = [l for l in slim.read_text().splitlines() if l.startswith("ATOM")]
+    assert len(atoms) == 76 and all(l[12:16] == " C3'" for l in atoms)
+
+
+def test_reference_list_skips_too_short_chains():
+    from rnadata.similarity import reference_list
+    refs = {"long": 3000, "same": 100, "short": 29, "edge": 30}
+    assert reference_list(100, refs, 0.3) == ["edge", "long", "same"]
+
+
+def test_usalign_args_and_done_file_follow_fast_setting(tmp_path):
+    from rnadata.config import load_config
+    from rnadata.similarity import done_name, usalign_args
+    cfg = load_config()
+    cfg["tools"]["use_wsl"] = False
+    cfg["similarity"]["usalign_fast"] = True
+    args = usalign_args(cfg, tmp_path / "q.pdb", tmp_path / "c3", tmp_path / "list.txt")
+    assert "-fast" in args and args[args.index("-mol") + 1] == "RNA"
+    assert done_name(cfg) == "similarity_chunks_fast.tsv"
+    cfg["similarity"]["usalign_fast"] = False
+    assert "-fast" not in usalign_args(cfg, tmp_path / "q.pdb", tmp_path / "c3", tmp_path / "l.txt")
+    assert done_name(cfg) == "similarity_chunks_exact.tsv"
+
+
+def test_chunk_units_split_each_target():
+    from rnadata.similarity import chunk_units
+    units = chunk_units({"Q1": ["a", "b", "c"], "Q2": ["d"]}, size=2)
+    assert units == [("Q1", 0, ["a", "b"]), ("Q1", 1, ["c"]), ("Q2", 0, ["d"])]
+    assert chunk_units({"Q3": []}, size=2) == [("Q3", 0, [])]
+
+
+def test_combine_chunks_only_complete_targets():
+    from rnadata.similarity import combine_chunks
+    rows = [{"query": "Q1", "chunk": "0", "max_tm": "0.40", "max_tm_ref": "r1"},
+            {"query": "Q1", "chunk": "1", "max_tm": "0.55", "max_tm_ref": "r7"},
+            {"query": "Q2", "chunk": "0", "max_tm": "0.90", "max_tm_ref": "r2"}]
+    out = combine_chunks(rows, {"Q1": 2, "Q2": 3})
+    assert out == {"Q1": (0.55, "r7")}          # Q2 still has chunks to do
+
+
+def test_run_similarity_chunks_and_resumes(tmp_path, monkeypatch):
+    import shutil
+    import pandas as pd
+    import rnadata.similarity as sim
+    from rnadata.config import load_config
+    monkeypatch.setenv("RNA_CACHE", str(tmp_path))
+    (tmp_path / "chains").mkdir()
+    native = next((DATA.parent.parent / "results" / "natives").glob("*.pdb.gz"))
+    rows = []
+    for i, (split, ctx) in enumerate([("test", "rna_monomer")] + [("reference", "rna_monomer")] * 5):
+        name = f"P{i}_A"
+        shutil.copy(native, tmp_path / "chains" / f"{name}.pdb.gz")
+        rows.append(dict(pdb_id=f"P{i}", label_asym_id="A", split=split, context=ctx, is_rep=True,
+                         n_observed=50, length=50, seqres_seq="ACGU" * 10,
+                         structure_path=f"chains/{name}.pdb.gz"))
+    df = pd.DataFrame(rows)
+    cfg = load_config()
+    cfg["similarity"].update(chunk_size=2, min_length_frac=0.3, usalign_fast=False)
+    monkeypatch.setattr(sim, "_seq_similarity", lambda *a: {"P0_A": 0.5})
+    calls = []
+
+    def fake_usalign(cfg, q, ref_dir, lst):
+        names = lst.read_text().split()
+        calls.append(len(names))
+        if len(calls) == 2:
+            raise RuntimeError("session ended")          # one chunk lost mid-run
+        return 0.1 * len(calls), names[0].removesuffix(".pdb")
+
+    monkeypatch.setattr(sim, "usalign_max_tm", fake_usalign)
+    out = sim.run_similarity(df, cfg, workers=1)
+    assert calls == [2, 2, 1]                            # 5 references in chunks of 2
+    assert pd.isna(out.loc[0, "max_tm"])                 # incomplete target has no value yet
+    out = sim.run_similarity(df, cfg, workers=1)         # next session: only the lost chunk
+    assert calls == [2, 2, 1, 2]
+    assert out.loc[0, "max_tm"] == 0.4 and out.loc[0, "max_seqid"] == 0.5
+    assert (tmp_path / "work" / "similarity" / "c3" / "P0_A.pdb").exists()

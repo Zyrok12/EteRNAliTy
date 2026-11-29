@@ -22,6 +22,9 @@ reference:
 
 similarity:
   contexts: [rna_monomer, rna_homomer]   # MVP targets; add protein_rna etc. for the stretch goal
+  usalign_fast: false     # -fast changes which reference scores highest (checked 2026-11-29): keep exact
+  min_length_frac: 0.3    # skip references shorter than 30% of the target: TM-score cannot exceed 0.3
+  chunk_size: 500         # references per saved work unit (each a few minutes at most)
 
 seeds: [1, 2, 3]               # shared with the Boltz-2 / Chai-1 runners
 rfam_release: "15.1"
