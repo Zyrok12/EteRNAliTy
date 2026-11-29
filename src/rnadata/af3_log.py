@@ -61,6 +61,19 @@ def _dir_mb(path: Path) -> float | None:
     return round(sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) / 2**20, 2)
 
 
+def _one_run_per_target(df: pd.DataFrame) -> pd.DataFrame:
+    """A target predicted in several jobs keeps the rows of its first successful job (job names
+    sort chronologically); a target that never succeeded keeps its latest job."""
+    if df.empty:
+        return df
+    keep = []
+    for _, g in df.groupby("target_id", sort=False):
+        ok_jobs = sorted(g.loc[g["status"] == "ok", "job"].unique())
+        job = ok_jobs[0] if ok_jobs else sorted(g["job"].unique())[-1]
+        keep.append(g[g["job"] == job])
+    return pd.concat(keep, ignore_index=True)
+
+
 def collect(run_root: str | Path, condition: str, predictions_dir: str | Path | None = None,
             out_name: str = "af3_runs.tsv") -> pd.DataFrame:
     run_root = Path(run_root)
@@ -88,8 +101,11 @@ def collect(run_root: str | Path, condition: str, predictions_dir: str | Path | 
             else:
                 status = "error"
             out_mb = None
-            if predictions_dir:
-                out_mb = _dir_mb(Path(predictions_dir) / str(t.target).lower())
+            if predictions_dir:   # AF3 v3.0.5 keeps the name's case; older versions lowercase it
+                for name in (str(t.target), str(t.target).lower()):
+                    out_mb = _dir_mb(Path(predictions_dir) / name)
+                    if out_mb is not None:
+                        break
             seeds = p["t_inference_s"] or {None: None}
             first_seed = min((k for k in seeds if k is not None), default=None)
             for seed, t_inf in seeds.items():
@@ -104,7 +120,7 @@ def collect(run_root: str | Path, condition: str, predictions_dir: str | Path | 
                     "af3_version": vers.get("af3_version"), "weights_sha256": vers.get("weights_sha256"),
                     "job": job.name, "stderr_tail": p["stderr_tail"] if status != "ok" else "",
                 })
-    df = pd.DataFrame(rows, columns=COLUMNS)
+    df = _one_run_per_target(pd.DataFrame(rows, columns=COLUMNS))
     for col in ("seed", "peak_gpu_mem_mib", "exit_code", "attempt"):
         df[col] = df[col].astype("Int64")
     df.to_csv(run_root / out_name, sep="\t", index=False)

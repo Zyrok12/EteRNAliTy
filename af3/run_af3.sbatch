@@ -99,18 +99,28 @@ run_one() {  # $1 = json path, $2 = target, $3 = attempt
   return $rc
 }
 
+# AF3 v3.0.5 names the output folder after the job name with its case kept (older versions
+# lowercase it), and adds a timestamp when the folder already exists: accept all of these.
+find_output() {  # $1 = target, $2 = file suffix; prints the first matching file
+  local lower f
+  lower=$(echo "$1" | tr '[:upper:]' '[:lower:]')
+  for f in "$PRED_DIR/$1/$1$2" "$PRED_DIR/$lower/$lower$2" "$PRED_DIR/$1"_2*/*"$2" "$PRED_DIR/$lower"_2*/*"$2"; do
+    [ -f "$f" ] && { echo "$f"; return 0; }
+  done
+  return 1
+}
+
 n_done=0; n_run=0
 while read -r name; do
   [ -z "$name" ] && continue
   target=${name%.json}
-  lower=$(echo "$target" | tr '[:upper:]' '[:lower:]')
   if [ "$MODE" = data ]; then
-    [ -f "$PRED_DIR/$lower/${lower}_data.json" ] && { n_done=$((n_done+1)); continue; }
-  elif [ -f "$PRED_DIR/$lower/${lower}_model.cif" ]; then
+    find_output "$target" _data.json > /dev/null && { n_done=$((n_done+1)); continue; }
+  elif find_output "$target" _model.cif > /dev/null; then
     n_done=$((n_done+1)); continue
   fi
   if [ "$MODE" = infer ]; then   # input = data-pipeline output of MODE=data
-    json="$PRED_DIR/$lower/${lower}_data.json"
+    json=$(find_output "$target" _data.json) || { echo "no data json for $target, run MODE=data first"; continue; }
   else
     json="$AF3_INPUTS/$name"
   fi
