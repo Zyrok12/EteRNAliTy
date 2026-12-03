@@ -10,7 +10,7 @@ sent as `N`.
 | [af3/](af3/README.md) | AlphaFold 3 | `af3.bin`, AF3 v3.0.5 | 2021-09-30 |
 | `boltz2/` | Boltz-2 | boltz 2.2.1 | 2023-06-01 |
 | `chai1/` | Chai-1 | chai_lab 0.6.1 | 2021-01-12 |
-| `protenix/` | Protenix | protenix 2.0.0, `protenix_base_default_v1.0.0` (newest open weights; `protenix-v2` weights are proprietary) | 2021-09-30 |
+| `protenix/` | Protenix | protenix 2.0.0, `protenix_base_20250630_v1.0.0` (open weights with the most training data) | 2025-06-30 |
 | `openfold3/` | OpenFold3 | openfold3 0.5.1, OpenBind-0 (`of3-ob-2025-06-30-174k`) | 2025-06-30 |
 
 ## How each model is judged fairly (Option A)
@@ -20,10 +20,10 @@ Each model runs with its newest weights, so models have different training cutof
 - **Which targets count:** a model is judged only on targets it cannot have trained on
   (`new_to_model` in `scores.tsv`):
   - the MVP targets deposited on or after its own cutoff: all 118, except 17 for OpenFold3
-    (cutoff 2025-06-30);
+    and Protenix (cutoff 2025-06-30);
   - for the models trained before 2023-06-01, also their **extended targets**: RNAs deposited
     between their cutoff and 2023-06-01, selected with the MVP rules. That is 49 for Chai-1 and
-    32 for AF3 and Protenix (`results/targets_extended.tsv`, `docs/protocol_changelog.md`).
+    32 for AF3 (`results/targets_extended.tsv`, `docs/protocol_changelog.md`).
     `run.sh` includes them automatically.
 - **Similarity:** `python -m rnadata model-similarity` measures `max_seqid` and `max_tm`
   against the RNA structures released before that model's cutoff. The output is
@@ -35,7 +35,8 @@ Each model runs with its newest weights, so models have different training cutof
     aligned.
   - `--plan` prints how much is reused before anything runs.
 - **Comparing models:** the comparison across all models uses the 17 targets that are new to
-  every model. Chai-1, AF3 and Protenix can also be compared on their 150 shared targets.
+  every model. Chai-1 and AF3 can also be compared on their 150 shared targets, and OpenFold3 and Protenix
+  (same cutoff) on their 17.
 
 ## Running a model
 

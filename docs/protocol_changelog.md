@@ -7,7 +7,8 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 
 - **Change:** each model runs with its newest weights, so the training cutoffs differ:
   - Chai-1: 2021-01-12;
-  - AF3 and Protenix: 2021-09-30;
+  - AF3: 2021-09-30;
+  - Protenix: 2021-09-30 (2025-06-30 since 2026-12-04, see below);
   - Boltz-2: 2023-06-01;
   - OpenFold3 (OpenBind-0): 2025-06-30.
 
@@ -23,7 +24,7 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 ## 2026-12-03: extended target sets for the models trained before 2023-06-01
 
 - **Change:** the MVP selection was run again at the cutoffs of Chai-1 (2021-01-12) and of AF3
-  and Protenix (2021-09-30). The rules are unchanged:
+  and Protenix (2021-09-30 at the time). The rules are unchanged:
   - RNA monomer or homomer;
   - stage 4 filters;
   - stage 5 extraction and coverage check;
@@ -32,7 +33,7 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   Targets whose sequence is not already an MVP target form each model's extended set.
 - **Result:** 50 targets (`config/extended_targets.txt`, `results/targets_extended.tsv`):
   - Chai-1: 49;
-  - AF3 and Protenix: 32.
+  - AF3 and Protenix: 32 (Protenix's 32 were dropped on 2026-12-04, see below).
 
   They were deposited between 2021-03 and 2023-05. Re-running the selection at 2023-06-01
   reproduces the frozen 118 exactly.
@@ -44,17 +45,25 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   - Boltz-2 and OpenFold3, whose training data contain these structures.
   - The comparison across all models, which stays on the targets new to every model.
 
-## 2026-12-04: Protenix runs with its newest open weights
+## 2026-12-04: Protenix runs with protenix_base_20250630_v1.0.0 (cutoff 2025-06-30)
 
-- **Change:** Protenix now runs with `protenix_base_default_v1.0.0` instead of `protenix-v2`.
-- **Reason:** the README says the `protenix-v2` weights are proprietary and not released under
-  an open licence, so they cannot be downloaded.
-- **Effect on the targets:** none. Both models have the same training cutoff (2021-09-30), so
-  Protenix's targets and similarity values are unchanged.
+- **Change:** Protenix runs with `protenix_base_20250630_v1.0.0`.
+  - It is the open Protenix model trained on the most data: same architecture as
+    `protenix_base_default_v1.0.0`, with a training cutoff of 2025-06-30 instead of 2021-09-30.
+  - `protenix-v2` cannot be used: the README says its weights are proprietary and not released
+    under an open licence.
+- **Reason:** like every other model, Protenix runs with its newest available weights (Option A).
+- **Effect:**
+  - Protenix's cutoff equals OpenFold3's, so it is judged on the same 17 MVP targets deposited
+    after 2025-06-30.
+  - Re-running the MVP selection at 2025-06-30 adds no new sequence, so Protenix has no extended
+    set. The extended sets are now Chai-1: 49 and AF3: 32.
+  - Its similarity values are the ones already computed at 2025-06-30, reused by
+    `model-similarity` without recomputing.
 - **Cutoffs re-checked against primary sources** (all by PDB release date):
   - Chai-1: 2021-01-12 (technical report, section 2.1);
   - AF3: 2021-09-30;
-  - Protenix: 2021-09-30 (README);
   - Boltz-2: 2023-06-01 (paper, section 2);
+  - Protenix `protenix_base_20250630_v1.0.0`: 2025-06-30 (README);
   - OpenFold3 OpenBind-0 `of3-ob-2025-06-30-174k`: 2025-06-30 (OpenFold3 parameters reference
     and OpenBind-0 announcement).

@@ -121,7 +121,7 @@ def write_extended(ext: pd.DataFrame, cfg: dict, results: Path = RESULTS,
     from .export import _same_content
     results.mkdir(parents=True, exist_ok=True)
     ext = ext.drop(columns=[c for c in ("observed_idx",) if c in ext.columns])
-    ext.to_csv(results / "targets_extended.tsv", sep="\t", index=False)
+    ext.to_csv(results / "targets_extended.tsv", sep="\t", index=False, lineterminator="\n")
     tids = target_key(ext)
     with open(results / "targets_extended.fasta", "w", encoding="utf-8", newline="\n") as fh:
         for tid, seq in zip(tids, ext["seqres_seq"]):

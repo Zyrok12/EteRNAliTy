@@ -353,124 +353,6 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9LEL_A	af3	2021-09-30	True	0.0	False	0.3215	6TH6_AA	11427.0	2146.0	0.0	218.0
 9QTJ_A	af3	2021-09-30	True	0.0	True	0.7983	4FAW_A	11427.0	2146.0	0.0	208.0
 9C6J_A	af3	2021-09-30	True	0.0	True	0.9541	4FAW_A	11427.0	2146.0	1.0	42.0
-8UTG_B	protenix	2021-09-30	True	0.0	False	0.2446	6C65_B	11427.0	2146.0	4.0	185.0
-23JY_B	protenix	2021-09-30	True	0.0	False	0.473	6M0X_B	11427.0	2146.0	4.0	185.0
-9J6P_A	protenix	2021-09-30	True	0.0	False	0.4378	2OIY_B	11427.0	2146.0	4.0	185.0
-9VSN_B	protenix	2021-09-30	True	0.0	False	0.3764	6JXM_A	11427.0	2146.0	4.0	185.0
-8TSV_D	protenix	2021-09-30	True	0.0	False	0.3965	6BSJ_D	11427.0	2146.0	4.0	184.0
-8VFS_B	protenix	2021-09-30	True	0.0	False	0.3485	5MWI_A	11427.0	2146.0	4.0	177.0
-9RB4_A	protenix	2021-09-30	True	0.0	True	0.905	4NMG_A	11427.0	2146.0	4.0	177.0
-9M6C_C	protenix	2021-09-30	True	0.0	False	0.4795	7AS8_C	11427.0	2146.0	4.0	165.0
-8YAM_A	protenix	2021-09-30	True	0.0	False	0.8779	6E1T_A	11427.0	2146.0	4.0	165.0
-9JA7_A	protenix	2021-09-30	True	0.0	True	0.3934	4QK9_A	11427.0	2146.0	4.0	165.0
-23KA_A	protenix	2021-09-30	True	0.0	False	0.6345	4PCJ_A	11427.0	2146.0	4.0	92.0
-8U5J_A	protenix	2021-09-30	True	0.0	True	0.5266	6E8S_B	11427.0	2146.0	3.0	498.0
-8U5K_C	protenix	2021-09-30	True	0.0	True	0.6625	6C65_B	11427.0	2146.0	4.0	92.0
-8U5T_C	protenix	2021-09-30	True	0.0	False	0.6072	6C65_B	11427.0	2146.0	4.0	92.0
-8U60_C	protenix	2021-09-30	True	0.0	True	0.5647	6C65_B	11427.0	2146.0	4.0	92.0
-8Z8U_B	protenix	2021-09-30	True	0.0	False	0.3905	1F7U_A	11427.0	2146.0	3.0	292.0
-8Z9K_B	protenix	2021-09-30	True	0.0	False	0.3202	6TH6_AA	11427.0	2146.0	3.0	292.0
-9M6D_B	protenix	2021-09-30	True	0.0	False	0.5715	3CUL_A	11427.0	2146.0	3.0	292.0
-8Q6N_A	protenix	2021-09-30	True	0.0	True	0.5203	7ELQ_B	11427.0	2146.0	4.0	87.0
-9G4R_A	protenix	2021-09-30	True	0.0	False	0.4756	486D_A	11427.0	2146.0	3.0	163.0
-9BUN_D	protenix	2021-09-30	True	0.0	False	0.3965	2BTE_D	11427.0	2146.0	3.0	163.0
-8K7W_A	protenix	2021-09-30	True	0.0	False	0.6369	5OB3_A	11427.0	2146.0	4.0	83.0
-9G4Q_B	protenix	2021-09-30	True	0.0	False	0.4967	4MGN_D	11427.0	2146.0	3.0	120.0
-8XZN_A	protenix	2021-09-30	True	0.0	False	0.454	6AZ1_HA	11427.0	2146.0	3.0	120.0
-8K0Y_B	protenix	2021-09-30	True	0.0	False	0.5317	5UD5_D	11427.0	2146.0	3.0	163.0
-8K85_B	protenix	2021-09-30	True	0.0	False	0.3857	5UNE_A	11427.0	2146.0	2.0	511.0
-9X9N_A	protenix	2021-09-30	True	0.0	False	0.4208	5UD5_D	11427.0	2146.0	3.0	82.0
-8K2Z_A	protenix	2021-09-30	True	0.0	False	0.5086	3AM1_B	11427.0	2146.0	3.0	81.0
-8V1I_B	protenix	2021-09-30	True	0.0	False	0.5549	4YYE_D	11427.0	2146.0	3.0	81.0
-9DE6_A	protenix	2021-09-30	True	0.0	False	0.5306	2NUE_A	11427.0	2146.0	2.0	447.0
-9DE8_A	protenix	2021-09-30	True	0.0	False	0.5074	3NDB_C	11427.0	2146.0	3.0	82.0
-9L8F_A	protenix	2021-09-30	True	0.0	False	0.451	3NDB_C	11427.0	2146.0	3.0	81.0
-9XAN_A	protenix	2021-09-30	True	0.0	False	0.4517	3W1K_J	11427.0	2146.0	3.0	81.0
-9XAQ_A	protenix	2021-09-30	True	0.0	False	0.4355	7O80_K	11427.0	2146.0	3.0	81.0
-8K1E_A	protenix	2021-09-30	True	0.0	True	0.5171	1IL2_A	11427.0	2146.0	2.0	447.0
-9DE7_A	protenix	2021-09-30	True	0.0	False	0.5261	4Y4O_A	11427.0	2146.0	2.0	447.0
-9FN2_B	protenix	2021-09-30	True	0.0	False	0.3969	6S0Z_B	11427.0	2146.0	3.0	81.0
-9CFN_A	protenix	2021-09-30	True	0.0	False	0.3854	6D3P_A	11427.0	2146.0	3.0	82.0
-8VT5_A	protenix	2021-09-30	True	0.0	True	0.5394	7N1P_DB	11427.0	2146.0	3.0	81.0
-8VVJ_A	protenix	2021-09-30	True	0.0	True	0.7926	4XWF_A	11427.0	2146.0	3.0	80.0
-9UW0_A	protenix	2021-09-30	True	0.0	False	0.687	3LA5_A	11427.0	2146.0	2.0	312.0
-9HRD_D	protenix	2021-09-30	True	0.0	False	0.4658	6AZ1_HA	11427.0	2146.0	2.0	258.0
-9HRG_D	protenix	2021-09-30	True	0.0	False	0.4611	6AZ1_HA	11427.0	2146.0	2.0	258.0
-8ZAU_A	protenix	2021-09-30	True	0.0	False	0.4028	4BTS_EC	11427.0	2146.0	2.0	258.0
-9IWF_B	protenix	2021-09-30	True	0.0	False	0.6396	6P2H_A	11427.0	2146.0	2.0	258.0
-9IWG_B	protenix	2021-09-30	True	0.0	False	0.6537	4FE5_A	11427.0	2146.0	2.0	258.0
-9HRF_A	protenix	2021-09-30	True	0.0	False	0.448	6MXQ_A	11427.0	2146.0	2.0	258.0
-9LKE_A	protenix	2021-09-30	True	0.0	False	0.6881	3LA5_A	11427.0	2146.0	2.0	258.0
-8KHH_B	protenix	2021-09-30	True	0.0	False	0.654	4FE5_A	11427.0	2146.0	2.0	208.0
-8UPT_A	protenix	2021-09-30	True	0.0	False	0.723	7N1P_DB	11427.0	2146.0	2.0	208.0
-8Z8Q_B	protenix	2021-09-30	True	0.0	False	0.6638	4TZX_A	11427.0	2146.0	2.0	258.0
-9V4U_A	protenix	2021-09-30	True	0.0	False	0.6985	3LA5_A	11427.0	2146.0	2.0	208.0
-8KED_A	protenix	2021-09-30	True	0.0	False	0.6704	4TZX_A	11427.0	2146.0	2.0	208.0
-8UPY_A	protenix	2021-09-30	True	0.0	True	0.856	7N1P_DB	11427.0	2146.0	3.0	78.0
-9LKV_A	protenix	2021-09-30	True	0.0	False	0.6593	4TZX_A	11427.0	2146.0	2.0	208.0
-8V1H_A	protenix	2021-09-30	True	0.0	False	0.4848	7ELE_B	11427.0	2146.0	2.0	208.0
-22MW_A	protenix	2021-09-30	True	0.0	False	0.7425	3Q3Z_B	11427.0	2146.0	3.0	78.0
-22MZ_A	protenix	2021-09-30	True	0.0	False	0.7338	3Q3Z_B	11427.0	2146.0	3.0	78.0
-9E5Q_B	protenix	2021-09-30	True	0.0	True	0.8142	4FRG_B	11427.0	2146.0	3.0	78.0
-12CJ_B	protenix	2021-09-30	True	0.0	False	0.5289	6P2H_A	11427.0	2146.0	2.0	111.0
-22MT_B	protenix	2021-09-30	True	0.0	False	0.7393	3Q3Z_B	11427.0	2146.0	1.0	636.0
-22MX_B	protenix	2021-09-30	True	0.0	False	0.7483	3Q3Z_B	11427.0	2146.0	2.0	111.0
-9EBV_B	protenix	2021-09-30	True	0.0	False	0.3603	6CU1_A	11427.0	2146.0	2.0	80.0
-12CI_B	protenix	2021-09-30	True	0.0	False	0.5226	6P2H_A	11427.0	2146.0	2.0	80.0
-9J4N_A	protenix	2021-09-30	True	0.0	False	0.7017	7O80_K	11427.0	2146.0	2.0	80.0
-9BZC_A	protenix	2021-09-30	True	0.0	False	0.5913	5BTP_B	11427.0	2146.0	2.0	77.0
-9J4O_A	protenix	2021-09-30	True	0.0	True	0.6926	6Z6M_EC	11427.0	2146.0	2.0	77.0
-9NA1_B	protenix	2021-09-30	True	0.0	False	0.3944	4BTS_EC	11427.0	2146.0	1.0	502.0
-9NA7_B	protenix	2021-09-30	True	0.0	False	0.3937	7MQA_C	11427.0	2146.0	1.0	450.0
-8VPV_A	protenix	2021-09-30	True	0.0	True	0.9393	4RZD_A	11427.0	2146.0	1.0	423.0
-8TOZ_A	protenix	2021-09-30	True	0.0	True	0.9834	4RZD_A	11427.0	2146.0	1.0	450.0
-9E9Q_A	protenix	2021-09-30	True	0.0	False	0.4016	4V7H_AB	11427.0	2146.0	1.0	405.0
-9JGM_D	protenix	2021-09-30	True	0.0	False	0.653	4Y1M_A	11427.0	2146.0	2.0	75.0
-8TKK_A	protenix	2021-09-30	True	0.0	True	0.4593	3EGZ_B	11427.0	2146.0	2.0	72.0
-9DIB_B	protenix	2021-09-30	True	0.0	False	0.3982	6XYW_QA	11427.0	2146.0	2.0	75.0
-9DIG_B	protenix	2021-09-30	True	0.0	False	0.364	7NHK_I	11427.0	2146.0	1.0	450.0
-9NAS_D	protenix	2021-09-30	True	0.0	False	0.3958	7MQA_C	11427.0	2146.0	1.0	423.0
-8T5O_A	protenix	2021-09-30	True	0.0	True	0.4519	3EGZ_B	11427.0	2146.0	2.0	70.0
-8UO6_B	protenix	2021-09-30	True	0.0	True	0.5987	7LYF_A	11427.0	2146.0	2.0	68.0
-9NDD_D	protenix	2021-09-30	True	0.0	False	0.3878	3J6B_A	11427.0	2146.0	1.0	177.0
-9E75_A	protenix	2021-09-30	True	0.0	False	0.3592	5DM6_CA	11427.0	2146.0	1.0	189.0
-9NDX_B	protenix	2021-09-30	True	0.0	True	0.3467	3LA5_A	11427.0	2146.0	1.0	161.0
-9NAK_A	protenix	2021-09-30	True	0.0	True	0.4395	6UGG_B	11427.0	2146.0	1.0	189.0
-9X6B_A	protenix	2021-09-30	True	0.0	True	0.8297	1U6B_A	11427.0	2146.0	1.0	81.0
-9V7Q_A	protenix	2021-09-30	True	0.0	True	0.8512	1U6B_A	11427.0	2146.0	1.0	81.0
-9E73_A	protenix	2021-09-30	True	0.0	False	0.3531	5DM6_CA	11427.0	2146.0	1.0	74.0
-9ELY_A	protenix	2021-09-30	True	0.0	False	0.315	1VQ8_A	11427.0	2146.0	1.0	81.0
-9V7P_A	protenix	2021-09-30	True	0.0	True	0.8413	1U6B_A	11427.0	2146.0	1.0	68.0
-9G7C_A	protenix	2021-09-30	True	0.0	False	0.3485	3J79_A	11427.0	2146.0	1.0	65.0
-9N3I_A	protenix	2021-09-30	True	0.0	True	0.8359	6WLT_A	11427.0	2146.0	1.0	65.0
-9K9K_A	protenix	2021-09-30	True	0.0	False	0.6831	1U6B_A	11427.0	2146.0	1.0	60.0
-9K9J_A	protenix	2021-09-30	True	0.0	False	0.6836	1U6B_A	11427.0	2146.0	1.0	59.0
-9E74_A	protenix	2021-09-30	True	0.0	False	0.3719	4V8P_VB	11427.0	2146.0	1.0	60.0
-9KPH_B	protenix	2021-09-30	True	0.0	False	0.3459	6SGC_BC	11427.0	2146.0	0.0	455.0
-9KGH_A	protenix	2021-09-30	True	0.0	False	0.7246	1Y0Q_A	11427.0	2146.0	1.0	52.0
-9KGG_A	protenix	2021-09-30	True	0.0	False	0.7349	1Y0Q_A	11427.0	2146.0	1.0	52.0
-9V7O_A	protenix	2021-09-30	True	0.0	True	0.8534	1U6B_A	11427.0	2146.0	1.0	74.0
-9MQT_A	protenix	2021-09-30	True	0.0	False	0.5845	1Y0Q_A	11427.0	2146.0	1.0	60.0
-9G4J_A	protenix	2021-09-30	True	0.0	True	0.7724	4Y1O_A	11427.0	2146.0	1.0	62.0
-9K9G_A	protenix	2021-09-30	True	0.0	False	0.471	1U6B_A	11427.0	2146.0	1.0	48.0
-9LEE_J	protenix	2021-09-30	True	0.0	False	0.3235	3J79_A	11427.0	2146.0	0.0	303.0
-9X21_A	protenix	2021-09-30	True	0.0	True	0.5532	7EZ2_C	11427.0	2146.0	0.0	285.0
-9UTI_A	protenix	2021-09-30	True	0.0	True	0.9769	7EZ2_C	11427.0	2146.0	0.0	265.0
-9CBU_A	protenix	2021-09-30	True	0.0	True	0.9493	7EZ2_C	11427.0	2146.0	0.0	259.0
-8RUJ_A	protenix	2021-09-30	True	0.0	True	0.9981	4FAW_A	11427.0	2146.0	1.0	42.0
-8RUL_A	protenix	2021-09-30	True	0.0	True	0.9838	4FAW_A	11427.0	2146.0	1.0	41.0
-9QU7_A	protenix	2021-09-30	True	0.0	True	0.9899	4FAW_A	11427.0	2146.0	1.0	49.0
-8TJV_A	protenix	2021-09-30	True	0.0	True	0.5057	7EZ2_C	11427.0	2146.0	0.0	232.0
-9C6I_A	protenix	2021-09-30	True	0.0	True	0.9537	4FAW_A	11427.0	2146.0	1.0	41.0
-9OY3_A	protenix	2021-09-30	True	0.0	True	0.6562	2A64_A	11427.0	2146.0	1.0	37.0
-9OY4_A	protenix	2021-09-30	True	0.0	True	0.6403	2A64_A	11427.0	2146.0	1.0	37.0
-9ZGP_A	protenix	2021-09-30	True	0.0	True	0.6323	2A64_A	11427.0	2146.0	1.0	37.0
-9ZGQ_A	protenix	2021-09-30	True	0.0	True	0.6355	2A64_A	11427.0	2146.0	1.0	37.0
-8TJX_A	protenix	2021-09-30	True	0.0	True	0.5426	7EZ2_C	11427.0	2146.0	0.0	280.0
-9XRD_A	protenix	2021-09-30	True	0.0	False	0.5086	7EZ2_C	11427.0	2146.0	0.0	232.0
-9LEL_A	protenix	2021-09-30	True	0.0	False	0.3215	6TH6_AA	11427.0	2146.0	0.0	218.0
-9QTJ_A	protenix	2021-09-30	True	0.0	True	0.7983	4FAW_A	11427.0	2146.0	0.0	208.0
-9C6J_A	protenix	2021-09-30	True	0.0	True	0.9541	4FAW_A	11427.0	2146.0	1.0	42.0
 8UTG_B	openfold3	2025-06-30	False								
 23JY_B	openfold3	2025-06-30	True	0.0	False	0.473	6M0X_B	17940.0	3131.0	6.0	596.0
 9J6P_A	openfold3	2025-06-30	False								
@@ -589,3 +471,171 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9LEL_A	openfold3	2025-06-30	False								
 9QTJ_A	openfold3	2025-06-30	False								
 9C6J_A	openfold3	2025-06-30	False								
+8UTG_B	protenix	2025-06-30	False								
+23JY_B	protenix	2025-06-30	True	0.0	False	0.473	6M0X_B	17940.0	3131.0	6.0	596.0
+9J6P_A	protenix	2025-06-30	False								
+9VSN_B	protenix	2025-06-30	True	0.0	False	0.3764	6JXM_A	17940.0	3131.0	6.0	596.0
+8TSV_D	protenix	2025-06-30	False								
+8VFS_B	protenix	2025-06-30	False								
+9RB4_A	protenix	2025-06-30	False								
+9M6C_C	protenix	2025-06-30	False								
+8YAM_A	protenix	2025-06-30	False								
+9JA7_A	protenix	2025-06-30	False								
+23KA_A	protenix	2025-06-30	True	0.0	False	0.6345	4PCJ_A	17940.0	3131.0	5.0	565.0
+8U5J_A	protenix	2025-06-30	False								
+8U5K_C	protenix	2025-06-30	False								
+8U5T_C	protenix	2025-06-30	False								
+8U60_C	protenix	2025-06-30	False								
+8Z8U_B	protenix	2025-06-30	False								
+8Z9K_B	protenix	2025-06-30	False								
+9M6D_B	protenix	2025-06-30	False								
+8Q6N_A	protenix	2025-06-30	False								
+9G4R_A	protenix	2025-06-30	False								
+9BUN_D	protenix	2025-06-30	False								
+8K7W_A	protenix	2025-06-30	False								
+9G4Q_B	protenix	2025-06-30	False								
+8XZN_A	protenix	2025-06-30	False								
+8K0Y_B	protenix	2025-06-30	False								
+8K85_B	protenix	2025-06-30	False								
+9X9N_A	protenix	2025-06-30	True	0.0	True	0.6161	8JY0_F	17940.0	3131.0	4.0	459.0
+8K2Z_A	protenix	2025-06-30	False								
+8V1I_B	protenix	2025-06-30	False								
+9DE6_A	protenix	2025-06-30	False								
+9DE8_A	protenix	2025-06-30	False								
+9L8F_A	protenix	2025-06-30	False								
+9XAN_A	protenix	2025-06-30	True	0.0	True	0.5884	8JY0_F	17940.0	3131.0	4.0	450.0
+9XAQ_A	protenix	2025-06-30	True	0.0	True	0.5631	8JY0_F	17940.0	3131.0	4.0	450.0
+8K1E_A	protenix	2025-06-30	False								
+9DE7_A	protenix	2025-06-30	False								
+9FN2_B	protenix	2025-06-30	False								
+9CFN_A	protenix	2025-06-30	False								
+8VT5_A	protenix	2025-06-30	False								
+8VVJ_A	protenix	2025-06-30	False								
+9UW0_A	protenix	2025-06-30	False								
+9HRD_D	protenix	2025-06-30	False								
+9HRG_D	protenix	2025-06-30	False								
+8ZAU_A	protenix	2025-06-30	False								
+9IWF_B	protenix	2025-06-30	False								
+9IWG_B	protenix	2025-06-30	False								
+9HRF_A	protenix	2025-06-30	False								
+9LKE_A	protenix	2025-06-30	False								
+8KHH_B	protenix	2025-06-30	False								
+8UPT_A	protenix	2025-06-30	False								
+8Z8Q_B	protenix	2025-06-30	False								
+9V4U_A	protenix	2025-06-30	False								
+8KED_A	protenix	2025-06-30	False								
+8UPY_A	protenix	2025-06-30	False								
+9LKV_A	protenix	2025-06-30	False								
+8V1H_A	protenix	2025-06-30	False								
+22MW_A	protenix	2025-06-30	True	0.0	False	0.7425	3Q3Z_B	17940.0	3131.0	3.0	381.0
+22MZ_A	protenix	2025-06-30	True	0.0	False	0.7338	3Q3Z_B	17940.0	3131.0	3.0	381.0
+9E5Q_B	protenix	2025-06-30	False								
+12CJ_B	protenix	2025-06-30	True	0.0	False	0.5289	6P2H_A	17940.0	3131.0	3.0	376.0
+22MT_B	protenix	2025-06-30	True	0.0	False	0.7393	3Q3Z_B	17940.0	3131.0	3.0	381.0
+22MX_B	protenix	2025-06-30	True	0.0	False	0.7483	3Q3Z_B	17940.0	3131.0	3.0	376.0
+9EBV_B	protenix	2025-06-30	False								
+12CI_B	protenix	2025-06-30	True	0.0	False	0.5226	6P2H_A	17940.0	3131.0	3.0	366.0
+9J4N_A	protenix	2025-06-30	False								
+9BZC_A	protenix	2025-06-30	False								
+9J4O_A	protenix	2025-06-30	False								
+9NA1_B	protenix	2025-06-30	False								
+9NA7_B	protenix	2025-06-30	False								
+8VPV_A	protenix	2025-06-30	False								
+8TOZ_A	protenix	2025-06-30	False								
+9E9Q_A	protenix	2025-06-30	False								
+9JGM_D	protenix	2025-06-30	False								
+8TKK_A	protenix	2025-06-30	False								
+9DIB_B	protenix	2025-06-30	False								
+9DIG_B	protenix	2025-06-30	False								
+9NAS_D	protenix	2025-06-30	False								
+8T5O_A	protenix	2025-06-30	False								
+8UO6_B	protenix	2025-06-30	False								
+9NDD_D	protenix	2025-06-30	False								
+9E75_A	protenix	2025-06-30	False								
+9NDX_B	protenix	2025-06-30	False								
+9NAK_A	protenix	2025-06-30	False								
+9X6B_A	protenix	2025-06-30	True	0.0	True	0.8297	1U6B_A	17940.0	3131.0	2.0	197.0
+9V7Q_A	protenix	2025-06-30	False								
+9E73_A	protenix	2025-06-30	False								
+9ELY_A	protenix	2025-06-30	False								
+9V7P_A	protenix	2025-06-30	False								
+9G7C_A	protenix	2025-06-30	False								
+9N3I_A	protenix	2025-06-30	False								
+9K9K_A	protenix	2025-06-30	False								
+9K9J_A	protenix	2025-06-30	False								
+9E74_A	protenix	2025-06-30	False								
+9KPH_B	protenix	2025-06-30	False								
+9KGH_A	protenix	2025-06-30	False								
+9KGG_A	protenix	2025-06-30	False								
+9V7O_A	protenix	2025-06-30	False								
+9MQT_A	protenix	2025-06-30	False								
+9G4J_A	protenix	2025-06-30	False								
+9K9G_A	protenix	2025-06-30	False								
+9LEE_J	protenix	2025-06-30	False								
+9X21_A	protenix	2025-06-30	True	0.0	True	0.9499	8TJX_A	17940.0	3131.0	1.0	100.0
+9UTI_A	protenix	2025-06-30	False								
+9CBU_A	protenix	2025-06-30	False								
+8RUJ_A	protenix	2025-06-30	False								
+8RUL_A	protenix	2025-06-30	False								
+9QU7_A	protenix	2025-06-30	False								
+8TJV_A	protenix	2025-06-30	False								
+9C6I_A	protenix	2025-06-30	False								
+9OY3_A	protenix	2025-06-30	False								
+9OY4_A	protenix	2025-06-30	False								
+9ZGP_A	protenix	2025-06-30	True	0.0	True	0.6323	2A64_A	17940.0	3131.0	1.0	76.0
+9ZGQ_A	protenix	2025-06-30	True	0.0	True	0.6355	2A64_A	17940.0	3131.0	1.0	76.0
+8TJX_A	protenix	2025-06-30	False								
+9XRD_A	protenix	2025-06-30	True	0.0	False	0.5011	7YGA_C	17940.0	3131.0	1.0	80.0
+9LEL_A	protenix	2025-06-30	False								
+9QTJ_A	protenix	2025-06-30	False								
+9C6J_A	protenix	2025-06-30	False								
+7SXP_A	protenix	2025-06-30	False								
+7EDL_A	protenix	2025-06-30	False								
+7EDN_A	protenix	2025-06-30	False								
+7MKT_A	protenix	2025-06-30	False								
+7VFT_A	protenix	2025-06-30	False								
+7QP2_A	protenix	2025-06-30	False								
+7QSH_A	protenix	2025-06-30	False								
+8FZA_A	protenix	2025-06-30	False								
+7E9E_A	protenix	2025-06-30	False								
+7E9I_A	protenix	2025-06-30	False								
+7REX_A	protenix	2025-06-30	False								
+8FB3_A	protenix	2025-06-30	False								
+8HZE_B	protenix	2025-06-30	False								
+8HZK_B	protenix	2025-06-30	False								
+7ELQ_B	protenix	2025-06-30	False								
+8ITS_A	protenix	2025-06-30	False								
+7EOG_A	protenix	2025-06-30	False								
+7EOH_A	protenix	2025-06-30	False								
+8EYU_B	protenix	2025-06-30	False								
+8F0N_B	protenix	2025-06-30	False								
+7WIA_A	protenix	2025-06-30	False								
+7WII_A	protenix	2025-06-30	False								
+7OAX_D	protenix	2025-06-30	False								
+8HB8_A	protenix	2025-06-30	False								
+8HBA_B	protenix	2025-06-30	False								
+7MKY_A	protenix	2025-06-30	False								
+7V9E_A	protenix	2025-06-30	False								
+7U4A_A	protenix	2025-06-30	False								
+7EQJ_A	protenix	2025-06-30	False								
+7VNV_B	protenix	2025-06-30	False								
+7VNW_B	protenix	2025-06-30	False								
+7TZS_B	protenix	2025-06-30	False								
+7TDA_A	protenix	2025-06-30	False								
+8HZL_B	protenix	2025-06-30	False								
+7UQ6_A	protenix	2025-06-30	False								
+7UZ0_A	protenix	2025-06-30	False								
+7UR5_C	protenix	2025-06-30	False								
+7URI_A	protenix	2025-06-30	False								
+7EAF_A	protenix	2025-06-30	False								
+7MLW_A	protenix	2025-06-30	False								
+7LYF_A	protenix	2025-06-30	False								
+7LYG_A	protenix	2025-06-30	False								
+8SP9_A	protenix	2025-06-30	False								
+8S95_A	protenix	2025-06-30	False								
+8SA3_B	protenix	2025-06-30	False								
+7XSN_A	protenix	2025-06-30	False								
+7XD7_A	protenix	2025-06-30	False								
+8I7N_A	protenix	2025-06-30	False								
+8HD7_A	protenix	2025-06-30	False								
+7XD4_A	protenix	2025-06-30	False								

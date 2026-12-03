@@ -60,8 +60,8 @@ Which targets each model runs on (column `new_to_model` in `scores.tsv`):
 |---|---|---|
 | Boltz-2 | 118 MVP | 118 |
 | Chai-1 | 118 MVP + 49 extended | 167 |
-| AF3, Protenix | 118 MVP + 32 extended | 150 |
-| OpenFold3 | 118 MVP | 17 (deposited after 2025-06-30) |
+| AF3 | 118 MVP + 32 extended | 150 |
+| OpenFold3, Protenix | 118 MVP | 17 (deposited after 2025-06-30) |
 
 The extended targets (`results/targets_extended.tsv`) are RNAs deposited between the model's
 cutoff and 2023-06-01. See `docs/protocol_changelog.md`.

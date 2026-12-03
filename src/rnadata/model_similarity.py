@@ -196,13 +196,41 @@ def by_model_table(targets: pd.DataFrame, per_cutoff: dict[date, pd.DataFrame],
     return pd.concat(out, ignore_index=True)
 
 
+def _has_rows(old: pd.DataFrame | None, models: list[str], cutoff: date) -> bool:
+    """True if these models already have values at this cutoff: re-running them recomputes."""
+    return old is not None and bool(((old["cutoff"].astype(str) == cutoff.isoformat())
+                                     & old["model"].isin(models) & old["max_tm"].notna()).any())
+
+
+def reuse_same_cutoff(old: pd.DataFrame | None, cutoff: date, needed: set[str],
+                      skip_models: set[str]) -> pd.DataFrame | None:
+    """Similarity already in similarity_by_model.tsv for another model with the same cutoff
+    (e.g. OpenFold3 and Protenix, both 2025-06-30). Used only if it covers every target needed;
+    rows of the models being recomputed now are never reused, and a model that already has
+    values at this cutoff is recomputed, not copied (see run_model_similarity)."""
+    if old is None or not needed:
+        return None
+    rows = old[(old["cutoff"].astype(str) == cutoff.isoformat()) & ~old["model"].isin(skip_models)
+               & old["new_to_model"].astype(str).str.lower().eq("true") & old["max_tm"].notna()]
+    rows = rows.drop_duplicates("target_id")
+    if not needed <= set(rows["target_id"]):
+        return None
+    log.info("cutoff %s: similarity reused from %s", cutoff, ", ".join(sorted(rows["model"].unique())))
+    return rows[rows["target_id"].isin(needed)].reindex(columns=["target_id"] + COLUMNS[4:]).reset_index(drop=True)
+
+
 def run_model_similarity(cfg: dict, models: list[str] | None = None, workers: int = 8,
                          results: Path = REPO_ROOT / "results", plan_only: bool = False) -> pd.DataFrame:
     from .targets import load_targets
     targets = load_targets(results=results)                 # MVP + every extended target
     cutoffs = {m: d for m, d in model_cutoffs(cfg).items() if not models or m in models}
+    path = results / "similarity_by_model.tsv"
+    old = (pd.read_csv(path, sep="\t", dtype={"target_id": str, "model": str, "cutoff": str})
+           if path.exists() else None)
     per_cutoff: dict[date, pd.DataFrame] = {}
     for cut in sorted(set(cutoffs.values())):
+        same = [m for m, d in cutoffs.items() if d == cut]
+        needed = set(_key(targets[new_to_model(targets, cut, same)]))
         if cut == primary_cutoff(cfg) and "max_tm" in targets.columns:   # = stage 7, copy it
             mvp = targets[targets["target_set"] == "mvp"]
             per_cutoff[cut] = pd.DataFrame({
@@ -210,15 +238,14 @@ def run_model_similarity(cfg: dict, models: list[str] | None = None, workers: in
                 "seq_hit": mvp["seq_hit"].values, "max_tm": mvp["max_tm"].values,
                 "max_tm_ref": mvp["max_tm_ref"].values})
             log.info("cutoff %s: stage 7 values copied", cut)
+        elif not _has_rows(old, same, cut) and                 (hit := reuse_same_cutoff(old, cut, needed, set(cutoffs))) is not None:
+            per_cutoff[cut] = hit
         else:
-            per_cutoff[cut] = cutoff_similarity(cut, targets, cfg, workers, plan_only,
-                                                [m for m, d in cutoffs.items() if d == cut])
+            per_cutoff[cut] = cutoff_similarity(cut, targets, cfg, workers, plan_only, same)
     table = by_model_table(targets, per_cutoff, cutoffs)
     if plan_only:
         return table
-    path = results / "similarity_by_model.tsv"
-    if path.exists() and models:   # update only the models run now
-        old = pd.read_csv(path, sep="\t", dtype={"target_id": str, "model": str})
+    if old is not None and models:   # update only the models run now
         table = pd.concat([old[~old["model"].isin(table["model"].unique())], table], ignore_index=True)
-    table.to_csv(path, sep="\t", index=False)
+    table.to_csv(path, sep="\t", index=False, lineterminator="\n")
     return table

@@ -260,7 +260,7 @@ def _write_sets(res):
                      max_tm_ref=["1ABC_A", "2DEF_B"]).to_csv(res / "targets_mvp.tsv", sep="\t", index=False)
     pd.DataFrame({"pdb_id": ["7AAA", "7BBB"], "label_asym_id": "A", "seqres_seq": ["GGGG", "CCCC"],
                   "length": [40, 60], "deposit_date": ["2021-05-01", "2022-03-01"],
-                  "extended_for": ["chai1", "af3,chai1,protenix"]}).to_csv(
+                  "extended_for": ["chai1", "af3,chai1"]}).to_csv(
         res / "targets_extended.tsv", sep="\t", index=False)
 
 
@@ -314,14 +314,14 @@ def test_build_extended_new_sequences_per_early_cutoff(tmp_path, monkeypatch):
     # 7DDD: protein context; 7EEE: > 500 nt; 7CCC: sequence already an MVP target; 9XYZ: in MVP
     assert list(ext.index) == ["7AAA", "7BBB"]
     assert ext.loc["7AAA", "extended_for"] == "chai1"                  # deposited before AF3's cutoff
-    assert ext.loc["7BBB", "extended_for"] == "af3,chai1,protenix"
+    assert ext.loc["7BBB", "extended_for"] == "af3,chai1"
     assert ext.loc["7AAA", "split"] == "reference"                     # main split kept
     frozen = tmp_path / "extended_targets.txt"
     write_extended(ext.reset_index(), cfg, results=tmp_path / "res", frozen_path=frozen)
-    assert read_frozen_extended(frozen) == {"7AAA_A": "chai1", "7BBB_A": "af3,chai1,protenix"}
+    assert read_frozen_extended(frozen) == {"7AAA_A": "chai1", "7BBB_A": "af3,chai1"}
     again = build_extended(chains, mvp, cfg, workers=1, frozen=read_frozen_extended(frozen))
     assert list(again["pdb_id"]) == ["7AAA", "7BBB"]
-    assert list(again["extended_for"]) == ["chai1", "af3,chai1,protenix"]
+    assert list(again["extended_for"]) == ["chai1", "af3,chai1"]
 
 
 def test_similarity_queries_include_extended_targets(tmp_path, monkeypatch):
@@ -338,8 +338,29 @@ def test_similarity_queries_include_extended_targets(tmp_path, monkeypatch):
     monkeypatch.setattr(ms, "cutoff_similarity", fake)
     table = ms.run_model_similarity(load_config(), workers=1, results=tmp_path)
     assert calls[date(2021, 1, 12)] == ["7AAA_A", "7BBB_A", "8ABC_B", "9XYZ_A"]     # chai1
-    assert calls[date(2021, 9, 30)] == ["7BBB_A", "8ABC_B", "9XYZ_A"]               # af3, protenix
+    assert calls[date(2021, 9, 30)] == ["7BBB_A", "8ABC_B", "9XYZ_A"]               # af3
     assert calls[date(2025, 6, 30)] == ["9XYZ_A"]                                   # openfold3
     af3 = table[table["model"] == "af3"].set_index("target_id")
     assert af3.loc["7BBB_A", "new_to_model"] and not af3.loc["7AAA_A", "new_to_model"]
     assert pd.isna(table[(table["model"] == "boltz2")].set_index("target_id").loc["7BBB_A", "max_tm"])
+
+
+def test_same_cutoff_similarity_is_reused_not_recomputed(tmp_path, monkeypatch):
+    import rnadata.model_similarity as ms
+    from rnadata.config import load_config
+    _write_sets(tmp_path)
+    pd.DataFrame({"target_id": ["9XYZ_A", "8ABC_B"], "model": "openfold3", "cutoff": "2025-06-30",
+                  "new_to_model": [True, False], "max_seqid": [0.4, None], "seq_hit": [True, None],
+                  "max_tm": [0.61, None], "max_tm_ref": ["8QQQ_A", None]}).to_csv(
+        tmp_path / "similarity_by_model.tsv", sep="\t", index=False)
+    called = []
+    monkeypatch.setattr(ms, "cutoff_similarity", lambda *a, **k: called.append(a[0]))
+    table = ms.run_model_similarity(load_config(), models=["protenix"], workers=1, results=tmp_path)
+    assert not called                                   # protenix shares openfold3's cutoff
+    p = table[table["model"] == "protenix"].set_index("target_id")
+    assert p.loc["9XYZ_A", "max_tm"] == 0.61 and p.loc["9XYZ_A", "max_tm_ref"] == "8QQQ_A"
+    assert not p.loc["8ABC_B", "new_to_model"]
+    assert set(table["model"]) == {"openfold3", "protenix"}   # other rows kept
+    # recomputing openfold3 itself never reuses its own rows
+    ms.run_model_similarity(load_config(), models=["openfold3"], workers=1, results=tmp_path)
+    assert called == [date(2025, 6, 30)]
