@@ -5,7 +5,7 @@
 #
 # Route: convert the official Dockerfile to an Apptainer definition with spython,
 # then build with --fakeroot. Needs internet on the build node and ~20 GB of scratch.
-# Usage: AF3_TAG=v3.0.1 bash af3/build_image.sh /scratch/$USER/af3
+# Usage: AF3_TAG=v3.0.1 bash models/af3/build_image.sh /scratch/$USER/af3
 set -euo pipefail
 DEST=${1:?usage: build_image.sh <dest_dir>}
 TAG=${AF3_TAG:?set AF3_TAG to the AF3 release tag you will report in the methods}

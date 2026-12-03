@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # AlphaFold 3 runner for a list of input JSONs. Works as a plain bash script (MyDocker)
-# or as a SLURM job (sbatch -p <gpu_partition> af3/run_af3.sbatch <list>).
+# or as a SLURM job (sbatch -p <gpu_partition> models/af3/run_af3.sbatch <list>).
 #SBATCH --job-name=af3
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
@@ -8,7 +8,7 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=af3_%j.out
 #
-# Usage: bash af3/run_af3.sbatch <file listing JSON names, one per line (e.g. order.txt)>
+# Usage: bash models/af3/run_af3.sbatch <file listing JSON names, one per line (e.g. order.txt)>
 # Environment (scripts/mydocker_env.sh sets all of these):
 #   AF3_WEIGHTS  directory holding af3.bin (your own copy; never shared)
 #   AF3_INPUTS   directory with the input JSONs (rna_cache/af3_inputs/<condition>)
@@ -27,7 +27,7 @@ LIST=${1:?usage: run_af3.sbatch <file listing JSON names>}
 MODE=${MODE:-single_seq}
 : "${AF3_WEIGHTS:?}" "${AF3_INPUTS:?}" "${AF3_OUT:?}"
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-[ -n "${SLURM_SUBMIT_DIR:-}" ] && HERE="${SLURM_SUBMIT_DIR}/af3"
+[ -n "${SLURM_SUBMIT_DIR:-}" ] && HERE="${SLURM_SUBMIT_DIR}/models/af3"
 
 if [ -n "${AF3_SIF:-}" ]; then
   RUNNER=(apptainer exec --nv --bind "$AF3_INPUTS,$AF3_OUT,$AF3_WEIGHTS${AF3_DB:+,$AF3_DB}" "$AF3_SIF"
@@ -81,7 +81,7 @@ if [ "$MODE" != data ]; then
     export XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_CLIENT_MEM_FRACTION=0.95
   fi
   echo "GPU: $GPU (compute capability $CAP, ${MEM_MIB} MiB) XLA_FLAGS=$XLA_FLAGS"
-  bash "$HERE/gpu_monitor.sh" "$RUN_DIR/mem.log" &
+  bash "$HERE/../../scripts/gpu_monitor.sh" "$RUN_DIR/mem.log" &
   MON=$!
 fi
 printf "target\tstart\tend\texit_code\tgpu_model\tattempt\n" > "$RUN_DIR/timing.tsv"

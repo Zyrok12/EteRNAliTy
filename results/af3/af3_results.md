@@ -17,7 +17,7 @@ similar earlier structure for only **10 of 118** targets.
 | Apply dataset filtering criteria | Cutoff 2023-06-01; ≤ 4 Å, 20–500 nt, ≤ 10% unknown residues, ≥ 70% modelled; RNA-only contexts | [Dataset](#dataset) |
 | Build the metadata table | `results/metadata.tsv`, `results/targets_mvp.tsv`, now with clusters, Rfam family and `max_tm` | [Dataset](#dataset) |
 | Record exclusions and reasons | 9,527 exclusions, one reason code each, in `results/exclusions.tsv` | [Dataset](#dataset) |
-| Develop the AF3 prediction workflow | `af3/` scripts: install, inputs, V100 settings, resume, logging | [Section 5](#5-af3-workflow-runtime-gpu-memory-and-errors) |
+| Develop the AF3 prediction workflow | `models/af3/` scripts: install, inputs, V100 settings, resume, logging | [Section 5](#5-af3-workflow-runtime-gpu-memory-and-errors) |
 | Run predictions on the selected targets | 118 targets × 3 seeds, all succeeded; accuracy in sections 2–4 | [Sections 2–4](#2-af3-accuracy-by-similarity-group) |
 | Record runtime, GPU memory and errors | 6.6 h on one V100S; peak memory 2.1–6.5 GB; 0 failed runs | [Section 5](#5-af3-workflow-runtime-gpu-memory-and-errors) |
 
@@ -119,7 +119,7 @@ training data". AF3 is often under-confident, though: 30 of its 40 right folds h
 
 ## 5. AF3 workflow, runtime, GPU memory and errors
 
-**Workflow** (`af3/`, run on CentraleSupélec MyDocker: Tesla V100S 32 GB, 15 CPU cores, 2-hour sessions):
+**Workflow** (`models/af3/`, run on CentraleSupélec MyDocker: Tesla V100S 32 GB, 15 CPU cores, 2-hour sessions):
 
 1. **Install** (`setup_af3.sh`): AlphaFold 3 v3.0.5 with Python 3.12 via uv. The weights'
    SHA-256 is recorded in `results/af3/versions.txt`.
@@ -133,7 +133,7 @@ training data". AF3 is often under-confident, though: 30 of its 40 right folds h
    GPUs, and unified memory for cards under 40 GB.
 5. **Logging:**
    - start and end time and exit code per target;
-   - GPU memory sampled every 0.5 s (`gpu_monitor.sh`);
+   - GPU memory sampled every 0.5 s (`scripts/gpu_monitor.sh`);
    - AF3's own log.
 
    `rnadata af3-collect` turns these into `results/af3/af3_runs.tsv`, one row per target and
@@ -207,7 +207,7 @@ target of its job, which includes JAX compilation. Without it the highest is 3.8
 | `results/af3/figures/*.png` | The five figures in this document |
 
 ```
-python scripts/af3_analysis.py            # add --rescore to rerun US-align; --usalign PATH if not on PATH
+python evaluation/af3_analysis.py            # add --rescore to rerun US-align; --usalign PATH if not on PATH
 ```
 
 The script reads `results/targets_mvp.tsv`, `results/natives/` and `results/af3/single_seq/`,

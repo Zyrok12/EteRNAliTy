@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time AlphaFold 3 setup in MyDocker (no Docker/Apptainer needed). Safe to re-run.
-# Usage (from the repo):  source scripts/mydocker_env.sh && bash af3/setup_af3.sh
+# Usage (from the repo):  source scripts/mydocker_env.sh && bash models/af3/setup_af3.sh
 # Weights: download YOUR OWN copy first (terms of use: not shareable):
 #   mkdir -p "$AF3_WEIGHTS" && curl -L -o "$AF3_WEIGHTS/af3.bin.zst" https://storage.googleapis.com/alphafold3/af3.bin.zst
 set -euo pipefail

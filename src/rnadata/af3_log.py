@@ -1,4 +1,4 @@
-"""Turn AF3 job directories (written by af3/run_af3.sbatch) into af3_runs.tsv.
+"""Turn AF3 job directories (written by models/af3/run_af3.sbatch) into af3_runs.tsv.
 
 Job dir layout: timing.tsv (target, start, end, exit_code, gpu_model, attempt),
 mem.log ("<epoch>, <MiB used>" every 500 ms), logs/<target>.log (AF3 stdout+stderr),
