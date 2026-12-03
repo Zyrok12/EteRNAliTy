@@ -11,14 +11,14 @@ structures each model could have trained on.
 
 | Folder | What it holds |
 |---|---|
-| [config/](config/dataset.yaml) | `dataset.yaml`: every rule, threshold, seed and model cutoff. `mvp_targets.txt`: the frozen target list |
+| [config/](config/dataset.yaml) | `dataset.yaml`: every rule, threshold, seed and model cutoff. `mvp_targets.txt`: the frozen 118 targets. `extended_targets.txt`: extra targets for the 2021 models |
 | [src/rnadata/](src/rnadata/) | the Python package: data pipeline (stages 1–8), model inputs and outputs, scoring |
 | [scripts/](scripts/) | MyDocker setup and the data pipeline run (`setup_mydocker.sh`, `run_data.sh`, `mydocker_env.sh`) |
 | [models/](models/README.md) | the prediction models: `setup.sh`, `run.sh`, `status.sh` take the model name; one folder per model (AF3 in `models/af3/`) |
 | [evaluation/](evaluation/) | analysis and figures (`af3_analysis.py`) |
 | [results/](results/) | small shared tables: targets, natives, and one folder per model's predictions and scores |
 | [tests/](tests/) | offline tests: `python -m pytest` |
-| `docs/`, `supplementary/` | reports and side analyses |
+| `docs/`, `supplementary/` | reports and side analyses; [docs/protocol_changelog.md](docs/protocol_changelog.md) lists every change since the protocol freeze |
 
 Large files (the data cache, raw predictions, weights, venvs) never go in git. They live under
 `BASE` on MyDocker (see `scripts/mydocker_env.sh`).

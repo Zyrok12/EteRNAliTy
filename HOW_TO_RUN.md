@@ -23,7 +23,7 @@ This installs the model's own Python environment and weights. It ends with a GPU
 
 ```bash
 bash models/run.sh boltz2 --smoke     # first: 3 targets, to check runtime and memory
-bash models/run.sh boltz2             # then: all 118 targets
+bash models/run.sh boltz2             # then: every target of the model (see below)
 ```
 
 - **Background:** both start the run in the background and return at once, so you can close the
@@ -39,7 +39,7 @@ bash models/status.sh boltz2
 
 It shows:
 - whether the model is running;
-- targets finished out of 118;
+- targets finished out of the model's total;
 - failed runs, with their log file;
 - GPU memory;
 - the last lines of the log.
@@ -54,9 +54,17 @@ python -m rnadata score boltz2        # TM-score vs the native -> results/boltz2
 git add results/boltz2 && git commit -m "Boltz-2 results" && git push
 ```
 
-Each model is judged only on the targets deposited after its own training cutoff (column
-`new_to_model`). For OpenFold3 that is 17 of the 118 targets; for every other model it is all
-118.
+Which targets each model runs on (column `new_to_model` in `scores.tsv`):
+
+| Model | Targets run | Targets judged on |
+|---|---|---|
+| Boltz-2 | 118 MVP | 118 |
+| Chai-1 | 118 MVP + 49 extended | 167 |
+| AF3, Protenix | 118 MVP + 32 extended | 150 |
+| OpenFold3 | 118 MVP | 17 (deposited after 2025-06-30) |
+
+The extended targets (`results/targets_extended.tsv`) are RNAs deposited between the model's
+cutoff and 2023-06-01. See `docs/protocol_changelog.md`.
 
 ## 5. Similarity for each model's cutoff (CPU, once for all models)
 
@@ -69,4 +77,5 @@ This writes `results/similarity_by_model.tsv`: `max_seqid` and `max_tm` of each 
 the structures released before each model's cutoff.
 - **Boltz-2:** its cutoff is the stage 7 cutoff, so its values are copied from stage 7.
 - **Other models:** the work reuses stage 7's saved US-align results and only aligns what changed.
+  The extended targets are searched in full; for the MVP targets, earlier runs are reused.
 - **Resuming:** if the session ends, re-run the same command and it carries on.

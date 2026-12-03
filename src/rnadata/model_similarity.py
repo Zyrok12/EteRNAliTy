@@ -1,8 +1,9 @@
 """Similarity of each MVP target to what a given model could have trained on (Option A).
 
 For a model with training cutoff C:
-  new to the model = MVP targets deposited on/after C (same deposition rule as the test split);
-                     only these are scored for that model
+  new to the model = MVP targets deposited on/after C (same deposition rule as the test split),
+                     plus the model's extended targets (src/rnadata/targets.py); only these are
+                     scored for that model
   references       = RNA chains released before C, by the reference rules (not NA-hybrid,
                      >= reference.length_min nt), whatever their split in the main dataset
 max_seqid (MMseqs2, every reference) and max_tm (US-align, one reference per 90 % cluster) are
@@ -19,6 +20,7 @@ Reusing stage 7 (the slow part is US-align, so that is what is reused):
     contains the max). Only the other chunks, and representatives stage 7 never used, are run.
     Earlier cutoff (AF3, Chai-1, Protenix): most chunks are reused.
     Later cutoff (OpenFold3): every old chunk is reused; only the 2023-2025 chains are new.
+    Extended targets were never stage 7 queries: they are searched against every reference.
 
 Output: results/similarity_by_model.tsv, one row per (target, model).
 """
@@ -42,8 +44,16 @@ def _key(df: pd.DataFrame) -> pd.Series:
     return df["pdb_id"].astype(str) + "_" + df["label_asym_id"].astype(str)
 
 
-def new_to_model(targets: pd.DataFrame, cutoff: date) -> pd.Series:
-    return targets["deposit_date"].fillna("").astype(str) >= cutoff.isoformat()
+def new_to_model(targets: pd.DataFrame, cutoff: date, models: list[str] | None = None) -> pd.Series:
+    """Targets evaluated by any of `models` (all with this cutoff); without models, the MVP
+    deposition rule alone."""
+    from .targets import in_model_set
+    if not models:
+        return targets["deposit_date"].fillna("").astype(str) >= cutoff.isoformat()
+    mask = pd.Series(False, index=targets.index)
+    for m in models:
+        mask |= in_model_set(targets, m, cutoff)
+    return mask
 
 
 def reference_candidates(chains: pd.DataFrame, cutoff: date, cfg: dict) -> pd.DataFrame:
@@ -100,8 +110,8 @@ def plan_query(allowed: set[str], chunks: list | None) -> tuple[tuple[float, str
 
 
 def cutoff_similarity(cutoff: date, targets: pd.DataFrame, cfg: dict, workers: int = 8,
-                      plan_only: bool = False) -> pd.DataFrame:
-    """max_seqid / max_tm of the targets new to a model with this cutoff, against its references."""
+                      plan_only: bool = False, models: list[str] | None = None) -> pd.DataFrame:
+    """max_seqid / max_tm of the targets new to the models with this cutoff, against its references."""
     from . import extract, similarity
     from .cli import read_table
 
@@ -109,9 +119,11 @@ def cutoff_similarity(cutoff: date, targets: pd.DataFrame, cfg: dict, workers: i
     s7 = root / "work" / "similarity"
     work = s7 / "by_cutoff" / cutoff.isoformat()
     work.mkdir(parents=True, exist_ok=True)
-    queries = targets[new_to_model(targets, cutoff)]
+    queries = targets[new_to_model(targets, cutoff, models)]
     if queries.empty:
         return pd.DataFrame(columns=COLUMNS[:1] + COLUMNS[4:])
+    if not plan_only:   # structures of the targets (cached: only missing chains are fetched)
+        queries, _ = extract.run_extract(queries, cfg, workers=workers)
 
     # references at this cutoff: chains not yet in the cache are downloaded once (stage 5 code)
     cand = reference_candidates(read_table(root / "chains.tsv"), cutoff, cfg)
@@ -175,7 +187,8 @@ def by_model_table(targets: pd.DataFrame, per_cutoff: dict[date, pd.DataFrame],
     out = []
     for model, cut in cutoffs.items():
         base = pd.DataFrame({"target_id": _key(targets).values, "model": model,
-                             "cutoff": cut.isoformat(), "new_to_model": new_to_model(targets, cut).values})
+                             "cutoff": cut.isoformat(),
+                             "new_to_model": new_to_model(targets, cut, [model]).values})
         sim = per_cutoff.get(cut)
         if sim is not None and len(sim):
             base = base.merge(sim, on="target_id", how="left")
@@ -185,19 +198,21 @@ def by_model_table(targets: pd.DataFrame, per_cutoff: dict[date, pd.DataFrame],
 
 def run_model_similarity(cfg: dict, models: list[str] | None = None, workers: int = 8,
                          results: Path = REPO_ROOT / "results", plan_only: bool = False) -> pd.DataFrame:
-    from .cli import read_table
-    targets = read_table(results / "targets_mvp.tsv")
+    from .targets import load_targets
+    targets = load_targets(results=results)                 # MVP + every extended target
     cutoffs = {m: d for m, d in model_cutoffs(cfg).items() if not models or m in models}
     per_cutoff: dict[date, pd.DataFrame] = {}
     for cut in sorted(set(cutoffs.values())):
         if cut == primary_cutoff(cfg) and "max_tm" in targets.columns:   # = stage 7, copy it
+            mvp = targets[targets["target_set"] == "mvp"]
             per_cutoff[cut] = pd.DataFrame({
-                "target_id": _key(targets).values, "max_seqid": targets["max_seqid"].values,
-                "seq_hit": targets["seq_hit"].values, "max_tm": targets["max_tm"].values,
-                "max_tm_ref": targets["max_tm_ref"].values})
+                "target_id": _key(mvp).values, "max_seqid": mvp["max_seqid"].values,
+                "seq_hit": mvp["seq_hit"].values, "max_tm": mvp["max_tm"].values,
+                "max_tm_ref": mvp["max_tm_ref"].values})
             log.info("cutoff %s: stage 7 values copied", cut)
         else:
-            per_cutoff[cut] = cutoff_similarity(cut, targets, cfg, workers, plan_only)
+            per_cutoff[cut] = cutoff_similarity(cut, targets, cfg, workers, plan_only,
+                                                [m for m, d in cutoffs.items() if d == cut])
     table = by_model_table(targets, per_cutoff, cutoffs)
     if plan_only:
         return table

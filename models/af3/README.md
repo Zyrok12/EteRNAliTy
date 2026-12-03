@@ -16,7 +16,7 @@ out of git.
 ```bash
 source scripts/mydocker_env.sh                    # AF3_DIR, AF3_WEIGHTS, AF3_INPUTS, AF3_OUT
 bash models/af3/setup_af3.sh                      # once: AF3 source + venv, unpacks the weights
-python -m rnadata af3-inputs                      # input JSONs -> $AF3_INPUTS (from targets_mvp.tsv)
+python -m rnadata af3-inputs                      # input JSONs -> $AF3_INPUTS (MVP + AF3's 32 extended targets)
 
 bash models/af3/smoke_list.sh > "$AF3_OUT/smoke.txt"          # 3 targets (~76/150/400 nt)
 bash models/af3/run_af3.sbatch "$AF3_OUT/smoke.txt"
@@ -28,7 +28,8 @@ python evaluation/af3_analysis.py                             # scores, figures,
 ```
 
 - **Resuming:** targets that already have a model are skipped, so re-run the script after a
-  session ends.
+  session ends. To run only the 32 extended targets, re-run the full list: the 118 already done
+  are skipped.
 - **SLURM:** the same script works as a job with `sbatch -p <gpu_partition> models/af3/run_af3.sbatch <list>`.
 - **Apptainer:** if you need an image instead of a venv, use `build_image.sh` (set `AF3_SIF`).
 

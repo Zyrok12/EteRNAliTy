@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import __version__
-from .config import cache_dir, frozen_targets, model_cutoffs, primary_cutoff
+from .config import REPO_ROOT, cache_dir, frozen_targets, model_cutoffs, primary_cutoff
 from .query import CANDIDATES_NAME
 
 MVP_CONTEXTS = {"rna_monomer", "rna_homomer"}
@@ -106,6 +106,11 @@ def write_outputs(meta: pd.DataFrame, excl: pd.DataFrame, flow: list[tuple], cfg
     nat = res / "natives"
     nat.mkdir(exist_ok=True)
     wanted = {f"{target_id(r)}.pdb.gz" for r in mvp.to_dict("records")}
+    ext_list = cfg.get("extended_targets")   # natives of the extended targets are kept too
+    if ext_list and (Path(ext_list) if Path(ext_list).is_absolute() else REPO_ROOT / ext_list).exists():
+        from .targets import read_frozen_extended
+        p = Path(ext_list) if Path(ext_list).is_absolute() else REPO_ROOT / ext_list
+        wanted |= {f"{t}.pdb.gz" for t in read_frozen_extended(p)}
     for old in nat.glob("*.pdb.gz"):
         if old.name not in wanted:
             old.unlink()

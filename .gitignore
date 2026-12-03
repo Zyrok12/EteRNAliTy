@@ -55,6 +55,7 @@ desktop.ini
 *.md
 !/README.md
 !/HOW_TO_RUN.md
+!docs/protocol_changelog.md
 !models/README.md
 !models/*/README.md
 !results/af3/af3_results.md

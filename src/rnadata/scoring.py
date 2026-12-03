@@ -4,8 +4,9 @@ US-align -mol RNA -TMscore 1: residues are paired by position (prediction and na
 SEQRES numbering), the prediction is superposed on the native, and the TM-score is normalised by
 the native's length. TM >= 0.45 = same RNA fold.
 
-Option A: each model is judged only on the targets new to it (deposited on/after its own training
-cutoff, column new_to_model). Its similarity values are in results/similarity_by_model.tsv.
+Option A: each model is judged only on the targets new to it (column new_to_model): the MVP targets
+deposited on/after its own training cutoff, plus its extended targets (src/rnadata/targets.py).
+Its similarity values are in results/similarity_by_model.tsv.
 """
 from __future__ import annotations
 
@@ -36,9 +37,9 @@ def parse_tm_rmsd(outfmt2: str) -> tuple[float, float]:
 
 
 def new_to_model(targets: pd.DataFrame, model: str, cfg: dict) -> pd.Series:
-    """True where the target was deposited on/after the model's training cutoff."""
-    cut = model_cutoffs(cfg)[model].isoformat()
-    return targets["deposit_date"].fillna("").astype(str) >= cut
+    """True for the targets the model is evaluated on (see targets.in_model_set)."""
+    from .targets import in_model_set
+    return in_model_set(targets, model, model_cutoffs(cfg)[model])
 
 
 def score_model(model: str, targets: pd.DataFrame, cfg: dict, results: Path = RESULTS) -> pd.DataFrame:

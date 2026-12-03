@@ -21,7 +21,7 @@ TEXT_COLS = {"pdb_id", "entity_id", "label_asym_id", "auth_asym_id", "chain", "p
              "deposit_date", "release_date", "method", "title", "organism", "seqres_seq",
              "observed_seq", "modified_list", "ligands", "split", "context", "structure_path",
              "clu100", "clu90", "clu80", "rfam_acc", "rfam_id", "max_tm_ref", "rule_code",
-             "observed_value", "threshold"}
+             "observed_value", "threshold", "extended_for", "target_set"}
 BOOL_COLS = {"is_rep", "seq_hit"}
 RULE_ORDER = ["NA_HYBRID", "NO_RESOLUTION", "RES_GT_4", "LEN_LT_20", "LEN_GT_500",
               "UNKNOWN_RES", "LEN_LT_10", "DOWNLOAD_FAILED", "PARSE_ERROR", "LOW_COVERAGE"]
@@ -158,24 +158,28 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--condition", required=True, choices=["single_seq", "msa"])
     c.add_argument("--predictions", type=Path, default=None)
     i = sub.add_parser("af3-inputs", help="write AF3 input JSONs from a targets table (no cache needed)")
-    i.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
+    i.add_argument("--targets", type=Path, default=None,
+                   help="default: the MVP plus AF3's extended targets")
     i.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
 
     from .models import MODELS
     mi = sub.add_parser("model-inputs", help="input files for boltz2 / chai1 / protenix / openfold3")
     mi.add_argument("model", choices=MODELS)
     mi.add_argument("--out", type=Path, required=True, help="folder for the input files")
-    mi.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
     mi.add_argument("--smoke", action="store_true", help="only the 3 smoke-test targets (~76/150/400 nt)")
+    mi.add_argument("--results", type=Path, default=REPO_ROOT / "results")
     mc = sub.add_parser("model-collect", help="top-ranked predictions + run log -> results/<model>/")
     mc.add_argument("model", choices=MODELS)
     mc.add_argument("--pred-dir", type=Path, required=True, help="$PRED_OUT/<model> on the cluster")
-    mc.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
     mc.add_argument("--results", type=Path, default=REPO_ROOT / "results")
     sc = sub.add_parser("score", help="TM-score of each top-ranked prediction vs the native")
     sc.add_argument("models", nargs="+", help="af3 and/or " + ", ".join(MODELS))
     sc.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
 
+    et = sub.add_parser("extended-targets",
+                        help="extra targets for models trained before the primary cutoff")
+    et.add_argument("--workers", type=int, default=8)
+    et.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
     ms = sub.add_parser("model-similarity",
                         help="max_seqid / max_tm against each model's own pre-cutoff structures")
     ms.add_argument("--models", default=None, help="comma-separated; default every model with a cutoff")
@@ -188,17 +192,18 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if a.cmd == "model-inputs":
         from .models import write_inputs
-        targets = read_table(a.targets)
+        from .targets import load_targets
+        targets = load_targets(a.model, a.results)          # MVP + this model's extended targets
         if a.smoke:
-            targets = smoke_targets(targets)
+            targets = smoke_targets(targets[targets["target_set"] == "mvp"])
         n = write_inputs(a.model, targets, a.out)
         print(f"{n} {a.model} inputs -> {a.out}")
     elif a.cmd == "model-collect":
         import shutil
         from .models import collect_predictions, collect_runs
+        from .targets import load_targets, target_key
         out = a.results / a.model
-        t = read_table(a.targets)
-        tids = (t["pdb_id"].astype(str) + "_" + t["label_asym_id"].astype(str)).tolist()
+        tids = target_key(load_targets(a.model, a.results)).tolist()
         pred = collect_predictions(a.model, a.pred_dir / "raw", tids, out)
         runs = collect_runs(a.pred_dir / "runs", a.model, out / f"{a.model}_runs.tsv")
         if (a.pred_dir / "versions.txt").exists():
@@ -209,13 +214,25 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "score":
         from .scoring import score_model
         cfg = load_config(a.config)
-        t = read_table(REPO_ROOT / "results" / "targets_mvp.tsv")
+        from .targets import load_targets
         for m in a.models:
-            df = score_model(m, t, cfg)
+            df = score_model(m, load_targets(m), cfg)
             new = df[df["new_to_model"]]
             print(f"{m}: {len(df)} scored, {len(new)} new to the model (deposited after its cutoff); "
                   f"median TM {new['tm'].median():.3f}, right fold {int(new['right_fold'].sum())}/{len(new)}"
                   if len(new) else f"{m}: nothing to score")
+    elif a.cmd == "extended-targets":
+        from .targets import build_extended, read_frozen_extended, write_extended
+        cfg = load_config(a.config)
+        p = cfg.get("extended_targets")
+        frozen_path = (REPO_ROOT / p) if p else None
+        frozen = read_frozen_extended(frozen_path) if frozen_path and frozen_path.exists() else None
+        ext = build_extended(read_table(cache_dir(cfg) / "chains.tsv"),
+                             read_table(REPO_ROOT / "results" / "targets_mvp.tsv"), cfg, a.workers, frozen)
+        write_extended(ext, cfg, frozen_path=frozen_path)
+        print(f"{len(ext)} extended targets{' (frozen list)' if frozen else ''} -> results/targets_extended.tsv")
+        for m in sorted({m for v in ext["extended_for"] for m in str(v).split(",") if m}):
+            print(f"  {m}: {int(ext['extended_for'].str.contains(m).sum())}")
     elif a.cmd == "model-similarity":
         from .model_similarity import run_model_similarity
         cfg = load_config(a.config)
@@ -227,8 +244,9 @@ def main(argv: list[str] | None = None) -> None:
                                        **{c: (c, "sum" if c != "max_tm" else "count") for c in cols}).to_string())
     elif a.cmd == "af3-inputs":
         from .export import write_af3_inputs
+        from .targets import load_targets
         cfg = load_config(a.config)
-        targets = read_table(a.targets)
+        targets = read_table(a.targets) if a.targets else load_targets("af3")
         write_af3_inputs(targets, cfg, cache_dir(cfg))
         print(f"{len(targets)} targets -> {cache_dir(cfg) / 'af3_inputs'}")
     elif a.cmd == "run":

@@ -6,9 +6,9 @@
 # (max_tm) is measured against chains released before its own cutoff (Option A, 2026-12-03).
 cutoffs:
   boltz2:    {date: 2023-06-01, semantics: release, weights: "boltz 2.2.1",          source: "Boltz-2 report / model card"}
-  chai1:     {date: 2021-01-12, semantics: unknown, weights: "chai_lab 0.6.1",       source: "Chai-1 technical report (brief: Jan 2021)"}
+  chai1:     {date: 2021-01-12, semantics: release, weights: "chai_lab 0.6.1",       source: "Chai-1 technical report, section 2.1 (PDB release date)"}
   af3:       {date: 2021-09-30, semantics: release, weights: "af3.bin (AF3 v3.0.5)", source: "AF3 paper"}
-  protenix:  {date: 2021-09-30, semantics: release, weights: "protenix-v2 (protenix 2.0.0)", source: "Protenix docs/supported_models.md"}
+  protenix:  {date: 2021-09-30, semantics: release, weights: "protenix_base_default_v1.0.0 (protenix 2.0.0)", source: "Protenix README + docs/supported_models.md (protenix-v2 weights are proprietary)"}
   openfold3: {date: 2025-06-30, semantics: release, weights: "OpenBind-0 of3-ob-2025-06-30-174k (openfold3 0.5.1)", source: "OpenFold3 parameters reference / OpenBind-0 blog"}
 # The dataset split (test / reference / grey) and the 118 MVP targets use this date. It is fixed
 # on purpose: a later per-model cutoff (OpenFold3) changes only that model's evaluation subset.
@@ -33,6 +33,7 @@ similarity:
   chunk_size: 500         # references per saved work unit (each a few minutes at most)
 
 mvp_targets: config/mvp_targets.txt   # frozen 118-target list (2026-11-28); null = recompute from the data
+extended_targets: config/extended_targets.txt   # extra targets for models with a cutoff before 2023-06-01 (2026-12-03)
 
 seeds: [1, 2, 3]               # shared with the Boltz-2 / Chai-1 runners
 rfam_release: "15.1"

@@ -234,7 +234,7 @@ def test_by_model_table_and_primary_cutoff_copied(tmp_path, monkeypatch):
     t.to_csv(tmp_path / "targets_mvp.tsv", sep="\t", index=False)
     calls = []
 
-    def fake(cut, targets, cfg, workers, plan_only=False):
+    def fake(cut, targets, cfg, workers, plan_only=False, models=None):
         calls.append(cut)
         new = targets[ms.new_to_model(targets, cut)]
         return pd.DataFrame({"target_id": ms._key(new).values, "max_tm": 0.5})
@@ -250,3 +250,96 @@ def test_by_model_table_and_primary_cutoff_copied(tmp_path, monkeypatch):
     assert not of3.loc["8ABC_B", "new_to_model"] and pd.isna(of3.loc["8ABC_B", "max_tm"])
     assert set(table["model"]) == {"af3", "boltz2", "chai1", "protenix", "openfold3"}
     assert (tmp_path / "similarity_by_model.tsv").exists()
+
+
+# ---- extended targets ------------------------------------------------------------------------
+
+def _write_sets(res):
+    res.mkdir(parents=True, exist_ok=True)
+    targets().assign(max_seqid=[0.9, 0.2], seq_hit=[True, True], max_tm=[0.7, 0.3],
+                     max_tm_ref=["1ABC_A", "2DEF_B"]).to_csv(res / "targets_mvp.tsv", sep="\t", index=False)
+    pd.DataFrame({"pdb_id": ["7AAA", "7BBB"], "label_asym_id": "A", "seqres_seq": ["GGGG", "CCCC"],
+                  "length": [40, 60], "deposit_date": ["2021-05-01", "2022-03-01"],
+                  "extended_for": ["chai1", "af3,chai1,protenix"]}).to_csv(
+        res / "targets_extended.tsv", sep="\t", index=False)
+
+
+def test_load_targets_and_model_sets(tmp_path):
+    from rnadata.config import load_config, model_cutoffs
+    from rnadata.targets import in_model_set, load_targets, target_key
+    _write_sets(tmp_path)
+    cut = model_cutoffs(load_config())
+    chai, af3 = load_targets("chai1", tmp_path), load_targets("af3", tmp_path)
+    assert list(target_key(chai)) == ["9XYZ_A", "8ABC_B", "7AAA_A", "7BBB_A"]
+    assert list(target_key(af3)) == ["9XYZ_A", "8ABC_B", "7BBB_A"]
+    assert set(load_targets("boltz2", tmp_path)["target_set"]) == {"mvp"}
+    t = load_targets(results=tmp_path)
+    assert list(in_model_set(t, "chai1", cut["chai1"])) == [True, True, True, True]
+    assert list(in_model_set(t, "af3", cut["af3"])) == [True, True, False, True]
+    assert list(in_model_set(t, "boltz2", cut["boltz2"])) == [True, True, False, False]
+    assert list(in_model_set(t, "openfold3", cut["openfold3"])) == [True, False, False, False]
+
+
+def test_model_inputs_include_the_models_extended_targets(tmp_path):
+    from rnadata.cli import main
+    _write_sets(tmp_path / "res")
+    main(["model-inputs", "chai1", "--out", str(tmp_path / "in"), "--results", str(tmp_path / "res")])
+    assert (tmp_path / "in" / "order.txt").read_text().split() == ["8ABC_B", "7AAA_A", "7BBB_A", "9XYZ_A"]   # by length
+    main(["model-inputs", "protenix", "--out", str(tmp_path / "in2"), "--results", str(tmp_path / "res")])
+    assert "7AAA_A" not in (tmp_path / "in2" / "order.txt").read_text()
+
+
+def test_build_extended_new_sequences_per_early_cutoff(tmp_path, monkeypatch):
+    from rnadata import extract
+    from rnadata.config import load_config
+    from rnadata.targets import build_extended, read_frozen_extended, write_extended
+    monkeypatch.setenv("RNA_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setattr(extract, "run_extract", lambda df, cfg, workers=4: (
+        df.assign(n_observed=df["length"], coverage=1.0, structure_path="none"), df.iloc[:0]))
+    base = dict(label_asym_id="A", polymer_type="RNA", context="rna_monomer", resolution=2.5,
+                n_unknown=0, release_date="2024-01-01", split="reference")
+    chains = pd.DataFrame([
+        {**base, "pdb_id": "7AAA", "seqres_seq": "G" * 40, "length": 40, "deposit_date": "2021-05-01"},
+        {**base, "pdb_id": "7BBB", "seqres_seq": "C" * 60, "length": 60, "deposit_date": "2022-03-01"},
+        {**base, "pdb_id": "7CCC", "seqres_seq": "A" * 50, "length": 50, "deposit_date": "2022-04-01"},
+        {**base, "pdb_id": "7DDD", "seqres_seq": "U" * 30, "length": 30, "deposit_date": "2022-05-01",
+         "context": "protein_rna"},
+        {**base, "pdb_id": "7EEE", "seqres_seq": "AC" * 300, "length": 600, "deposit_date": "2022-06-01"},
+        {**base, "pdb_id": "9XYZ", "seqres_seq": "GA" * 40, "length": 80, "deposit_date": "2024-02-01",
+         "split": "test"},
+    ])
+    mvp = pd.DataFrame({"seqres_seq": ["A" * 50, "GA" * 40]})     # 7CCC's sequence is in the MVP
+    cfg = load_config()
+    ext = build_extended(chains, mvp, cfg, workers=1).set_index("pdb_id")
+    # 7DDD: protein context; 7EEE: > 500 nt; 7CCC: sequence already an MVP target; 9XYZ: in MVP
+    assert list(ext.index) == ["7AAA", "7BBB"]
+    assert ext.loc["7AAA", "extended_for"] == "chai1"                  # deposited before AF3's cutoff
+    assert ext.loc["7BBB", "extended_for"] == "af3,chai1,protenix"
+    assert ext.loc["7AAA", "split"] == "reference"                     # main split kept
+    frozen = tmp_path / "extended_targets.txt"
+    write_extended(ext.reset_index(), cfg, results=tmp_path / "res", frozen_path=frozen)
+    assert read_frozen_extended(frozen) == {"7AAA_A": "chai1", "7BBB_A": "af3,chai1,protenix"}
+    again = build_extended(chains, mvp, cfg, workers=1, frozen=read_frozen_extended(frozen))
+    assert list(again["pdb_id"]) == ["7AAA", "7BBB"]
+    assert list(again["extended_for"]) == ["chai1", "af3,chai1,protenix"]
+
+
+def test_similarity_queries_include_extended_targets(tmp_path, monkeypatch):
+    import rnadata.model_similarity as ms
+    from rnadata.config import load_config
+    _write_sets(tmp_path)
+    calls = {}
+
+    def fake(cut, targets, cfg, workers, plan_only=False, models=None):
+        q = targets[ms.new_to_model(targets, cut, models)]
+        calls[cut] = sorted(ms._key(q))
+        return pd.DataFrame({"target_id": ms._key(q).values, "max_tm": 0.5})
+
+    monkeypatch.setattr(ms, "cutoff_similarity", fake)
+    table = ms.run_model_similarity(load_config(), workers=1, results=tmp_path)
+    assert calls[date(2021, 1, 12)] == ["7AAA_A", "7BBB_A", "8ABC_B", "9XYZ_A"]     # chai1
+    assert calls[date(2021, 9, 30)] == ["7BBB_A", "8ABC_B", "9XYZ_A"]               # af3, protenix
+    assert calls[date(2025, 6, 30)] == ["9XYZ_A"]                                   # openfold3
+    af3 = table[table["model"] == "af3"].set_index("target_id")
+    assert af3.loc["7BBB_A", "new_to_model"] and not af3.loc["7AAA_A", "new_to_model"]
+    assert pd.isna(table[(table["model"] == "boltz2")].set_index("target_id").loc["7BBB_A", "max_tm"])

@@ -12,5 +12,5 @@ mkdir -p "$WEIGHTS/protenix"
 
 echo "== 2/2 GPU check"
 check_torch_gpu
-write_versions "package=protenix $VERSION" "weights=protenix-v2 (training cutoff 2021-09-30)"
+write_versions "package=protenix $VERSION" "weights=protenix_base_default_v1.0.0 (training cutoff 2021-09-30)"
 echo "Protenix ready. Next: bash models/run.sh protenix --smoke   (downloads the weights first)"

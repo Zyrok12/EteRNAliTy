@@ -17,7 +17,11 @@ else
   echo "state:    not running"
 fi
 
-n_targets=$(($(wc -l < "$REPO/results/targets_mvp.tsv") - 1))
+if [ -f "$OUT/inputs/order.txt" ]; then          # MVP + this model's extended targets
+  n_targets=$(grep -c . "$OUT/inputs/order.txt")
+else
+  n_targets=$(rnadata_py -c "from rnadata.targets import load_targets; print(len(load_targets('$MODEL')))")
+fi
 n_units=$(wc -w <<< "$UNITS")
 n_done=$(find "$RAW" -name ".done_*" 2> /dev/null | wc -l)
 n_targets_done=0
