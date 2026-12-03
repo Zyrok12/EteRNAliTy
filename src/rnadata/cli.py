@@ -46,6 +46,12 @@ def write_table(df: pd.DataFrame, path: Path) -> None:
     tmp.replace(path)
 
 
+def smoke_targets(targets: pd.DataFrame, lengths=(76, 150, 400)) -> pd.DataFrame:
+    """One target closest to each length: a quick check of runtime and memory before a full run."""
+    idx = [(targets["length"] - n).abs().idxmin() for n in lengths]
+    return targets.loc[sorted(set(idx))]
+
+
 def parse_stages(spec: str) -> list[int]:
     out: list[int] = []
     for part in spec.split(","):
@@ -154,9 +160,72 @@ def main(argv: list[str] | None = None) -> None:
     i = sub.add_parser("af3-inputs", help="write AF3 input JSONs from a targets table (no cache needed)")
     i.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
     i.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
+
+    from .models import MODELS
+    mi = sub.add_parser("model-inputs", help="input files for boltz2 / chai1 / protenix / openfold3")
+    mi.add_argument("model", choices=MODELS)
+    mi.add_argument("--out", type=Path, required=True, help="folder for the input files")
+    mi.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
+    mi.add_argument("--smoke", action="store_true", help="only the 3 smoke-test targets (~76/150/400 nt)")
+    mc = sub.add_parser("model-collect", help="top-ranked predictions + run log -> results/<model>/")
+    mc.add_argument("model", choices=MODELS)
+    mc.add_argument("--pred-dir", type=Path, required=True, help="$PRED_OUT/<model> on the cluster")
+    mc.add_argument("--targets", type=Path, default=REPO_ROOT / "results" / "targets_mvp.tsv")
+    mc.add_argument("--results", type=Path, default=REPO_ROOT / "results")
+    sc = sub.add_parser("score", help="TM-score of each top-ranked prediction vs the native")
+    sc.add_argument("models", nargs="+", help="af3 and/or " + ", ".join(MODELS))
+    sc.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
+
+    ms = sub.add_parser("model-similarity",
+                        help="max_seqid / max_tm against each model's own pre-cutoff structures")
+    ms.add_argument("--models", default=None, help="comma-separated; default every model with a cutoff")
+    ms.add_argument("--workers", type=int, default=8)
+    ms.add_argument("--plan", action="store_true",
+                    help="only count what stage 7 lets us reuse and what is left to run")
+    ms.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
+
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    if a.cmd == "af3-inputs":
+    if a.cmd == "model-inputs":
+        from .models import write_inputs
+        targets = read_table(a.targets)
+        if a.smoke:
+            targets = smoke_targets(targets)
+        n = write_inputs(a.model, targets, a.out)
+        print(f"{n} {a.model} inputs -> {a.out}")
+    elif a.cmd == "model-collect":
+        import shutil
+        from .models import collect_predictions, collect_runs
+        out = a.results / a.model
+        t = read_table(a.targets)
+        tids = (t["pdb_id"].astype(str) + "_" + t["label_asym_id"].astype(str)).tolist()
+        pred = collect_predictions(a.model, a.pred_dir / "raw", tids, out)
+        runs = collect_runs(a.pred_dir / "runs", a.model, out / f"{a.model}_runs.tsv")
+        if (a.pred_dir / "versions.txt").exists():
+            shutil.copyfile(a.pred_dir / "versions.txt", out / "versions.txt")
+        print(f"{len(pred)}/{len(tids)} targets with a prediction -> {out}")
+        if len(runs):
+            print(runs.groupby("status").size().to_string())
+    elif a.cmd == "score":
+        from .scoring import score_model
+        cfg = load_config(a.config)
+        t = read_table(REPO_ROOT / "results" / "targets_mvp.tsv")
+        for m in a.models:
+            df = score_model(m, t, cfg)
+            new = df[df["new_to_model"]]
+            print(f"{m}: {len(df)} scored, {len(new)} new to the model (deposited after its cutoff); "
+                  f"median TM {new['tm'].median():.3f}, right fold {int(new['right_fold'].sum())}/{len(new)}"
+                  if len(new) else f"{m}: nothing to score")
+    elif a.cmd == "model-similarity":
+        from .model_similarity import run_model_similarity
+        cfg = load_config(a.config)
+        table = run_model_similarity(cfg, a.models.split(",") if a.models else None, a.workers,
+                                     plan_only=a.plan)
+        new = table[table["new_to_model"].astype(bool)]
+        cols = ["n_chunks_reused", "n_aligned", "max_tm"]
+        print(new.groupby("model").agg(targets=("target_id", "size"),
+                                       **{c: (c, "sum" if c != "max_tm" else "count") for c in cols}).to_string())
+    elif a.cmd == "af3-inputs":
         from .export import write_af3_inputs
         cfg = load_config(a.config)
         targets = read_table(a.targets)

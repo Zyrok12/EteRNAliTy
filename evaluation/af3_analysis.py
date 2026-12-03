@@ -1,6 +1,6 @@
 """AF3 accuracy on the 118 MVP targets against their similarity to pre-cutoff structures.
 
-    python scripts/af3_analysis.py [--rescore] [--usalign PATH]
+    python evaluation/af3_analysis.py [--rescore] [--usalign PATH]
 
 1. Scores each top-ranked AF3 model against its native chain with US-align (-mol RNA -TMscore 1:
    residues matched by position, TM normalised by the native) -> results/af3/af3_scores.tsv.

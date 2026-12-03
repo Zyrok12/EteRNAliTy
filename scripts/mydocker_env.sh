@@ -13,6 +13,12 @@ export AF3_WEIGHTS="$BASE/af3_weights"          # your own af3.bin (never in the
 export AF3_INPUTS="$RNA_CACHE/af3_inputs/single_seq"
 export AF3_OUT="$BASE/af3_out"
 
+# Boltz-2 / Chai-1 / Protenix / OpenFold3 (models/<model>/setup.sh and run.sh)
+export PRED_OUT="$BASE/predictions"             # inputs, raw outputs and run logs per model
+export VENVS="$BASE/venvs"                      # one Python environment per model
+export WEIGHTS="$BASE/weights"                  # model weights
+mkdir -p "$BASE/logs"
+
 export PATH="$BASE/venvs/rnadata/bin:$MAMBA_ROOT_PREFIX/envs/tools/bin:$MAMBA_ROOT_PREFIX/bin:$PATH"
 export UV_CACHE_DIR="$BASE/.cache/uv"
 export PIP_CACHE_DIR="$BASE/.cache/pip"

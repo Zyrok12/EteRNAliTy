@@ -20,6 +20,7 @@ rna_cache/
 *.pdb.gz
 !results/natives/*.pdb.gz
 !results/af3/**/*.cif.gz
+!results/*/models/*.cif.gz
 !tests/data/*.cif.gz
 # prediction outputs and container images (share summary tables instead)
 af3_out/
@@ -52,5 +53,9 @@ desktop.ini
 
 # ---- Local notes, not shared -----------------------------------------------
 *.md
+!/README.md
+!/HOW_TO_RUN.md
+!models/README.md
+!models/*/README.md
 !results/af3/af3_results.md
 docs/*.html

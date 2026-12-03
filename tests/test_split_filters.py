@@ -39,7 +39,8 @@ def test_annotate_adds_columns():
                                             release_date="2024-03-01")]), CFG)
     assert list(df["split"]) == ["reference", "test"]
     assert list(df["post_cutoff_chai1"]) == [False, True]
-    assert "post_cutoff_protenix" not in df.columns
+    assert list(df["post_cutoff_openfold3"]) == [False, False]   # 2025 cutoff: not new to OF3
+    assert list(df["split"]) == ["reference", "test"]              # split stays on 2023-06-01
 
 
 def test_first_failure_rules():

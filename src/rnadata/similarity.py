@@ -130,6 +130,76 @@ def usalign_max_tm(cfg: dict, query_file: Path, ref_dir: Path, ref_list: Path) -
     return tm, ref
 
 
+def chain_name(r) -> str:
+    return f"{r.pdb_id}_{r.label_asym_id}"
+
+
+def observed_length(r) -> int:
+    return int(r.n_observed) if pd.notna(r.n_observed) else int(r.length)
+
+
+def make_c3(chains: pd.DataFrame, root: Path, c3: Path, workers: int = 8) -> None:
+    """Slim C3'-only copies of the chains that do not have one yet (made once, reused)."""
+    pending = [r for r in chains.itertuples() if not (c3 / f"{chain_name(r)}.pdb").exists()]
+    if pending:
+        log.info("making %d slim C3' copies", len(pending))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(lambda r: slim_c3(root / r.structure_path, c3 / f"{chain_name(r)}.pdb"),
+                          pending))
+
+
+def search_structures(query_refs: dict[str, list[str]], cfg: dict, work: Path, c3: Path,
+                      done_path: Path, workers: int = 8, label: str = "US-align"
+                      ) -> dict[str, tuple[float, str]]:
+    """Max TM-score of each query against its own list of reference files (in c3/), in chunks of
+    similarity.chunk_size references. Every finished chunk is appended to done_path, so a session
+    that ends mid-target loses minutes, not hours, and a re-run continues where it stopped.
+    The chunk's reference list is kept in work/lists/<query>.<chunk>.txt."""
+    size = int(cfg.get("similarity", {}).get("chunk_size", 500))
+    units = chunk_units(query_refs, size)
+    n_chunks = {q: max(1, -(-len(v) // size)) for q, v in query_refs.items()}
+    lists = work / "lists"
+    lists.mkdir(parents=True, exist_ok=True)
+    rows: list[dict] = []
+    if done_path.exists():
+        with open(done_path, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter="\t"))
+    finished = {(r["query"], r["chunk"]) for r in rows}
+    todo = [u for u in units if (u[0], str(u[1])) not in finished]
+    log.info("%s: %d/%d chunks done, %d to go (%d targets, US-align %s)", label,
+             len(units) - len(todo), len(units), len(todo), len(query_refs),
+             "-fast" if _fast(cfg) else "exact")
+
+    def run_unit(unit) -> dict:
+        q, i, names = unit
+        if not names:
+            return {"query": q, "chunk": str(i), "max_tm": 0.0, "max_tm_ref": ""}
+        lst = lists / f"{q}.{i}.txt"
+        lst.write_text("\n".join(names) + "\n", newline="\n")
+        tm, ref = usalign_max_tm(cfg, c3 / f"{q}.pdb", c3, lst)
+        return {"query": q, "chunk": str(i), "max_tm": tm, "max_tm_ref": ref}
+
+    new = not done_path.exists()
+    with open(done_path, "a", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["query", "chunk", "max_tm", "max_tm_ref"], delimiter="\t")
+        if new:
+            w.writeheader()
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {pool.submit(run_unit, u): u for u in todo}
+            for k, fut in enumerate(as_completed(futs), start=1):
+                try:
+                    rec = fut.result()
+                except Exception as exc:  # noqa: BLE001 - logged; the chunk is redone next run
+                    log.warning("US-align failed for %s chunk %d: %s", futs[fut][0], futs[fut][1], exc)
+                    continue
+                w.writerow(rec)
+                fh.flush()
+                rows.append(rec)
+                if k % 50 == 0 or k == len(todo):
+                    log.info("%s: %d/%d chunks done", label, len(units) - len(todo) + k, len(units))
+    return combine_chunks([r for r in rows if r["query"] in query_refs], n_chunks)
+
+
 def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: Path) -> dict:
     qrec = {f"{r.pdb_id}_{r.label_asym_id}": r.seqres_seq for r in queries.itertuples()}
     qfa = write_fasta(qrec, work / "queries.fasta")
@@ -165,74 +235,13 @@ def run_similarity(df: pd.DataFrame, cfg: dict, workers: int = 8) -> pd.DataFram
     log.info("stage 7: %d of %d reference chains used for US-align (%s)",
              len(refs), all_refs, _ref_level(cfg) or "all chains")
 
-    # slim C3'-only copies of every chain involved (made once, reused by later sessions)
-    c3 = work / "c3"
-
-    def name(r) -> str:
-        return f"{r.pdb_id}_{r.label_asym_id}"
-
-    def obs(r) -> int:
-        return int(r.n_observed) if pd.notna(r.n_observed) else int(r.length)
-
-    pending = [r for r in pd.concat([queries, refs]).itertuples()
-               if not (c3 / f"{name(r)}.pdb").exists()]
-    if pending:
-        log.info("stage 7: making %d slim C3' copies", len(pending))
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            list(pool.map(lambda r: slim_c3(root / r.structure_path, c3 / f"{name(r)}.pdb"),
-                          pending))
-
-    sim = cfg.get("similarity", {})
-    min_frac = float(sim.get("min_length_frac", 0.0))
-    size = int(sim.get("chunk_size", 500))
-    ref_lengths = {f"{name(r)}.pdb": obs(r) for r in refs.itertuples()}
-    query_refs = {name(r): reference_list(obs(r), ref_lengths, min_frac)
+    c3 = work / "c3"                                    # slim copies, shared by every search
+    make_c3(pd.concat([queries, refs]), root, c3, workers)
+    min_frac = float(cfg.get("similarity", {}).get("min_length_frac", 0.0))
+    ref_lengths = {f"{chain_name(r)}.pdb": observed_length(r) for r in refs.itertuples()}
+    query_refs = {chain_name(r): reference_list(observed_length(r), ref_lengths, min_frac)
                   for r in queries.itertuples()}
-    units = chunk_units(query_refs, size)
-    n_chunks = {q: max(1, -(-len(v) // size)) for q, v in query_refs.items()}
-
-    # work is saved per chunk, so a session that ends mid-target loses minutes, not hours
-    lists = work / "lists"
-    lists.mkdir(exist_ok=True)
-    done_path = work / done_name(cfg)
-    rows: list[dict] = []
-    if done_path.exists():
-        with open(done_path, encoding="utf-8", newline="") as fh:
-            rows = list(csv.DictReader(fh, delimiter="\t"))
-    finished = {(r["query"], r["chunk"]) for r in rows}
-    todo = [u for u in units if (u[0], str(u[1])) not in finished]
-    log.info("stage 7: %d/%d chunks done, %d to go (%d targets, US-align %s)",
-             len(units) - len(todo), len(units), len(todo), len(query_refs),
-             "-fast" if _fast(cfg) else "exact")
-
-    def run_unit(unit) -> dict:
-        q, i, names = unit
-        if not names:
-            return {"query": q, "chunk": str(i), "max_tm": 0.0, "max_tm_ref": ""}
-        lst = lists / f"{q}.{i}.txt"
-        lst.write_text("\n".join(names) + "\n", newline="\n")
-        tm, ref = usalign_max_tm(cfg, c3 / f"{q}.pdb", c3, lst)
-        return {"query": q, "chunk": str(i), "max_tm": tm, "max_tm_ref": ref}
-
-    new = not done_path.exists()
-    with open(done_path, "a", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["query", "chunk", "max_tm", "max_tm_ref"], delimiter="\t")
-        if new:
-            w.writeheader()
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            futs = {pool.submit(run_unit, u): u for u in todo}
-            for k, fut in enumerate(as_completed(futs), start=1):
-                try:
-                    rec = fut.result()
-                except Exception as exc:  # noqa: BLE001 - logged; the chunk is redone next run
-                    log.warning("US-align failed for %s chunk %d: %s", futs[fut][0], futs[fut][1], exc)
-                    continue
-                w.writerow(rec)
-                fh.flush()
-                rows.append(rec)
-                if k % 50 == 0 or k == len(todo):
-                    log.info("stage 7: %d/%d chunks done", len(units) - len(todo) + k, len(units))
-    done = combine_chunks(rows, n_chunks)
+    done = search_structures(query_refs, cfg, work, c3, work / done_name(cfg), workers, "stage 7")
     log.info("stage 7: %d/%d targets complete", len(done), len(query_refs))
 
     df = df.copy()

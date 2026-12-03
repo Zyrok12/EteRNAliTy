@@ -1,0 +1,45 @@
+# AlphaFold 3
+
+AF3 v3.0.5, single-sequence condition: one RNA chain, no MSA, no templates. The other models use
+the same input. The results are in [results/af3/](../../results/af3/), and the write-up is in
+`results/af3/af3_results.md`.
+
+## Weights: never share them
+
+Each person downloads their own `af3.bin.zst`; the terms of use do not allow sharing it. Use the
+link in the [AF3 README](https://github.com/google-deepmind/alphafold3) or the `curl` line at the
+top of `setup_af3.sh`. Do not use the AF3-LA or SynthID variants. `.gitignore` keeps the weights
+out of git.
+
+## Running it (MyDocker, GPU session)
+
+```bash
+source scripts/mydocker_env.sh                    # AF3_DIR, AF3_WEIGHTS, AF3_INPUTS, AF3_OUT
+bash models/af3/setup_af3.sh                      # once: AF3 source + venv, unpacks the weights
+python -m rnadata af3-inputs                      # input JSONs -> $AF3_INPUTS (from targets_mvp.tsv)
+
+bash models/af3/smoke_list.sh > "$AF3_OUT/smoke.txt"          # 3 targets (~76/150/400 nt)
+bash models/af3/run_af3.sbatch "$AF3_OUT/smoke.txt"
+nohup bash models/af3/run_af3.sbatch "$AF3_INPUTS/order.txt" > "$BASE/logs/af3.log" 2>&1 &
+
+python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq \
+       --predictions "$AF3_OUT/single_seq/predictions"        # -> af3_runs.tsv
+python evaluation/af3_analysis.py                             # scores, figures, numbers
+```
+
+- **Resuming:** targets that already have a model are skipped, so re-run the script after a
+  session ends.
+- **SLURM:** the same script works as a job with `sbatch -p <gpu_partition> models/af3/run_af3.sbatch <list>`.
+- **Apptainer:** if you need an image instead of a venv, use `build_image.sh` (set `AF3_SIF`).
+
+## MSA condition (not run yet)
+
+`MODE=data` (CPU, MSA search) and then `MODE=infer` (GPU) use AF3's own RNA MSA search, which
+needs AF3's RNA databases (`AF3_DB`).
+
+## Notes
+
+- **What is kept:** `<target>_model.cif` (top by `ranking_score`), `*_summary_confidences.json`
+  and `ranking_scores.csv`.
+- **JIT compilation:** the first seed of the first target in each job includes JIT compilation
+  (`first_in_job=True`). Leave those rows out of runtime statistics.

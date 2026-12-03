@@ -1,0 +1,137 @@
+# Shared by models/setup.sh, run.sh, status.sh and models/<model>/setup.sh. Not run directly.
+#
+# Before sourcing, a script sets MODEL (boltz2 | chai1 | protenix | openfold3).
+# models/<model>/model.sh then defines:
+#   UNITS                 work units per target: "seed_1 seed_2 seed_3" (one call per seed)
+#                         or "all" (one call runs every seed)
+#   unit_command T U      fills the array CMD with the command that predicts target T, unit U
+#   has_output T U        returns 0 if the predictions of target T, unit U are on disk
+# and models/run.sh calls `run_all [--smoke]`.
+#
+# Locations (override with environment variables; scripts/mydocker_env.sh sets BASE):
+#   PRED_OUT/<model>/inputs/   input files + order.txt     PRED_OUT/<model>/raw/<target>/   outputs
+#   PRED_OUT/<model>/runs/     timing, GPU memory, logs    VENVS/<model>/   WEIGHTS/<model>/
+set -uo pipefail
+
+: "${MODEL:?set MODEL before sourcing models/common.sh}"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+BASE=${BASE:-$HOME}
+PRED_OUT=${PRED_OUT:-$BASE/predictions}
+VENVS=${VENVS:-$BASE/venvs}
+WEIGHTS=${WEIGHTS:-$BASE/weights}
+OUT="$PRED_OUT/$MODEL"
+RAW="$OUT/raw"
+VENV="$VENVS/$MODEL"
+SAMPLES=${SAMPLES:-5}                 # diffusion samples per seed (AF3 default, used for every model)
+MODEL_TIMEOUT=${MODEL_TIMEOUT:-3h}    # per work unit
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+# The project's own Python (pandas, gemmi): its venv from scripts/setup_mydocker.sh, or python3.
+rnadata_py() {
+  if [ -x "$VENVS/rnadata/bin/python" ]; then
+    PYTHONPATH="$REPO/src${PYTHONPATH:+:$PYTHONPATH}" "$VENVS/rnadata/bin/python" "$@"
+  else
+    PYTHONPATH="$REPO/src${PYTHONPATH:+:$PYTHONPATH}" python3 "$@"
+  fi
+}
+rnadata() { rnadata_py -m rnadata "$@"; }
+
+# Seeds come from config/dataset.yaml, shared by every model.
+SEEDS=$(rnadata_py -c 'from rnadata.config import load_config; print(" ".join(map(str, load_config()["seeds"])))') \
+  || die "cannot read seeds from config/dataset.yaml (is pandas/pyyaml installed? run scripts/setup_mydocker.sh)"
+SEEDS_CSV=${SEEDS// /,}
+N_SEEDS=$(wc -w <<< "$SEEDS")
+
+gpu_info() {
+  command -v nvidia-smi > /dev/null || die "nvidia-smi not found: run this on a GPU machine"
+  GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
+  CAP=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1)
+  MEM_MIB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)
+  OLD_GPU=0                           # compute capability < 8 (V100, T4, RTX 20xx): no bfloat16,
+  [ "${CAP%%.*}" -lt 8 ] && OLD_GPU=1 # no cuEquivariance kernels
+  echo "GPU: $GPU (compute capability $CAP, $MEM_MIB MiB)"
+}
+
+# ---- setup helpers ---------------------------------------------------------------------------
+
+ensure_uv() {
+  if command -v uv > /dev/null; then UV=uv
+  elif [ -x "$VENVS/rnadata/bin/uv" ]; then UV="$VENVS/rnadata/bin/uv"
+  else
+    python3 -m pip install --quiet --user uv || die "could not install uv"
+    UV="$HOME/.local/bin/uv"
+  fi
+}
+
+make_venv() {  # $1 = Python version, e.g. 3.11
+  ensure_uv
+  [ -x "$VENV/bin/python" ] || "$UV" venv --quiet --python "$1" "$VENV" || die "could not create $VENV"
+}
+
+pip_install() { "$UV" pip install --quiet --python "$VENV/bin/python" "$@" || die "pip install $* failed"; }
+
+check_torch_gpu() {
+  "$VENV/bin/python" -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print('torch', torch.__version__, 'GPU:', torch.cuda.get_device_name(0))" \
+    || die "PyTorch cannot see the GPU"
+}
+
+write_versions() {  # key=value lines; read by `rnadata model-collect`
+  mkdir -p "$OUT"
+  printf "%s\n" "$@" > "$OUT/versions.txt"
+  echo "versions -> $OUT/versions.txt"; cat "$OUT/versions.txt"
+}
+
+# ---- the run loop ----------------------------------------------------------------------------
+
+# Writes the input files and sets IN_DIR and LIST. --smoke: only 3 targets (~76, 150, 400 nt).
+prepare_inputs() {
+  local flag=""
+  IN_DIR="$OUT/inputs"
+  if [ "${1:-}" = "--smoke" ]; then IN_DIR="$OUT/inputs_smoke"; flag="--smoke"; fi
+  rnadata model-inputs "$MODEL" --out "$IN_DIR" $flag || die "could not write inputs"
+  LIST="$IN_DIR/order.txt"
+}
+
+run_all() {  # [--smoke]
+  [ -x "$VENV/bin/python" ] || die "$VENV missing: run bash models/setup.sh $MODEL first"
+  prepare_inputs "${1:-}"
+  gpu_info
+  local run_dir="$OUT/runs/job_$(date +%Y%m%d_%H%M%S)"
+  mkdir -p "$run_dir/logs" "$RAW"
+  printf "target\tunit\tstart\tend\texit_code\tgpu_model\tattempt\tlog\n" > "$run_dir/timing.tsv"
+  bash "$REPO/scripts/gpu_monitor.sh" "$run_dir/mem.log" &
+  local mon=$!
+  trap 'kill '"$mon"' 2> /dev/null' EXIT
+  local n_done=0 n_run=0 n_fail=0 tid unit attempt log start end rc
+  while read -r tid; do
+    [ -z "$tid" ] && continue
+    for unit in $UNITS; do
+      if [ -f "$RAW/$tid/.done_$unit" ]; then n_done=$((n_done + 1)); continue; fi
+      n_run=$((n_run + 1))
+      for attempt in 1 2; do                       # one retry, but not after a timeout
+        log="$tid.$unit.attempt$attempt.log"
+        echo "$(date +%H:%M:%S) $MODEL $tid $unit (attempt $attempt)"
+        mkdir -p "$RAW/$tid"
+        unit_command "$tid" "$unit"
+        start=$(date +%s.%N)
+        timeout "$MODEL_TIMEOUT" "${CMD[@]}" < /dev/null > "$run_dir/logs/$log" 2>&1
+        rc=$?
+        end=$(date +%s.%N)
+        if [ $rc -eq 0 ] && ! has_output "$tid" "$unit"; then
+          rc=3; echo "exited 0 but wrote no prediction" >> "$run_dir/logs/$log"
+        fi
+        printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$tid" "$unit" "$start" "$end" "$rc" "$GPU" \
+          "$attempt" "$log" >> "$run_dir/timing.tsv"
+        if [ $rc -eq 0 ]; then touch "$RAW/$tid/.done_$unit"; break; fi
+        echo "  failed (exit $rc), log: $run_dir/logs/$log"
+        [ $rc -eq 124 ] && break
+      done
+      [ -f "$RAW/$tid/.done_$unit" ] || n_fail=$((n_fail + 1))
+    done
+  done < "$LIST"
+  kill "$mon" 2> /dev/null
+  echo "done: $n_run run ($n_fail failed), $n_done already finished. Logs: $run_dir"
+  echo "collecting results into results/$MODEL/ ..."
+  rnadata model-collect "$MODEL" --pred-dir "$OUT"
+}

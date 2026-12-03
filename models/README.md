@@ -1,0 +1,82 @@
+# Prediction models
+
+One folder per model. Every model gets the same input AF3 got: the target's SEQRES sequence as a
+single RNA chain, with no MSA and no templates. It runs with the seeds in
+[config/dataset.yaml](../config/dataset.yaml) and 5 diffusion samples per seed. Non-ACGU letters are
+sent as `N`.
+
+| Folder | Model | Weights (newest) | Training cutoff |
+|---|---|---|---|
+| [af3/](af3/README.md) | AlphaFold 3 | `af3.bin`, AF3 v3.0.5 | 2021-09-30 |
+| `boltz2/` | Boltz-2 | boltz 2.2.1 | 2023-06-01 |
+| `chai1/` | Chai-1 | chai_lab 0.6.1 | 2021-01-12 |
+| `protenix/` | Protenix | protenix 2.0.0, `protenix-v2` | 2021-09-30 |
+| `openfold3/` | OpenFold3 | openfold3 0.5.1, OpenBind-0 (`of3-ob-2025-06-30-174k`) | 2025-06-30 |
+
+## How each model is judged fairly (Option A)
+
+Each model runs with its newest weights, so models have different training cutoffs.
+
+- **Which targets count:** a model is judged only on the targets deposited on or after its own
+  cutoff (`new_to_model` in `scores.tsv`). That is all 118 targets for AF3, Boltz-2, Chai-1 and
+  Protenix, and 17 for OpenFold3 (cutoff 2025-06-30).
+- **Similarity:** `python -m rnadata model-similarity` measures `max_seqid` and `max_tm`
+  against the RNA structures released before that model's cutoff. The output is
+  `results/similarity_by_model.tsv`.
+- **Reusing stage 7:**
+  - Boltz-2 has the same cutoff as stage 7, so its values are copied.
+  - For the other cutoffs, a chunk of 500 references is reused when its best stage 7 hit is
+    still a reference at that cutoff. Only the other chunks, and chains stage 7 never used, are
+    aligned.
+  - `--plan` prints how much is reused before anything runs.
+- **Comparing models:** the cross-model comparison uses the 17 targets that are new to every
+  model.
+
+## Running a model
+
+See [HOW_TO_RUN.md](../HOW_TO_RUN.md). The short version is `bash models/setup.sh <model>`,
+then `bash models/run.sh <model> --smoke`, then `bash models/run.sh <model>`. Check progress
+with `bash models/status.sh <model>`, and score with `python -m rnadata score <model>`.
+Then run `python -m rnadata model-similarity` once, for all models.
+
+## Where things go
+
+| Path | Contents | In git? |
+|---|---|---|
+| `$PRED_OUT/<model>/inputs/` | one input file per target, plus `order.txt` (shortest first) | no |
+| `$PRED_OUT/<model>/raw/<target>/` | everything the model writes | no |
+| `$PRED_OUT/<model>/runs/job_*/` | `timing.tsv`, GPU memory (`mem.log`), one log per run | no |
+| `$PRED_OUT/<model>/run.log` | what `status.sh` shows the end of | no |
+| `$VENVS/<model>/`, `$WEIGHTS/<model>/` | the model's Python environment and weights | no |
+| `results/<model>/models/<target>.cif.gz` | the model's top-ranked prediction | yes |
+| `results/<model>/predictions.tsv` | seed, sample, ranking score, pTM, pLDDT of that prediction | yes |
+| `results/<model>/<model>_runs.tsv` | runtime, peak GPU memory, status (ok/oom/timeout/error) | yes |
+| `results/<model>/versions.txt` | package, weights and GPU used | yes |
+| `results/<model>/scores.tsv` | TM-score, RMSD, `new_to_model` | yes |
+| `results/similarity_by_model.tsv` | `new_to_model`, `max_seqid`, `max_tm` per target and model | yes |
+
+The top-ranked prediction is the one the model itself ranks first, by its own ranking score.
+It is never chosen by comparing with the native.
+
+## Files
+
+- `setup.sh`, `run.sh` and `status.sh` are the commands you type. Each takes the model name.
+- `common.sh` holds what every model shares:
+  - paths and seeds;
+  - GPU detection;
+  - the resumable run loop: one retry, but not after a timeout, and 3 h per unit, which you can
+    change with `MODEL_TIMEOUT`.
+- `<model>/setup.sh` creates the venv (uv), installs the pinned version and downloads the weights.
+- `<model>/model.sh` holds the model's command line.
+- The Python side is `src/rnadata/models.py` (writes the inputs, collects the outputs) and
+  `src/rnadata/scoring.py`.
+
+## V100 notes (compute capability 7.0)
+
+- **Boltz-2:** runs with `--no_kernels`, because the fast kernels need compute capability ≥ 8.
+- **Protenix:** runs with fp32 and the plain PyTorch kernels.
+- **OpenFold3:** runs with the Triton kernels off. On GPUs with less than 40 GB it also uses the
+  `low_mem` preset.
+- **bf16:** Boltz-2 and Chai-1 compute in bf16, which the V100 does not support natively. It may
+  be slow, or it may fail. The smoke test shows which; check `<model>_runs.tsv`.
+- **Chai-1:** RNA sequences containing `N` only produce a warning.
