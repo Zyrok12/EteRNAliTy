@@ -1,20 +1,27 @@
 # Protenix on post-cutoff RNA
 
-*Brief 1 · 17 targets (MVP deposited on or after 2025-06-30) · Protenix 2.0.0, weights
-`protenix_base_20250630_v1.0.0`, no MSA, no templates · 2026-12-04*
+*Brief 1 · 17 targets (MVP deposited on or after 2025-06-30) · Protenix v1.0 model with the
+2025-06-30 weights (`protenix_base_20250630_v1.0.0`), run with the `protenix` 2.0.0 Python package ·
+no MSA, no templates · 2026-12-04*
 
 **Short answer:**
 - **Accuracy:** Protenix gets the overall fold right (TM-score ≥ 0.45) for **9 of 17** targets
   (median TM 0.48).
 - **Similarity:** its best predictions are again the targets closest to something it could
   have trained on.
-- **Against AF3:** on the same 17 targets Protenix beats AF3 on 15 (median TM 0.48 vs 0.31,
-  9 vs 3 right folds).
-- **Why it beats AF3:** half of that gain comes from four targets that have a close relative
-  in Protenix's training window (2021–2025) but not in AF3's. Its gain on the 13 targets where
-  both models had the same references is smaller.
-- **Caution:** with 17 targets, 11 sequence clusters and a single novel target, the set is too
-  small to say on its own whether Protenix's accuracy depends on novelty.
+- **New folds: one target, and Protenix does worse than AF3 on it.** Only 9VSN, a 23-nt IRES
+  internal-loop duplex, resembles nothing released before Protenix's cutoff. Protenix scores
+  TM 0.18 on it, against AF3's 0.20, and is more confident than AF3 (pTM 0.38 vs 0.21). Both
+  models get it wrong. A single target is a major limitation: this set cannot show how
+  Protenix handles RNA folds it has not seen.
+- **The same 17 targets: Protenix scores higher than AF3 on 15** (median TM 0.48 vs 0.31,
+  9 vs 3 right folds). The difference follows training data. Protenix's training data runs
+  four years later (to 2025-06-30, against AF3's 2021-09-30). The gap is largest on the seen
+  targets (median 0.61 vs 0.37), next on related (0.43 vs 0.31), and absent on the one novel
+  target.
+- **Confidence:** pTM tracks accuracy, but Protenix is confident and wrong more often than AF3.
+  Three of its predictions with pTM ≥ 0.5 have the wrong fold; AF3 had none in 150 targets.
+- **Small set:** 17 targets in 11 sequence clusters, so group medians are descriptive only.
 
 Protenix is judged only on targets deposited on or after its training cutoff (2025-06-30), and
 its similarity (`max_tm`) is measured against RNA chains released before that date (Option A,
@@ -29,7 +36,7 @@ its similarity (`max_tm`) is measured against RNA chains released before that da
 | Similarity groups (`max_tm` at 2025-06-30) | 1 novel · 10 related · 6 seen |
 | Median TM-score | 0.48 |
 | Right fold (TM ≥ 0.45) | 9 of 17 (53%) |
-| Better than copying the nearest earlier structure | 4 of 17 |
+| Closer to the native than the nearest earlier structure | 4 of 17 |
 | Spearman ρ, `max_tm` vs TM | 0.57 (p = 0.02) |
 | Spearman ρ, pTM vs TM | 0.88 |
 | Runtime | 0.98 h for 17 targets × 3 seeds × 5 samples; median 144 s per target |
@@ -80,40 +87,57 @@ no test between groups is meaningful. One value per 90% cluster gives the same p
   - the dopamine aptamer DGR-1A (12CI, TM 0.38);
   - the two short duplexes (23JY, 9VSN; TM 0.18–0.25).
 
-## 3. Does Protenix do better than copying the nearest earlier structure?
+## 3. Is Protenix closer to the native than the nearest earlier structure?
 
 ![Protenix TM-score against max_tm](figures/protenix_vs_nearest_structure.png)
 
-Protenix beats the nearest earlier structure on 4 of 17 targets: the three RhoBAST structures
+Protenix's model is closer to the native than the nearest earlier structure for 4 of 17 targets: the three RhoBAST structures
 and the Azoarcus intron (9X6B, TM 0.92 vs `max_tm` 0.83). The three RhoBAST structures are one
 RNA, so this is really two independent cases. On the other 13 targets the median shortfall is
 0.20 TM; for AF3 it was 0.17 over 135 targets.
 
-## 4. Protenix against AF3 on the same 17 targets
+## 4. Protenix and AF3 on the same 17 targets
 
 ![Shared targets, all models](../comparison/comparison_shared.png)
 
 All 17 targets were deposited after both cutoffs, so neither model can have trained on them.
-Protenix wins clearly (paired Wilcoxon p = 0.0007, `results/comparison/pairwise.tsv`). The two
-models differ in their training data as well as in architecture, so the comparison splits
-the targets by whether both had the same nearest earlier structure:
+The two models differ in training data as well as in architecture. Protenix's training data
+runs to 2025-06-30, almost four years past AF3's 2021-09-30. The table uses the same
+similarity groups as section 2, at Protenix's cutoff:
 
-| Targets | n | Median TM, AF3 | Median TM, Protenix | Right folds AF3 / Protenix | Protenix better |
-|---|---|---|---|---|---|
-| Same nearest structure at both cutoffs | 13 | 0.31 | 0.41 | 3 / 5 | 11 of 13 (p = 0.01) |
-| Closer structure released 2021–2025 | 4 | 0.32 | 0.73 | 0 / 4 | 4 of 4 |
+| Group | Targets | Median TM, AF3 | Median TM, Protenix | Right folds, AF3 / Protenix |
+|---|---|---|---|---|
+| novel | 1 | 0.20 | 0.18 | 0 / 0 |
+| related | 10 | 0.31 | 0.43 | 2 / 5 |
+| seen | 6 | 0.37 | 0.61 | 1 / 4 |
+| all | 17 | 0.31 | 0.48 | 3 / 9 |
 
-- **Same references (13):** Protenix is still better on 11 of 13 targets, though the gain is
-  moderate (+0.10 median TM, two more right folds). This is the closest the data gets to an
-  architecture-and-training effect with the same structures available to both models.
-- **New references (4):** for these four targets Protenix's training window contains a close
-  relative that AF3's does not:
-  - the three RhoBAST structures resemble 8JY0 (`max_tm` 0.42–0.45 at AF3's cutoff, 0.56–0.62
-    at Protenix's);
-  - 9X21 is almost a copy of 8TJX (`max_tm` 0.55 → 0.95).
+- **novel (1 target):** on 9VSN, the only target with no earlier structure of the same fold,
+  Protenix scores a little lower than AF3 (TM 0.18 vs 0.20) and is more confident
+  (pTM 0.38 vs 0.21). One target cannot support a conclusion. It is the main limitation of the
+  Protenix results: this set says almost nothing about RNA folds Protenix has not seen.
+- **related (10 targets):** Protenix gets 5 right and AF3 gets 2. Both get the pre-miR-6074
+  loop (23KA) right. AF3 also gets DGR-1A (12CI) right, which Protenix misses. Protenix also
+  gets the three RhoBAST structures and DGR-1B (12CJ) right, which AF3 misses. Most other
+  differences are between two wrong predictions, for example the RNase P conformers (TM
+  0.22–0.29 vs 0.16–0.18).
+- **seen (6 targets):** the gap is largest here, where Protenix has the closest earlier
+  structures. Protenix gets 4 right: two c-di-GMP-II riboswitches, SicX (9X21) and the Azoarcus
+  intron (9X6B). AF3 gets only the Azoarcus intron right.
 
-  Protenix gets all four right (TM 0.66–0.93); AF3 gets none (TM 0.31–0.39). This is the same
-  dependence on training data the AF3 report found, seen here across two models.
+**Targets that changed group between the two cutoffs.** Three targets are less similar to
+anything before 2021-09-30 than to anything before 2025-06-30, so they sit in a lower group for
+AF3 than for Protenix:
+- two RhoBAST structures (9X9N, 9XAQ) are novel for AF3 and related for Protenix, through
+  8JY0 (`max_tm` 0.42–0.44 → 0.56–0.62);
+- SicX (9X21) is related for AF3 and seen for Protenix, through 8TJX (`max_tm` 0.55 → 0.95).
+
+Protenix gets all three right (TM 0.66–0.93) and AF3 gets none (TM 0.31–0.39).
+
+Over all 17 targets Protenix scores higher than AF3 on 15 (paired Wilcoxon p = 0.0007,
+`results/comparison/pairwise.tsv`). The gap follows training data: it grows from novel to seen,
+and it is largest where Protenix has seen closer structures than AF3. This is the same
+dependence on training data the AF3 report found, seen here across two models.
 
 ## 5. Does Protenix know when it is guessing?
 
@@ -134,8 +158,9 @@ the targets by whether both had the same nearest earlier structure:
 
 **Workflow** (`models/protenix/`, run with `bash models/run.sh protenix` on CentraleSupélec
 MyDocker, Tesla V100S 32 GB):
-- **Setup:** `models/setup.sh protenix` installs Protenix 2.0.0 in its own venv. It downloads
-  the checkpoint and the CCD/cluster data files to `$WEIGHTS/protenix`, then checks that
+- **Setup:** `models/setup.sh protenix` installs the `protenix` 2.0.0 package in its own venv
+  (the inference code; the model itself is v1.0). It downloads the
+  `protenix_base_20250630_v1.0.0` checkpoint and the CCD/cluster data files to `$WEIGHTS/protenix`, then checks that
   PyTorch runs on the GPU.
 - **Inputs:** one JSON per target: the SEQRES sequence as one RNA chain, with no protein or RNA
   MSA and no templates, as for AF3.
