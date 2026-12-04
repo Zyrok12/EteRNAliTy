@@ -1,5 +1,5 @@
 # Environment for WSL Ubuntu or the CentraleSupélec cluster:
-#   micromamba create -f environment.yml && micromamba activate rnadata && pip install -e .[test]
+#   micromamba create -f environment.yml && micromamba activate rnadata && pip install -e .[test,analysis]
 name: rnadata
 channels: [conda-forge, bioconda]
 dependencies:
@@ -9,6 +9,9 @@ dependencies:
   - pandas
   - pyyaml
   - pytest
+  - matplotlib
+  - scipy
+  - statsmodels
   - mmseqs2
   - infernal
   - usalign

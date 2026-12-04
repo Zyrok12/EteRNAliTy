@@ -12,6 +12,7 @@ echo "== 1/4 AlphaFold 3 source ($AF3_TAG)"
 git -C "$AF3_DIR" fetch -q --tags && git -C "$AF3_DIR" checkout -q "$AF3_TAG"
 
 echo "== 2/4 Python environment (uv; downloads JAX with CUDA, a few GB)"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache}" UV_LINK_MODE=copy   # cache off /home
 command -v uv > /dev/null || "$BASE/venvs/rnadata/bin/pip" install --quiet uv
 cd "$AF3_DIR"
 [ -x .venv/bin/python ] || uv venv -q --python 3.12

@@ -156,7 +156,9 @@ def main(argv: list[str] | None = None) -> None:
     c = sub.add_parser("af3-collect", help="build af3_runs.tsv from a run directory")
     c.add_argument("run_dir", type=Path)
     c.add_argument("--condition", required=True, choices=["single_seq", "msa"])
-    c.add_argument("--predictions", type=Path, default=None)
+    c.add_argument("--predictions", type=Path, default=None,
+                   help="AF3 output folder (default: <run_dir>/../predictions)")
+    c.add_argument("--results", type=Path, default=REPO_ROOT / "results")
     i = sub.add_parser("af3-inputs", help="write AF3 input JSONs from a targets table (no cache needed)")
     i.add_argument("--targets", type=Path, default=None,
                    help="default: the MVP plus AF3's extended targets")
@@ -258,6 +260,17 @@ def main(argv: list[str] | None = None) -> None:
         run(parse_stages(a.stages), a.limit, a.workers, a.results, a.config,
             splits=a.splits.split(",") if a.splits else None)
     else:
-        from .af3_log import collect
-        df = collect(a.run_dir, a.condition, a.predictions)
+        import shutil
+        from .af3_log import collect, copy_top_models
+        pred = a.predictions or a.run_dir.parent / "predictions"
+        df = collect(a.run_dir, a.condition, pred)
         print(df.groupby("status").size().to_string())
+        out = a.results / "af3"          # the shared copies, in git
+        out.mkdir(parents=True, exist_ok=True)
+        name = "af3_runs.tsv" if a.condition == "single_seq" else f"af3_runs_{a.condition}.tsv"
+        df.to_csv(out / name, sep="\t", index=False, lineterminator="\n")
+        if (a.run_dir / "versions.txt").exists():
+            shutil.copyfile(a.run_dir / "versions.txt", out / "versions.txt")
+        n = copy_top_models(df, pred, out / a.condition)
+        print(f"{df['target_id'].nunique()} targets -> {out / name}; "
+              f"{n} new top-ranked models -> {out / a.condition}")

@@ -186,17 +186,21 @@ def search_structures(query_refs: dict[str, list[str]], cfg: dict, work: Path, c
             w.writeheader()
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futs = {pool.submit(run_unit, u): u for u in todo}
+            ok = failed = 0
             for k, fut in enumerate(as_completed(futs), start=1):
                 try:
                     rec = fut.result()
                 except Exception as exc:  # noqa: BLE001 - logged; the chunk is redone next run
+                    failed += 1
                     log.warning("US-align failed for %s chunk %d: %s", futs[fut][0], futs[fut][1], exc)
-                    continue
-                w.writerow(rec)
-                fh.flush()
-                rows.append(rec)
-                if k % 50 == 0 or k == len(todo):
-                    log.info("%s: %d/%d chunks done", label, len(units) - len(todo) + k, len(units))
+                else:
+                    ok += 1
+                    w.writerow(rec)
+                    fh.flush()
+                    rows.append(rec)
+                if k % 50 == 0 or k == len(todo):   # failed chunks are not counted as done
+                    log.info("%s: %d/%d chunks done%s", label, len(units) - len(todo) + ok, len(units),
+                             f", {failed} failed (re-run to retry them)" if failed else "")
     return combine_chunks([r for r in rows if r["query"] in query_refs], n_chunks)
 
 

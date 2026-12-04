@@ -79,6 +79,25 @@ It is never chosen by comparing with the native.
 - The Python side is `src/rnadata/models.py` (writes the inputs, collects the outputs) and
   `src/rnadata/scoring.py`.
 
+## Disk space on MyDocker
+
+`/home` (BASE) is 48 GB and is the only disk that survives a restart. Roughly:
+
+| What | Size |
+|---|---|
+| one model venv (`$VENVS/<model>`) | 6–7 GB |
+| AF3 source + venv (`~/alphafold3`) | 6.3 GB |
+| model weights (`$WEIGHTS`) | 1–8 GB per model |
+| data cache (`$RNA_CACHE`) | 5.6 GB |
+
+- **Caches:** `scripts/mydocker_env.sh` puts the uv and pip download caches in `/tmp`, which is
+  large but wiped at restart. Do not move them back to `/home`.
+- **Checks:** `setup.sh` stops if less than 12 GB is free, and `run.sh` if less than 3 GB.
+- **Freeing space:** once a model's results are collected, scored and pushed, its venv and
+  weights can go (`rm -rf $VENVS/<model> $WEIGHTS/<model>`). The same goes for `~/alphafold3`
+  after AF3. `setup.sh` reinstalls them if needed. See what uses the space with
+  `du -sh $BASE/* | sort -h`.
+
 ## V100 notes (compute capability 7.0)
 
 - **Boltz-2:** runs with `--no_kernels`, because the fast kernels need compute capability ≥ 8.

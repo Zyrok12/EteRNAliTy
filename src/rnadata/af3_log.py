@@ -125,3 +125,42 @@ def collect(run_root: str | Path, condition: str, predictions_dir: str | Path | 
         df[col] = df[col].astype("Int64")
     df.to_csv(run_root / out_name, sep="\t", index=False)
     return df
+
+
+def find_prediction_dir(predictions_dir: str | Path, target: str) -> Path | None:
+    """AF3's output folder for a target, in the order run_af3.sbatch looks: the name with its case
+    kept (v3.0.5), lowercased (older versions), then with a timestamp (folder already existed)."""
+    predictions_dir = Path(predictions_dir)
+    for name in (target, target.lower()):
+        for d in [predictions_dir / name, *sorted(predictions_dir.glob(f"{name}_2*"))]:
+            if d.is_dir() and any(d.glob("*_model.cif")):
+                return d
+    return None
+
+
+def copy_top_models(runs: pd.DataFrame, predictions_dir: str | Path, out_dir: str | Path) -> int:
+    """For every target that ran ok: AF3's top-ranked model (gzipped), summary confidences and
+    ranking scores -> out_dir/<target>/<target>_*. Targets already copied are left as they are.
+    Returns the number of targets copied now."""
+    import gzip
+    import shutil
+    n = 0
+    for tid in runs.loc[runs["status"] == "ok", "target_id"].astype(str).unique():
+        dst = Path(out_dir) / tid
+        if (dst / f"{tid}_model.cif.gz").exists():
+            continue
+        src = find_prediction_dir(predictions_dir, tid)
+        if src is None:
+            continue
+        dst.mkdir(parents=True, exist_ok=True)
+        tmp = dst / f"{tid}_model.cif.gz.tmp"
+        with open(next(src.glob("*_model.cif")), "rb") as fi, \
+                gzip.GzipFile(tmp, "wb", mtime=0) as fo:
+            shutil.copyfileobj(fi, fo)
+        for suffix in ("_summary_confidences.json", "_ranking_scores.csv"):
+            f = next(src.glob(f"*{suffix}"), None)
+            if f is not None:
+                shutil.copyfile(f, dst / f"{tid}{suffix}")
+        tmp.replace(dst / f"{tid}_model.cif.gz")
+        n += 1
+    return n

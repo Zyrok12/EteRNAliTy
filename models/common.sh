@@ -27,6 +27,18 @@ MODEL_TIMEOUT=${MODEL_TIMEOUT:-3h}    # per work unit
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
+# Download caches off BASE (see scripts/mydocker_env.sh): /home is small, /tmp is not.
+export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache}" UV_LINK_MODE=copy
+export PIP_CACHE_DIR="${PIP_CACHE_DIR:-/tmp/pip-cache}"
+
+# Stops with a clear message when BASE has less than $1 GB free.
+need_space() {
+  local free
+  free=$(df -Pk "$BASE" | awk 'NR == 2 { print int($4 / 1048576) }')
+  [ "${free:-0}" -ge "$1" ] || die "only ${free} GB free in $BASE, $2 needs about $1 GB.
+  See what uses the space: du -sh $BASE/* | sort -h   (models/README.md: freeing space)"
+}
+
 # The project's own Python (pandas, gemmi): its venv from scripts/setup_mydocker.sh, or python3.
 rnadata_py() {
   if [ -x "$VENVS/rnadata/bin/python" ]; then
@@ -65,6 +77,7 @@ ensure_uv() {
 }
 
 make_venv() {  # $1 = Python version, e.g. 3.11
+  [ -x "$VENV/bin/python" ] || need_space 12 "installing $MODEL (venv + weights)"
   ensure_uv
   [ -x "$VENV/bin/python" ] || "$UV" venv --quiet --python "$1" "$VENV" || die "could not create $VENV"
 }

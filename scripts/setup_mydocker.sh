@@ -10,7 +10,7 @@ if [ ! -x "$BASE/venvs/rnadata/bin/python" ]; then
   python3 -m venv "$BASE/venvs/rnadata"
 fi
 "$BASE/venvs/rnadata/bin/pip" install --quiet --upgrade pip
-"$BASE/venvs/rnadata/bin/pip" install --quiet -e "$REPO_DIR[test]"
+"$BASE/venvs/rnadata/bin/pip" install --quiet -e "$REPO_DIR[test,analysis]"
 
 echo "== 2/4 MMseqs2, Infernal, US-align (micromamba, bioconda)"
 if [ ! -x "$MAMBA_ROOT_PREFIX/bin/micromamba" ]; then

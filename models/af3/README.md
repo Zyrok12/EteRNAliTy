@@ -22,16 +22,21 @@ bash models/af3/smoke_list.sh > "$AF3_OUT/smoke.txt"          # 3 targets (~76/1
 bash models/af3/run_af3.sbatch "$AF3_OUT/smoke.txt"
 nohup bash models/af3/run_af3.sbatch "$AF3_INPUTS/order.txt" > "$BASE/logs/af3.log" 2>&1 &
 
-python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq \
-       --predictions "$AF3_OUT/single_seq/predictions"        # -> af3_runs.tsv
-python evaluation/af3_analysis.py                             # scores, figures, numbers
+python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq
 python -m rnadata score af3                                   # -> results/af3/scores.tsv
+python evaluation/af3_analysis.py                             # after model-similarity: figures, numbers
+git add results/af3 && git commit -m "AF3 results" && git push
 ```
 
 - **Resuming:** targets that already have a model are skipped, so re-run the script after a
   session ends. To run only the 32 extended targets, re-run the full list: the 118 already done
   are skipped.
-- **Analysis:** `af3_analysis.py` uses the 150 targets AF3 is judged on and `max_tm` against
+- **Collecting:** `af3-collect` writes `results/af3/af3_runs.tsv` and `versions.txt`, and copies
+  each new target's top-ranked model (gzipped), `summary_confidences.json` and
+  `ranking_scores.csv` into `results/af3/single_seq/<target>/`. Targets already there are left
+  as they are, so run it after every AF3 job.
+- **Analysis:** needs matplotlib, SciPy and statsmodels (`pip install -e .[analysis]`, done by
+  `scripts/setup_mydocker.sh`). `af3_analysis.py` uses the 150 targets AF3 is judged on and `max_tm` against
   structures released before AF3's own cutoff (2021-09-30, AF3 rows of
   `results/similarity_by_model.tsv`). Only targets not yet in `af3_scores.tsv` are scored.
   Targets without a prediction or a similarity row yet are left out with a warning.

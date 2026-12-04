@@ -36,6 +36,7 @@ WHAT="${FLAGS[*]:-judged targets}"
 if [ -f "$OUT/run.pid" ] && kill -0 "$(cat "$OUT/run.pid")" 2> /dev/null; then
   die "$MODEL is already running (pid $(cat "$OUT/run.pid")). Progress: bash models/status.sh $MODEL"
 fi
+need_space 3 "running $MODEL (weights on first run, predictions)"
 mkdir -p "$OUT"
 echo "===== $(date '+%F %T') start ($WHAT)" >> "$OUT/run.log"
 nohup bash "$HERE/run.sh" "$MODEL" --worker "${FLAGS[@]}" >> "$OUT/run.log" 2>&1 < /dev/null &

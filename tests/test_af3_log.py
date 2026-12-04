@@ -62,3 +62,41 @@ def test_collect_output_size_with_original_case_folder(tmp_path):
     (pred / "9XYZ_A_model.cif").write_bytes(b"x" * 2**20)
     df = collect(tmp_path, condition="single_seq", predictions_dir=tmp_path / "pred")
     assert set(df["output_mb"]) == {1.0}
+
+
+def test_copy_top_models_into_results(tmp_path):
+    import gzip
+
+    import pandas as pd
+
+    from rnadata.af3_log import copy_top_models
+    pred = tmp_path / "predictions"
+    for folder, name in (("7AAA_A", "7AAA_A"), ("7bbb_a_20261204_101010", "7bbb_a")):   # case kept / timestamped
+        (pred / folder / "seed-1_sample-0").mkdir(parents=True)
+        (pred / folder / f"{name}_model.cif").write_text(f"data_{name}\n")
+        (pred / folder / f"{name}_summary_confidences.json").write_text('{"ptm": 0.5}')
+        (pred / folder / f"{name}_ranking_scores.csv").write_text("seed,sample,ranking_score\n")
+    runs = pd.DataFrame({"target_id": ["7AAA_A", "7AAA_A", "7BBB_A", "7CCC_A"],
+                         "status": ["ok", "ok", "ok", "error"]})
+    out = tmp_path / "results" / "single_seq"
+    assert copy_top_models(runs, pred, out) == 2
+    with gzip.open(out / "7AAA_A" / "7AAA_A_model.cif.gz", "rt") as fh:
+        assert fh.read() == "data_7AAA_A\n"
+    assert (out / "7BBB_A" / "7BBB_A_summary_confidences.json").exists()
+    assert (out / "7BBB_A" / "7BBB_A_ranking_scores.csv").exists()
+    assert not (out / "7CCC_A").exists()
+    assert copy_top_models(runs, pred, out) == 0          # already copied: left as they are
+
+
+def test_af3_collect_cli_writes_results(tmp_path):
+    from rnadata.cli import main
+    runs = tmp_path / "af3_out" / "single_seq" / "runs"
+    _job(runs, "job_1", "9XYZ_A", (DATA / "af3_run.log").read_text())
+    (runs / "versions.txt").write_text("af3_version=v3.0.5\n")
+    pred = tmp_path / "af3_out" / "single_seq" / "predictions" / "9XYZ_A"
+    pred.mkdir(parents=True)
+    (pred / "9XYZ_A_model.cif").write_text("data_9XYZ_A\n")
+    main(["af3-collect", str(runs), "--condition", "single_seq", "--results", str(tmp_path / "res")])
+    out = tmp_path / "res" / "af3"
+    assert (out / "af3_runs.tsv").exists() and (out / "versions.txt").exists()
+    assert (out / "single_seq" / "9XYZ_A" / "9XYZ_A_model.cif.gz").exists()

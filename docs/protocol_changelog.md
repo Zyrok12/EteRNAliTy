@@ -81,3 +81,13 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Reason:** the 101 MVP targets OpenFold3 and Protenix may have trained on are not scored, so
   running them only costs GPU time. The AF3 analysis now follows Option A.
 - **Unchanged:** the targets, the scoring and the similarity rules.
+
+## 2026-12-04: AF3 collection and setup fixes (no protocol change)
+
+- `af3-collect` now copies the new top-ranked models and confidences into
+  `results/af3/single_seq/` and writes `results/af3/af3_runs.tsv` itself. Before, this was a
+  manual step, and the 32 extended targets were missing from the analysis.
+- The analysis packages (matplotlib, SciPy, statsmodels) are part of the setup (`.[analysis]`).
+- uv and pip download caches moved from `/home` to `/tmp` after they filled the 48 GB disk;
+  `setup.sh` and `run.sh` check free space first.
+- The similarity progress log no longer counts failed chunks as done.

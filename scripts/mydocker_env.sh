@@ -20,7 +20,9 @@ export WEIGHTS="$BASE/weights"                  # model weights
 mkdir -p "$BASE/logs"
 
 export PATH="$BASE/venvs/rnadata/bin:$MAMBA_ROOT_PREFIX/envs/tools/bin:$MAMBA_ROOT_PREFIX/bin:$PATH"
-export UV_CACHE_DIR="$BASE/.cache/uv"
-export PIP_CACHE_DIR="$BASE/.cache/pip"
+# Download caches go to the container's own disk (/tmp, large, wiped at restart), not to BASE:
+# on /home they took 22 GB and filled it. uv then copies packages into the venvs.
+export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache}" UV_LINK_MODE=copy
+export PIP_CACHE_DIR="${PIP_CACHE_DIR:-/tmp/pip-cache}"
 
 echo "BASE=$BASE  REPO=$REPO  RNA_CACHE=$RNA_CACHE"
