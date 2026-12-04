@@ -6,7 +6,7 @@
 #                         or "all" (one call runs every seed)
 #   unit_command T U      fills the array CMD with the command that predicts target T, unit U
 #   has_output T U        returns 0 if the predictions of target T, unit U are on disk
-# and models/run.sh calls `run_all [--smoke]`.
+# and models/run.sh calls `run_all [--smoke] [--all]`.
 #
 # Locations (override with environment variables; scripts/mydocker_env.sh sets BASE):
 #   PRED_OUT/<model>/inputs/   input files + order.txt     PRED_OUT/<model>/raw/<target>/   outputs
@@ -84,18 +84,28 @@ write_versions() {  # key=value lines; read by `rnadata model-collect`
 
 # ---- the run loop ----------------------------------------------------------------------------
 
-# Writes the input files and sets IN_DIR and LIST. --smoke: only 3 targets (~76, 150, 400 nt).
+# Writes the input files and sets IN_DIR and LIST. By default only the targets the model is
+# judged on (MVP deposited on/after its cutoff, plus its extended targets).
+#   --smoke  only 3 of them (~76, 150, 400 nt)
+#   --all    also the MVP targets it may have trained on (OpenFold3/Protenix: 118 instead of 17)
 prepare_inputs() {
-  local flag=""
+  local flags=() a
   IN_DIR="$OUT/inputs"
-  if [ "${1:-}" = "--smoke" ]; then IN_DIR="$OUT/inputs_smoke"; flag="--smoke"; fi
-  rnadata model-inputs "$MODEL" --out "$IN_DIR" $flag || die "could not write inputs"
+  for a in "$@"; do
+    case "$a" in
+      --smoke) IN_DIR="$OUT/inputs_smoke"; flags+=(--smoke) ;;
+      --all) flags+=(--all) ;;
+      "") ;;
+      *) die "unknown option $a (expected --smoke or --all)" ;;
+    esac
+  done
+  rnadata model-inputs "$MODEL" --out "$IN_DIR" "${flags[@]}" || die "could not write inputs"
   LIST="$IN_DIR/order.txt"
 }
 
-run_all() {  # [--smoke]
+run_all() {  # [--smoke] [--all]
   [ -x "$VENV/bin/python" ] || die "$VENV missing: run bash models/setup.sh $MODEL first"
-  prepare_inputs "${1:-}"
+  prepare_inputs "$@"
   gpu_info
   local run_dir="$OUT/runs/job_$(date +%Y%m%d_%H%M%S)"
   mkdir -p "$run_dir/logs" "$RAW"

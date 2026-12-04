@@ -67,3 +67,17 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   - Protenix `protenix_base_20250630_v1.0.0`: 2025-06-30 (README);
   - OpenFold3 OpenBind-0 `of3-ob-2025-06-30-174k`: 2025-06-30 (OpenFold3 parameters reference
     and OpenBind-0 announcement).
+
+## 2026-12-04: models run only the targets they are judged on; AF3 analysis uses AF3's cutoff
+
+- **Change:**
+  - `bash models/run.sh <model>` and `rnadata model-inputs` now write and run only the targets
+    the model is judged on (`new_to_model`). OpenFold3 and Protenix run 17 targets instead of
+    118; Boltz-2, Chai-1 and AF3 are unchanged. `--all` restores the full MVP.
+  - `evaluation/af3_analysis.py` covers AF3's 150 judged targets (118 MVP + 32 extended) and
+    groups them by `max_tm` against structures released before 2021-09-30 (AF3 rows of
+    `results/similarity_by_model.tsv`), not stage 7 (before 2023-06-01). On the 118 MVP
+    targets the groups move from 30/58/30 to 34/55/29 (novel/related/seen).
+- **Reason:** the 101 MVP targets OpenFold3 and Protenix may have trained on are not scored, so
+  running them only costs GPU time. The AF3 analysis now follows Option A.
+- **Unchanged:** the targets, the scoring and the similarity rules.

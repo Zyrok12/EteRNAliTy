@@ -289,6 +289,18 @@ def test_model_inputs_include_the_models_extended_targets(tmp_path):
     assert "7AAA_A" not in (tmp_path / "in2" / "order.txt").read_text()
 
 
+def test_model_inputs_only_judged_targets_unless_all(tmp_path):
+    from rnadata.cli import main
+    _write_sets(tmp_path / "res")
+    res = ["--results", str(tmp_path / "res")]
+    main(["model-inputs", "protenix", "--out", str(tmp_path / "judged"), *res])
+    assert (tmp_path / "judged" / "order.txt").read_text().split() == ["9XYZ_A"]   # after 2025-06-30
+    main(["model-inputs", "protenix", "--out", str(tmp_path / "all"), "--all", *res])
+    assert sorted((tmp_path / "all" / "order.txt").read_text().split()) == ["8ABC_B", "9XYZ_A"]
+    main(["model-inputs", "boltz2", "--out", str(tmp_path / "b"), *res])
+    assert sorted((tmp_path / "b" / "order.txt").read_text().split()) == ["8ABC_B", "9XYZ_A"]
+
+
 def test_build_extended_new_sequences_per_early_cutoff(tmp_path, monkeypatch):
     from rnadata import extract
     from rnadata.config import load_config

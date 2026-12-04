@@ -1,11 +1,18 @@
-"""AF3 accuracy on the 118 MVP targets against their similarity to pre-cutoff structures.
+"""AF3 accuracy on the targets it is judged on against their similarity to structures released
+before AF3's own cutoff (2021-09-30).
 
     python evaluation/af3_analysis.py [--rescore] [--usalign PATH]
 
+Targets: the MVP targets deposited on/after AF3's cutoff (all 118) plus AF3's extended targets
+(32), from rnadata.targets.load_targets. Similarity: the AF3 rows of
+results/similarity_by_model.tsv (python -m rnadata model-similarity), not stage 7, whose
+references go up to 2023-06-01. Targets without a prediction or a similarity row yet are left
+out with a warning.
+
 1. Scores each top-ranked AF3 model against its native chain with US-align (-mol RNA -TMscore 1:
    residues matched by position, TM normalised by the native) -> results/af3/af3_scores.tsv.
-   Skipped if that file exists, unless --rescore.
-2. Joins scores, AF3 confidences and the stage 7 similarity (max_tm) -> results/af3/af3_analysis.tsv.
+   Only targets not in that file yet are scored, unless --rescore.
+2. Joins scores, AF3 confidences and max_tm -> results/af3/af3_analysis.tsv.
 3. Draws the figures in results/af3/figures/ and prints the numbers quoted in
    results/af3/af3_results.md, including runtime and GPU memory from results/af3/af3_runs.tsv.
 """
@@ -25,11 +32,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from scipy.stats import mannwhitneyu, spearmanr  # noqa: E402
 
-from rnadata.config import REPO_ROOT, load_config  # noqa: E402
+from rnadata.config import REPO_ROOT, load_config, model_cutoffs  # noqa: E402
+from rnadata.scoring import new_to_model  # noqa: E402
+from rnadata.targets import load_targets, target_key  # noqa: E402
 from rnadata.tools import run_tool  # noqa: E402
 
 RES = REPO_ROOT / "results"
 FIG = RES / "af3" / "figures"
+CUTOFF = "2021-09-30"                         # AF3's training cutoff, set from the config in main()
 GOOD = 0.45                                   # TM-score above which two RNAs share their fold
 GROUPS = [(0.0, 0.45, "novel"), (0.45, 0.70, "related"), (0.70, 1.01, "seen")]
 
@@ -41,14 +51,10 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor":
                      "axes.spines.right": False, "figure.dpi": 150, "savefig.bbox": "tight"})
 
 
-def target_ids(t: pd.DataFrame) -> pd.Series:
-    return t["pdb_id"].astype(str) + "_" + t["label_asym_id"].astype(str)
-
-
 def score(targets: list[str], cfg: dict) -> pd.DataFrame:
     rows = []
     for tid in targets:
-        model = RES / "af3" / "single_seq" / tid / f"{tid}_model.cif.gz"
+        model = prediction(tid)
         native = RES / "natives" / f"{tid}.pdb.gz"
         out = run_tool(cfg, "usalign", [model, native, "-mol", "RNA", "-TMscore", 1, "-outfmt", 2]).stdout
         f = next(line.split("\t") for line in out.splitlines() if line and not line.startswith("#"))
@@ -66,18 +72,47 @@ def group(max_tm: float) -> str:
     return next(name for lo, hi, name in GROUPS if lo <= max_tm < hi)
 
 
+def prediction(tid: str) -> Path:
+    return RES / "af3" / "single_seq" / tid / f"{tid}_model.cif.gz"
+
+
+def analysis_targets(cfg: dict, res: Path = RES) -> pd.DataFrame:
+    """The targets AF3 is judged on, with max_tm / max_seqid against structures released before
+    AF3's cutoff (AF3 rows of similarity_by_model.tsv). Targets without them are left out."""
+    t = load_targets("af3", res)
+    t = t[new_to_model(t, "af3", cfg)].copy()
+    t["target"] = target_key(t)
+    t = t.drop(columns=[c for c in ("max_tm", "max_tm_ref", "max_seqid", "seq_hit") if c in t.columns])
+    s = pd.read_csv(res / "similarity_by_model.tsv", sep="\t", dtype={"target_id": str})
+    s = s.loc[s["model"] == "af3", ["target_id", "max_tm", "max_tm_ref", "max_seqid"]]
+    t = t.merge(s.rename(columns={"target_id": "target"}), on="target", how="left", validate="one_to_one")
+    missing = t["max_tm"].isna()
+    if missing.any():
+        print(f"WARNING: {missing.sum()} targets have no AF3 similarity yet, left out "
+              "(run: python -m rnadata model-similarity --models af3)", flush=True)
+    return t[~missing].reset_index(drop=True)
+
+
 def table(cfg: dict, rescore: bool) -> pd.DataFrame:
-    t = pd.read_csv(RES / "targets_mvp.tsv", sep="\t", dtype={"pdb_id": str, "label_asym_id": str})
-    t["target"] = target_ids(t)
+    t = analysis_targets(cfg)
     scores_path = RES / "af3" / "af3_scores.tsv"
-    if rescore or not scores_path.exists():
-        score(t["target"].tolist(), cfg).to_csv(scores_path, sep="\t", index=False)
-    d = t.merge(pd.read_csv(scores_path, sep="\t"), on="target", validate="one_to_one")
+    old = (pd.read_csv(scores_path, sep="\t") if scores_path.exists() and not rescore
+           else pd.DataFrame(columns=["target"]))
+    todo = [x for x in t["target"] if x not in set(old["target"])]
+    no_pred = [x for x in todo if not prediction(x).exists()]
+    if no_pred:
+        print(f"WARNING: {len(no_pred)} targets have no AF3 prediction yet, left out: {no_pred[:5]}"
+              f"{' ...' if len(no_pred) > 5 else ''}", flush=True)
+    todo = [x for x in todo if x not in no_pred]
+    if todo:
+        old = pd.concat([old, score(todo, cfg)], ignore_index=True)
+        old.to_csv(scores_path, sep="\t", index=False, lineterminator="\n")
+    d = t.merge(old, on="target", how="inner", validate="one_to_one")
     d["similarity_group"] = d["max_tm"].map(group)
-    cols = ["target", "length", "context", "method", "resolution", "rfam_id", "clu90", "max_tm",
-            "max_tm_ref", "similarity_group", "af3_tm", "af3_rmsd", "ptm", "ranking_score",
-            "mean_plddt", "title"]
-    d[cols].to_csv(RES / "af3" / "af3_analysis.tsv", sep="\t", index=False)
+    cols = ["target", "target_set", "length", "context", "method", "resolution", "rfam_id", "clu90",
+            "max_seqid", "max_tm", "max_tm_ref", "similarity_group", "af3_tm", "af3_rmsd", "ptm",
+            "ranking_score", "mean_plddt", "title"]
+    d[cols].to_csv(RES / "af3" / "af3_analysis.tsv", sep="\t", index=False, lineterminator="\n")
     return d
 
 
@@ -124,6 +159,8 @@ def fig_vs_nearest(d: pd.DataFrame) -> None:
              "8ZAU_A": ("methyltransferase ribozyme", (-10, -14)),
              "9G7C_A": ("raiA RNA (5 targets)", (30, -28))}
     for tid, (text, off) in notes.items():
+        if tid not in set(d.target):
+            continue
         r = d.loc[d.target == tid].iloc[0]
         ax.annotate(text, (r.max_tm, r.af3_tm), xytext=off, textcoords="offset points", fontsize=8.5,
                     color=INK, ha="right" if off[0] < 0 else ("left" if off[0] > 0 else "center"),
@@ -135,7 +172,7 @@ def fig_vs_nearest(d: pd.DataFrame) -> None:
     (x0, y0), (x1, y1) = ax.transData.transform([(0.2, 0.2), (1, 1)])
     ax.text(0.70, 0.715, "AF3 = nearest earlier structure", ha="center", va="bottom", fontsize=8.5,
             color=INK2, rotation=np.degrees(np.arctan2(y1 - y0, x1 - x0)), rotation_mode="anchor")
-    ax.set_xlabel("max_tm: TM-score of the most similar structure released before 2023-06-01")
+    ax.set_xlabel(f"max_tm: TM-score of the most similar structure released before {CUTOFF}")
     ax.set_ylabel("AF3 TM-score vs native")
     ax.set_title(f"AF3 beats simply copying the nearest earlier structure for {above.sum()} of {len(d)} targets",
                  loc="left", fontsize=11, color=INK)
@@ -150,13 +187,13 @@ def fig_similarity_hist(d: pd.DataFrame) -> None:
         v = d.max_tm[(d.max_tm >= lo) & (d.max_tm < hi)]
         ax.hist(v, bins=bins, color=BLUE[g], edgecolor="white", lw=1.5, label=f"{g} ({len(v)})")
     ax.set_xlim(0.2, 1.0)
-    ax.set_xlabel("max_tm: TM-score of the most similar pre-cutoff structure")
+    ax.set_xlabel(f"max_tm: TM-score of the most similar structure released before {CUTOFF}")
     ax.set_ylabel("targets")
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=9)
     ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    ax.set_title("A quarter of the targets have no earlier structure with the same fold",
+    ax.set_title(f"{(d.max_tm < GOOD).sum()} of {len(d)} targets have no earlier structure with the same fold",
                  loc="left", fontsize=11, color=INK)
     fig.savefig(FIG / "max_tm_distribution.png")
     plt.close(fig)
@@ -186,7 +223,11 @@ def fig_confidence(d: pd.DataFrame) -> None:
 
 
 def summary(d: pd.DataFrame) -> None:
-    print(f"\n{len(d)} targets | AF3 median TM {d.af3_tm.median():.3f} | right fold "
+    print(f"\n{len(d)} targets ({d.target_set.value_counts().to_dict()}), similarity before {CUTOFF}")
+    print(d.groupby("target_set").agg(n=("af3_tm", "size"), median=("af3_tm", "median"),
+                                      right_fold=("af3_tm", lambda x: (x >= GOOD).sum()),
+                                      max_tm=("max_tm", "median")).round(3).to_string())
+    print(f"all | AF3 median TM {d.af3_tm.median():.3f} | right fold "
           f"{(d.af3_tm >= GOOD).sum()} | rho(max_tm, AF3) {spearmanr(d.max_tm, d.af3_tm).statistic:.2f}")
     print(d.groupby("similarity_group").agg(n=("af3_tm", "size"), median=("af3_tm", "median"),
                                             right_fold=("af3_tm", lambda x: (x >= GOOD).sum()),
@@ -195,6 +236,7 @@ def summary(d: pd.DataFrame) -> None:
                                             clusters=("clu90", "nunique")).round(3).to_string())
     g = d.groupby("similarity_group").af3_tm
     print("novel vs seen Mann-Whitney p =", f"{mannwhitneyu(g.get_group('novel'), g.get_group('seen')).pvalue:.1e}")
+    # extended targets have no stage 6 cluster: the per-cluster view covers the MVP targets only
     c = d.groupby("clu90").agg(af3=("af3_tm", "median"), max_tm=("max_tm", "median"))
     c["g"] = c.max_tm.map(group)
     print("per 90% cluster:", c.groupby("g").agg(n=("af3", "size"), median=("af3", "median"),
@@ -252,6 +294,8 @@ def main() -> None:
     ap.add_argument("--usalign", help="US-align executable (default: from config)")
     a = ap.parse_args()
     cfg = load_config()
+    global CUTOFF
+    CUTOFF = model_cutoffs(cfg)["af3"].isoformat()
     if a.usalign:
         cfg["tools"]["usalign"] = a.usalign
     FIG.mkdir(parents=True, exist_ok=True)

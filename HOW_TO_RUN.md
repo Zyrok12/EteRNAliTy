@@ -23,13 +23,17 @@ This installs the model's own Python environment and weights. It ends with a GPU
 
 ```bash
 bash models/run.sh boltz2 --smoke     # first: 3 targets, to check runtime and memory
-bash models/run.sh boltz2             # then: every target of the model (see below)
+bash models/run.sh boltz2             # then: every target the model is judged on (see below)
 ```
 
 - **Background:** both start the run in the background and return at once, so you can close the
   terminal.
 - **Resuming:** if the session ends, run the same command again. Finished targets are skipped.
 - **Results:** when the run ends, the predictions are collected into `results/boltz2/`.
+- **Only judged targets:** by default a model runs only the targets it is judged on (table in
+  section 4). `--all` also runs the MVP targets it may have trained on (OpenFold3, Protenix: all
+  118 instead of 17). The benchmark does not need them; they can be added later with
+  `bash models/run.sh <model> --all`, which skips the targets already done.
 
 ## 3. Check how it is progressing
 
@@ -56,12 +60,12 @@ git add results/boltz2 && git commit -m "Boltz-2 results" && git push
 
 Which targets each model runs on (column `new_to_model` in `scores.tsv`):
 
-| Model | Targets run | Targets judged on |
+| Model | Targets run (default) | With `--all` |
 |---|---|---|
-| Boltz-2 | 118 MVP | 118 |
-| Chai-1 | 118 MVP + 49 extended | 167 |
-| AF3 | 118 MVP + 32 extended | 150 |
-| OpenFold3, Protenix | 118 MVP | 17 (deposited after 2025-06-30) |
+| Boltz-2 | 118 MVP | same |
+| Chai-1 | 118 MVP + 49 extended = 167 | same |
+| AF3 | 118 MVP + 32 extended = 150 | same |
+| OpenFold3, Protenix | 17 MVP (deposited after 2025-06-30) | 118 MVP (only the 17 are judged) |
 
 The extended targets (`results/targets_extended.tsv`) are RNAs deposited between the model's
 cutoff and 2023-06-01. See `docs/protocol_changelog.md`.

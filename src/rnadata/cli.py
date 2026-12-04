@@ -168,6 +168,8 @@ def main(argv: list[str] | None = None) -> None:
     mi.add_argument("--out", type=Path, required=True, help="folder for the input files")
     mi.add_argument("--smoke", action="store_true", help="only the 3 smoke-test targets (~76/150/400 nt)")
     mi.add_argument("--results", type=Path, default=REPO_ROOT / "results")
+    mi.add_argument("--all", action="store_true",
+                    help="also the MVP targets the model may have trained on (not judged)")
     mc = sub.add_parser("model-collect", help="top-ranked predictions + run log -> results/<model>/")
     mc.add_argument("model", choices=MODELS)
     mc.add_argument("--pred-dir", type=Path, required=True, help="$PRED_OUT/<model> on the cluster")
@@ -192,10 +194,13 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if a.cmd == "model-inputs":
         from .models import write_inputs
+        from .scoring import new_to_model
         from .targets import load_targets
         targets = load_targets(a.model, a.results)          # MVP + this model's extended targets
+        if not a.all:   # only the targets the model is judged on (OpenFold3/Protenix: 17)
+            targets = targets[new_to_model(targets, a.model, load_config())].reset_index(drop=True)
         if a.smoke:
-            targets = smoke_targets(targets[targets["target_set"] == "mvp"])
+            targets = smoke_targets(targets)
         n = write_inputs(a.model, targets, a.out)
         print(f"{n} {a.model} inputs -> {a.out}")
     elif a.cmd == "model-collect":

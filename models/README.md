@@ -25,6 +25,8 @@ Each model runs with its newest weights, so models have different training cutof
     between their cutoff and 2023-06-01, selected with the MVP rules. That is 49 for Chai-1 and
     32 for AF3 (`results/targets_extended.tsv`, `docs/protocol_changelog.md`).
     `run.sh` includes them automatically.
+  - `run.sh` runs only these judged targets. `--all` adds the MVP targets the model may have
+    trained on (OpenFold3, Protenix: 118 instead of 17); they get `new_to_model = False`.
 - **Similarity:** `python -m rnadata model-similarity` measures `max_seqid` and `max_tm`
   against the RNA structures released before that model's cutoff. The output is
   `results/similarity_by_model.tsv`.
