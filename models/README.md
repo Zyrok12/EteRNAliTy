@@ -103,6 +103,11 @@ It is never chosen by comparing with the native.
 
 ## V100 notes (compute capability 7.0)
 
+- **PyTorch:** builds for CUDA ≥ 12.8 have no V100 kernels; every run fails with "no kernel image
+  is available for execution on the device". Setup now tests a real GPU calculation and, if it
+  fails, reinstalls the same torch version built for CUDA 12.6 (`TORCH_CUDA_FALLBACK=cu126`).
+  If you hit this error in a run, run `bash models/setup.sh <model>` again.
+
 - **Boltz-2:** runs with `--no_kernels`, because the fast kernels need compute capability ≥ 8.
 - **Protenix:** runs with fp32 and the plain PyTorch kernels, including layer norm (`LAYERNORM_TYPE=torch`): its own CUDA layer norm fails to compile on MyDocker.
 - **OpenFold3:** runs with the Triton kernels off. On GPUs with less than 40 GB it also uses the

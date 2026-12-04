@@ -84,9 +84,42 @@ make_venv() {  # $1 = Python version, e.g. 3.11
 
 pip_install() { "$UV" pip install --quiet --python "$VENV/bin/python" "$@" || die "pip install $* failed"; }
 
+# PyTorch wheels built for CUDA >= 12.8 have no kernels for GPUs older than compute capability 7.5
+# (V100 = 7.0): torch sees the GPU, but every operation fails with "CUDA error: no kernel image is
+# available for execution on the device". The same torch version built for CUDA 12.6 still has them,
+# so it is reinstalled from there (override with TORCH_CUDA_FALLBACK, e.g. cu118).
+TORCH_CUDA_FALLBACK=${TORCH_CUDA_FALLBACK:-cu126}
+
+torch_runs_on_gpu() {   # a real kernel, not just torch.cuda.is_available()
+  "$VENV/bin/python" -c "import torch; x = torch.ones(8, device='cuda'); assert float((x * 2).sum()) == 16" \
+    > /dev/null 2>&1
+}
+
 check_torch_gpu() {
-  "$VENV/bin/python" -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print('torch', torch.__version__, 'GPU:', torch.cuda.get_device_name(0))" \
-    || die "PyTorch cannot see the GPU"
+  "$VENV/bin/python" -c "import torch; assert torch.cuda.is_available(), 'no CUDA'" || die "PyTorch cannot see the GPU"
+  if ! torch_runs_on_gpu; then
+    local pkgs
+    pkgs=$("$VENV/bin/python" -c "
+from importlib.metadata import version, PackageNotFoundError
+out = []
+for p in ('torch', 'torchvision', 'torchaudio'):
+    try:
+        out.append(p + '==' + version(p).split('+')[0])
+    except PackageNotFoundError:
+        pass
+print(' '.join(out))")
+    echo "PyTorch has no kernels for this GPU: reinstalling $pkgs built for $TORCH_CUDA_FALLBACK"
+    ensure_uv
+    # shellcheck disable=SC2086
+    "$UV" pip install --quiet --python "$VENV/bin/python" \
+        $(for p in $pkgs; do echo --reinstall-package "${p%%==*}"; done) \
+        --extra-index-url "https://download.pytorch.org/whl/$TORCH_CUDA_FALLBACK" $pkgs \
+      || die "could not reinstall $pkgs for $TORCH_CUDA_FALLBACK (try TORCH_CUDA_FALLBACK=cu118)"
+    torch_runs_on_gpu || die "PyTorch still cannot run on this GPU after reinstalling for $TORCH_CUDA_FALLBACK"
+  fi
+  "$VENV/bin/python" -c "import torch; c = torch.cuda.get_device_capability(0)
+print('torch', torch.__version__, '| GPU:', torch.cuda.get_device_name(0), 'sm_%d%d' % c,
+      '| kernels for:', ' '.join(torch.cuda.get_arch_list()))"
 }
 
 write_versions() {  # key=value lines; read by `rnadata model-collect`
