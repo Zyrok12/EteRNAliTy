@@ -105,7 +105,9 @@ It is never chosen by comparing with the native.
 
 - **PyTorch:** builds for CUDA ≥ 12.8 have no V100 kernels; every run fails with "no kernel image
   is available for execution on the device". Setup now tests a real GPU calculation and, if it
-  fails, reinstalls the same torch version built for CUDA 12.6 (`TORCH_CUDA_FALLBACK=cu126`).
+  fails, reinstalls the same torch version built for CUDA 12.6 (`TORCH_CUDA_FALLBACK=cu126`), or
+  the newest torch still built for it when that version is not (it then lists any package that
+  asks for a newer torch; the smoke test shows whether the model still runs).
   If you hit this error in a run, run `bash models/setup.sh <model>` again.
 
 - **Boltz-2:** runs with `--no_kernels`, because the fast kernels need compute capability ≥ 8.

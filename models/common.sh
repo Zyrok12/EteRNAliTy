@@ -108,13 +108,27 @@ for p in ('torch', 'torchvision', 'torchaudio'):
     except PackageNotFoundError:
         pass
 print(' '.join(out))")
-    echo "PyTorch has no kernels for this GPU: reinstalling $pkgs built for $TORCH_CUDA_FALLBACK"
+    local torch_ver=${pkgs%% *} reinstall=() others=() p
+    torch_ver=${torch_ver#torch==}
+    for p in $pkgs; do
+      reinstall+=(--reinstall-package "${p%%==*}")
+      [ "${p%%==*}" = torch ] || others+=("${p%%==*}")   # torchvision/torchaudio: the matching build
+    done
     ensure_uv
+    torch_install() {  # $@ = requirements; the PyTorch index comes first, so torch comes from there
+      "$UV" pip install --quiet --python "$VENV/bin/python" "${reinstall[@]}" \
+        --extra-index-url "https://download.pytorch.org/whl/$TORCH_CUDA_FALLBACK" "$@"
+    }
+    echo "PyTorch $torch_ver has no kernels for this GPU: reinstalling it built for $TORCH_CUDA_FALLBACK"
     # shellcheck disable=SC2086
-    "$UV" pip install --quiet --python "$VENV/bin/python" \
-        $(for p in $pkgs; do echo --reinstall-package "${p%%==*}"; done) \
-        --extra-index-url "https://download.pytorch.org/whl/$TORCH_CUDA_FALLBACK" $pkgs \
-      || die "could not reinstall $pkgs for $TORCH_CUDA_FALLBACK (try TORCH_CUDA_FALLBACK=cu118)"
+    if ! torch_install $pkgs 2> /dev/null; then
+      # Newer torch releases are no longer built for $TORCH_CUDA_FALLBACK: take the newest one that is.
+      echo "  torch $torch_ver is not built for $TORCH_CUDA_FALLBACK: installing the newest torch that is"
+      torch_install "torch<=$torch_ver" ${others[@]+"${others[@]}"} \
+        || die "could not install torch for $TORCH_CUDA_FALLBACK (try TORCH_CUDA_FALLBACK=cu118)"
+      "$UV" pip check --python "$VENV/bin/python" \
+        || echo "  WARNING: some packages ask for a newer torch; the smoke test shows whether $MODEL still runs"
+    fi
     torch_runs_on_gpu || die "PyTorch still cannot run on this GPU after reinstalling for $TORCH_CUDA_FALLBACK"
   fi
   "$VENV/bin/python" -c "import torch; c = torch.cuda.get_device_capability(0)
