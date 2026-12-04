@@ -212,12 +212,17 @@ def main(argv: list[str] | None = None) -> None:
         from .models import collect_predictions, collect_runs
         from .targets import load_targets, target_key
         out = a.results / a.model
-        tids = target_key(load_targets(a.model, a.results)).tolist()
+        from .scoring import new_to_model
+        targets = load_targets(a.model, a.results)       # every target it may run (also --all)
+        tids = target_key(targets).tolist()
+        judged_ids = set(target_key(targets[new_to_model(targets, a.model, load_config())]))
         pred = collect_predictions(a.model, a.pred_dir / "raw", tids, out)
         runs = collect_runs(a.pred_dir / "runs", a.model, out / f"{a.model}_runs.tsv")
         if (a.pred_dir / "versions.txt").exists():
             shutil.copyfile(a.pred_dir / "versions.txt", out / "versions.txt")
-        print(f"{len(pred)}/{len(tids)} targets with a prediction -> {out}")
+        n_judged = int(pred["target_id"].isin(judged_ids).sum())
+        print(f"{n_judged}/{len(judged_ids)} judged targets with a prediction"
+              f"{f', plus {len(pred) - n_judged} not judged (--all)' if len(pred) > n_judged else ''} -> {out}")
         if len(runs):
             print(runs.groupby("status").size().to_string())
     elif a.cmd == "score":

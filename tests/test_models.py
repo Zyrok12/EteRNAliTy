@@ -27,8 +27,8 @@ def test_input_formats_single_rna_chain_no_msa():
     p = json.loads(input_text("protenix", TID, "GGAU"))
     assert p == [{"name": TID, "sequences": [{"rnaSequence": {"sequence": "GGAU", "count": 1}}]}]
     o = json.loads(input_text("openfold3", TID, "GGAU"))
-    assert o["queries"][TID]["chains"] == [{"molecule_type": "rna", "chain_ids": "A",
-                                             "sequence": "GGAU", "use_msas": False}]
+    # only fields OpenFold3 0.5.1 accepts on a chain (extra keys are rejected)
+    assert o["queries"][TID]["chains"] == [{"molecule_type": "rna", "chain_ids": "A", "sequence": "GGAU"}]
     with pytest.raises(ValueError):
         input_text("af4", TID, "GGAU")
 

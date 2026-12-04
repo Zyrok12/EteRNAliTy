@@ -51,8 +51,10 @@ def input_text(model: str, tid: str, seq: str) -> str:
     if model == "protenix":
         return json.dumps([{"name": tid, "sequences": [{"rnaSequence": {"sequence": seq, "count": 1}}]}])
     if model == "openfold3":
+        # Chain fields are validated strictly (0.5.1 forbids extra keys). No MSA paths and the MSA
+        # server off (models/openfold3/model.sh) -> OpenFold3 uses a query-only MSA, like AF3.
         return json.dumps({"queries": {tid: {"chains": [
-            {"molecule_type": "rna", "chain_ids": "A", "sequence": seq, "use_msas": False}]}}})
+            {"molecule_type": "rna", "chain_ids": "A", "sequence": seq}]}}})
     raise ValueError(f"unknown model {model!r}; expected one of {MODELS}")
 
 
