@@ -1,0 +1,2 @@
+package=protenix 2.0.0
+weights=protenix_base_20250630_v1.0.0 (training cutoff 2025-06-30)

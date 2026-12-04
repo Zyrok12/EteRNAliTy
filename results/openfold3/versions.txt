@@ -1,0 +1,2 @@
+package=openfold3 0.5.1
+weights=of3-ob-2025-06-30-174k.pt (OpenBind-0, training cutoff 2025-06-30)
