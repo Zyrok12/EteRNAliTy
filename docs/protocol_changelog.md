@@ -91,3 +91,7 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - uv and pip download caches moved from `/home` to `/tmp` after they filled the 48 GB disk;
   `setup.sh` and `run.sh` check free space first.
 - The similarity progress log no longer counts failed chunks as done.
+- `setup.sh` now downloads the Protenix and Chai-1 weights too (Boltz-2 and OpenFold3 already
+  did), so the first prediction's runtime does not include a download.
+- Protenix runs with `LAYERNORM_TYPE=torch`: its CUDA layer norm fails to compile on MyDocker.
+  Plain PyTorch layer norm gives the same results, a little slower.

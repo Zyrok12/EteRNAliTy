@@ -4,6 +4,10 @@
 # (protenix-v2 weights are proprietary; protenix_base_default_v1.0.0 stops at 2021-09-30.)
 # Loaded by models/run.sh and models/status.sh: defines UNITS, unit_command and has_output.
 export PROTENIX_ROOT_DIR="$WEIGHTS/protenix" # checkpoints and data cache live here
+# Plain PyTorch layer norm. The default (fast_layernorm) compiles a CUDA extension at start-up,
+# which fails on MyDocker (RuntimeError: Error building extension 'fast_layer_norm_cuda_v2').
+# Any other value selects the PyTorch version (protenix/model/triangular/layers.py, v2.0.0).
+export LAYERNORM_TYPE=torch
 UNITS=all                                    # one call runs every seed
 
 unit_command() {  # $1 target

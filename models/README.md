@@ -101,7 +101,7 @@ It is never chosen by comparing with the native.
 ## V100 notes (compute capability 7.0)
 
 - **Boltz-2:** runs with `--no_kernels`, because the fast kernels need compute capability ≥ 8.
-- **Protenix:** runs with fp32 and the plain PyTorch kernels.
+- **Protenix:** runs with fp32 and the plain PyTorch kernels, including layer norm (`LAYERNORM_TYPE=torch`): its own CUDA layer norm fails to compile on MyDocker.
 - **OpenFold3:** runs with the Triton kernels off. On GPUs with less than 40 GB it also uses the
   `low_mem` preset.
 - **bf16:** Boltz-2 and Chai-1 compute in bf16, which the V100 does not support natively. It may
