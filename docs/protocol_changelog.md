@@ -95,3 +95,21 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   did), so the first prediction's runtime does not include a download.
 - Protenix runs with `LAYERNORM_TYPE=torch`: its CUDA layer norm fails to compile on MyDocker.
   Plain PyTorch layer norm gives the same results, a little slower.
+
+## 2026-12-04: one scoring and analysis pipeline for every model (no protocol change)
+
+- `rnadata score <model>` writes the complete per-model table, `results/<model>/scores.tsv`:
+  - accuracy;
+  - the model's own confidence;
+  - similarity and group at the model's own cutoff;
+  - whether it beats copying the nearest earlier structure.
+
+  US-align runs only for targets not scored yet (`--rescore` for all).
+- `evaluation/model_analysis.py <model>` replaces `evaluation/af3_analysis.py`: the same
+  figures and statistics for any model, plus its runtime, GPU memory and errors.
+  `results/af3/af3_analysis.tsv` and `af3_scores.tsv` are gone; `scores.tsv` holds the same
+  values, checked identical for all 150 AF3 targets.
+- `evaluation/compare_models.py` puts every model side by side in `results/comparison/`:
+  - accuracy by similarity group;
+  - runtime, peak GPU memory and failed runs;
+  - paired comparisons on the targets judged for both models.

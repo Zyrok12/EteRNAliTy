@@ -54,9 +54,21 @@ the run).
 ## 4. When it has finished
 
 ```bash
-python -m rnadata score boltz2        # TM-score vs the native -> results/boltz2/scores.tsv
-git add results/boltz2 && git commit -m "Boltz-2 results" && git push
+python -m rnadata score boltz2                 # -> results/boltz2/scores.tsv
+python evaluation/model_analysis.py boltz2     # figures + numbers -> results/boltz2/figures/
+python evaluation/compare_models.py            # every model so far -> results/comparison/
+git add results && git commit -m "Boltz-2 results" && git push
 ```
+
+- **`scores.tsv`** has one row per target, with:
+  - accuracy: TM-score, RMSD, right fold;
+  - the model's own confidence: ranking score, pTM, pLDDT;
+  - similarity at the model's own cutoff: `max_tm`, `max_seqid`, similarity group;
+  - whether the model beats copying the nearest earlier structure.
+- **`model_analysis.py`** prints the numbers for the write-up: accuracy by similarity group,
+  statistics, and runtime, GPU memory and errors. It also draws five figures.
+- **`compare_models.py`** puts every model side by side, including runtime, peak GPU memory and
+  failed runs. It also compares models head to head on the targets they share.
 
 Which targets each model runs on (column `new_to_model` in `scores.tsv`):
 

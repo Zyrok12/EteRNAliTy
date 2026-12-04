@@ -17,10 +17,17 @@ else
   echo "state:    not running"
 fi
 
-if [ -f "$OUT/inputs/order.txt" ]; then          # MVP + this model's extended targets
-  n_targets=$(grep -c . "$OUT/inputs/order.txt")
+# Targets of the latest run: its input list (smoke test or full run, whichever was written last).
+# Before any run: the targets a default run uses, the ones the model is judged on.
+list=$(ls -t "$OUT/inputs/order.txt" "$OUT/inputs_smoke/order.txt" 2> /dev/null | head -1)
+kind=""
+if [ -n "$list" ]; then
+  n_targets=$(grep -c . "$list")
+  [ "$list" = "$OUT/inputs_smoke/order.txt" ] && kind=" (smoke test)"
 else
-  n_targets=$(rnadata_py -c "from rnadata.targets import load_targets; print(len(load_targets('$MODEL')))")
+  n_targets=$(rnadata_py -c "from rnadata.config import load_config; from rnadata.scoring import new_to_model
+from rnadata.targets import load_targets; t = load_targets('$MODEL'); print(int(new_to_model(t, '$MODEL', load_config()).sum()))")
+  kind=" (no run yet: targets it is judged on)"
 fi
 n_units=$(wc -w <<< "$UNITS")
 n_done=$(find "$RAW" -name ".done_*" 2> /dev/null | wc -l)
@@ -29,7 +36,7 @@ for d in "$RAW"/*/; do
   [ -d "$d" ] || continue
   [ "$(find "$d" -maxdepth 1 -name ".done_*" | wc -l)" -ge "$n_units" ] && n_targets_done=$((n_targets_done + 1))
 done
-echo "progress: $n_targets_done / $n_targets targets finished ($n_done / $((n_targets * n_units)) runs)"
+echo "progress: $n_targets_done / $n_targets targets finished$kind ($n_done / $((n_targets * n_units)) runs)"
 
 job=$(ls -d "$OUT"/runs/job_* 2> /dev/null | tail -1)
 if [ -n "$job" ]; then

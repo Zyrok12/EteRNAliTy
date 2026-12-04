@@ -24,7 +24,7 @@ nohup bash models/af3/run_af3.sbatch "$AF3_INPUTS/order.txt" > "$BASE/logs/af3.l
 
 python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq
 python -m rnadata score af3                                   # -> results/af3/scores.tsv
-python evaluation/af3_analysis.py                             # after model-similarity: figures, numbers
+python evaluation/model_analysis.py af3                       # after model-similarity: figures, numbers
 git add results/af3 && git commit -m "AF3 results" && git push
 ```
 
@@ -36,10 +36,13 @@ git add results/af3 && git commit -m "AF3 results" && git push
   `ranking_scores.csv` into `results/af3/single_seq/<target>/`. Targets already there are left
   as they are, so run it after every AF3 job.
 - **Analysis:** needs matplotlib, SciPy and statsmodels (`pip install -e .[analysis]`, done by
-  `scripts/setup_mydocker.sh`). `af3_analysis.py` uses the 150 targets AF3 is judged on and `max_tm` against
-  structures released before AF3's own cutoff (2021-09-30, AF3 rows of
-  `results/similarity_by_model.tsv`). Only targets not yet in `af3_scores.tsv` are scored.
-  Targets without a prediction or a similarity row yet are left out with a warning.
+  `scripts/setup_mydocker.sh`).
+  - `rnadata score af3` writes `results/af3/scores.tsv`. It runs US-align only for targets not
+    yet in that file.
+  - `model_analysis.py af3` uses the 150 targets AF3 is judged on, and `max_tm` against
+    structures released before AF3's own cutoff (2021-09-30, AF3 rows of
+    `results/similarity_by_model.tsv`).
+  - Targets without a prediction or a similarity row yet are left out with a warning.
 - **SLURM:** the same script works as a job with `sbatch -p <gpu_partition> models/af3/run_af3.sbatch <list>`.
 - **Apptainer:** if you need an image instead of a venv, use `build_image.sh` (set `AF3_SIF`).
 

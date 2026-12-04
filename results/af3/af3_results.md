@@ -239,9 +239,7 @@ it the highest is 3.8 GB, so a 16 GB GPU would be enough for this set.
 
 | File | Contents |
 |---|---|
-| `results/af3/af3_analysis.tsv` | One row per target: target set (mvp/extended), length, context, Rfam family, 90% cluster, `max_seqid`, `max_tm`, `max_tm_ref`, similarity group, AF3 TM / RMSD / pTM / ranking score / mean pLDDT |
-| `results/af3/af3_scores.tsv` | US-align scores and AF3 confidences only |
-| `results/af3/scores.tsv` | The shared scoring table (`rnadata score af3`): TM, RMSD, right fold, `new_to_model` |
+| `results/af3/scores.tsv` | One row per target (`rnadata score af3`): target set, length, context, 90% cluster, `new_to_model`, TM, RMSD, right fold, beats nearest, ranking score, pTM, mean pLDDT, cutoff, `max_seqid`, `max_tm`, `max_tm_ref`, similarity group |
 | `results/af3/af3_runs.tsv` | One row per target and seed: timings, peak GPU memory, exit code, attempt, AF3 version, weights hash |
 | `results/similarity_by_model.tsv` | `max_tm` per target and model, at each model's cutoff |
 | `results/af3/figures/*.png` | The five figures in this document |
@@ -249,9 +247,11 @@ it the highest is 3.8 GB, so a 16 GB GPU would be enough for this set.
 ```
 python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq
 python -m rnadata model-similarity --models af3
-python evaluation/af3_analysis.py            # add --rescore to rerun US-align; --usalign PATH if not on PATH
+python -m rnadata score af3                  # add --rescore to rerun US-align on every target
+python evaluation/model_analysis.py af3
 ```
 
-The script reads the target tables, `results/natives/`, `results/af3/single_seq/` and
-`results/similarity_by_model.tsv`, so it needs no data cache. The same grouping can score the
-other models once their predictions are in, each against its own cutoff.
+Both steps read only `results/` (target tables, natives, `af3/single_seq/`, `af3_runs.tsv`,
+`similarity_by_model.tsv`), so they need no data cache. The same two commands work for every
+model, each against its own cutoff; `python evaluation/compare_models.py` puts them side by side
+in `results/comparison/`.

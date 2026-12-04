@@ -44,8 +44,9 @@ Each model runs with its newest weights, so models have different training cutof
 
 See [HOW_TO_RUN.md](../HOW_TO_RUN.md). The short version is `bash models/setup.sh <model>`,
 then `bash models/run.sh <model> --smoke`, then `bash models/run.sh <model>`. Check progress
-with `bash models/status.sh <model>`, and score with `python -m rnadata score <model>`.
-Then run `python -m rnadata model-similarity` once, for all models.
+with `bash models/status.sh <model>`. When it has finished, run `python -m rnadata score <model>`,
+`python evaluation/model_analysis.py <model>` and `python evaluation/compare_models.py`.
+`python -m rnadata model-similarity` is run once, for all models, before scoring.
 
 ## Where things go
 
@@ -60,7 +61,9 @@ Then run `python -m rnadata model-similarity` once, for all models.
 | `results/<model>/predictions.tsv` | seed, sample, ranking score, pTM, pLDDT of that prediction | yes |
 | `results/<model>/<model>_runs.tsv` | runtime, peak GPU memory, status (ok/oom/timeout/error) | yes |
 | `results/<model>/versions.txt` | package, weights and GPU used | yes |
-| `results/<model>/scores.tsv` | TM-score, RMSD, `new_to_model` | yes |
+| `results/<model>/scores.tsv` | per target: TM-score, RMSD, right fold, the model's confidence, `max_tm` and similarity group at its cutoff, beats nearest, `new_to_model` | yes |
+| `results/<model>/figures/` | `evaluation/model_analysis.py <model>`: accuracy by similarity, vs nearest structure, confidence, runtime | yes |
+| `results/comparison/` | `evaluation/compare_models.py`: every model's accuracy, runtime, GPU memory and errors; head-to-head on shared targets | yes |
 | `results/similarity_by_model.tsv` | `new_to_model`, `max_seqid`, `max_tm` per target and model | yes |
 
 The top-ranked prediction is the one the model itself ranks first, by its own ranking score.

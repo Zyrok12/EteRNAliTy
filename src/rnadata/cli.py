@@ -178,6 +178,8 @@ def main(argv: list[str] | None = None) -> None:
     mc.add_argument("--results", type=Path, default=REPO_ROOT / "results")
     sc = sub.add_parser("score", help="TM-score of each top-ranked prediction vs the native")
     sc.add_argument("models", nargs="+", help="af3 and/or " + ", ".join(MODELS))
+    sc.add_argument("--rescore", action="store_true",
+                    help="run US-align again for every target (default: only targets not scored yet)")
     sc.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
 
     et = sub.add_parser("extended-targets",
@@ -223,11 +225,20 @@ def main(argv: list[str] | None = None) -> None:
         cfg = load_config(a.config)
         from .targets import load_targets
         for m in a.models:
-            df = score_model(m, load_targets(m), cfg)
+            df = score_model(m, load_targets(m), cfg, rescore=a.rescore)
             new = df[df["new_to_model"]]
-            print(f"{m}: {len(df)} scored, {len(new)} new to the model (deposited after its cutoff); "
-                  f"median TM {new['tm'].median():.3f}, right fold {int(new['right_fold'].sum())}/{len(new)}"
-                  if len(new) else f"{m}: nothing to score")
+            if not len(new):
+                print(f"{m}: nothing to score")
+                continue
+            print(f"{m}: {len(df)} scored, {len(new)} judged (new to the model); median TM "
+                  f"{new['tm'].median():.3f}, right fold {int(new['right_fold'].sum())}/{len(new)}, "
+                  f"beats the nearest earlier structure {int(new['beats_nearest'].fillna(False).sum())}")
+            g = new.groupby("similarity_group").agg(n=("tm", "size"), median_tm=("tm", "median"),
+                                                    right_fold=("right_fold", "sum"))
+            print(g.round(3).to_string())
+            if new["max_tm"].isna().any():
+                print(f"  {int(new['max_tm'].isna().sum())} judged targets have no similarity yet "
+                      f"(python -m rnadata model-similarity --models {m})")
     elif a.cmd == "extended-targets":
         from .targets import build_extended, read_frozen_extended, write_extended
         cfg = load_config(a.config)
