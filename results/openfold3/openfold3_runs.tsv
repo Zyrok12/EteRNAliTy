@@ -1,61 +1,18 @@
 target_id	model	unit	status	exit_code	attempt	wall_s	first_in_job	peak_gpu_mem_mib	gpu_model	job	stderr_tail
-22MW_A	openfold3	all	error	1	2	7.66	True	4	Tesla V100S-PCIE-32GB	job_20261204_133623	"                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 1414, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 911, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/run_openfold.py"", line 259, in predict
-    query_set = InferenceQuerySet.from_json(query_json)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/projects/of3_all_atom/config/inference_query_format.py"", line 219, in from_json
-    return cls.model_validate_json(data)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/pydantic/main.py"", line 847, in model_validate_json
-    return cls.__pydantic_validator__.validate_json(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 1 validation error for InferenceQuerySet
-queries.22MW_A.chains.0.use_msas
-  Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
-    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
-9X6B_A	openfold3	all	error	1	2	7.98	False	4	Tesla V100S-PCIE-32GB	job_20261204_133623	"                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 1414, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 911, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/run_openfold.py"", line 259, in predict
-    query_set = InferenceQuerySet.from_json(query_json)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/projects/of3_all_atom/config/inference_query_format.py"", line 219, in from_json
-    return cls.model_validate_json(data)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/pydantic/main.py"", line 847, in model_validate_json
-    return cls.__pydantic_validator__.validate_json(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 1 validation error for InferenceQuerySet
-queries.9X6B_A.chains.0.use_msas
-  Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
-    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
-9ZGP_A	openfold3	all	error	1	2	7.47	False	4	Tesla V100S-PCIE-32GB	job_20261204_133623	"                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 1414, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/click/core.py"", line 911, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/run_openfold.py"", line 259, in predict
-    query_set = InferenceQuerySet.from_json(query_json)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/openfold3/projects/of3_all_atom/config/inference_query_format.py"", line 219, in from_json
-    return cls.model_validate_json(data)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File ""/home/determined_chaplygin/venvs/openfold3/lib/python3.12/site-packages/pydantic/main.py"", line 847, in model_validate_json
-    return cls.__pydantic_validator__.validate_json(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 1 validation error for InferenceQuerySet
-queries.9ZGP_A.chains.0.use_msas
-  Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
-    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+22MW_A	openfold3	all	ok	0	1	84.67	True	1980	Tesla V100S-PCIE-32GB	job_20261204_135847	
+9X6B_A	openfold3	all	ok	0	1	126.29	False	2298	Tesla V100S-PCIE-32GB	job_20261204_135847	
+9ZGP_A	openfold3	all	ok	0	1	241.33	False	4982	Tesla V100S-PCIE-32GB	job_20261204_135847	
+23JY_B	openfold3	all	ok	0	1	67.97	True	1858	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9VSN_B	openfold3	all	ok	0	1	68.89	False	1858	Tesla V100S-PCIE-32GB	job_20261204_140700	
+23KA_A	openfold3	all	ok	0	1	67.93	False	1900	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9X9N_A	openfold3	all	ok	0	1	69.65	False	1942	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9XAN_A	openfold3	all	ok	0	1	67.99	False	1942	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9XAQ_A	openfold3	all	ok	0	1	71.4	False	1942	Tesla V100S-PCIE-32GB	job_20261204_140700	
+22MZ_A	openfold3	all	ok	0	1	71.88	False	1980	Tesla V100S-PCIE-32GB	job_20261204_140700	
+12CJ_B	openfold3	all	ok	0	1	71.39	False	1980	Tesla V100S-PCIE-32GB	job_20261204_140700	
+22MT_B	openfold3	all	ok	0	1	72.02	False	1980	Tesla V100S-PCIE-32GB	job_20261204_140700	
+22MX_B	openfold3	all	ok	0	1	68.93	False	1980	Tesla V100S-PCIE-32GB	job_20261204_140700	
+12CI_B	openfold3	all	ok	0	1	69.22	False	1980	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9X21_A	openfold3	all	ok	0	1	212.65	False	4302	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9ZGQ_A	openfold3	all	ok	0	1	241.4	False	4982	Tesla V100S-PCIE-32GB	job_20261204_140700	
+9XRD_A	openfold3	all	ok	0	1	262.9	False	5522	Tesla V100S-PCIE-32GB	job_20261204_140700	

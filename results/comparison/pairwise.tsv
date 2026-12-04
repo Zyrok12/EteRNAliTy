@@ -1,2 +1,4 @@
 model_a	model_b	shared	median_tm_a	median_tm_b	right_fold_a	right_fold_b	a_better	b_better	wilcoxon_p
 af3	protenix	17	0.3136	0.4761	3	9	2	15	0.0007
+af3	openfold3	17	0.3136	0.2991	3	7	8	9	0.5791
+protenix	openfold3	17	0.4761	0.2991	9	7	12	5	0.0267
