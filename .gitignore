@@ -58,5 +58,5 @@ desktop.ini
 !docs/protocol_changelog.md
 !models/README.md
 !models/*/README.md
-!results/af3/af3_results.md
+!results/*/*_results.md
 docs/*.html
