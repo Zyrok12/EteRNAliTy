@@ -60,7 +60,7 @@ with `bash models/status.sh <model>`. When it has finished, run `python -m rnada
 | `results/<model>/models/<target>.cif.gz` | the model's top-ranked prediction | yes |
 | `results/<model>/predictions.tsv` | seed, sample, ranking score, pTM, pLDDT of that prediction | yes |
 | `results/<model>/<model>_runs.tsv` | runtime, peak GPU memory, status (ok/oom/timeout/error) | yes |
-| `results/<model>/versions.txt` | package, weights and GPU used | yes |
+| `results/<model>/versions.txt` | package, weights, PyTorch version and GPU used | yes |
 | `results/<model>/scores.tsv` | per target: TM-score, RMSD, right fold, the model's confidence, `max_tm` and similarity group at its cutoff, beats nearest, `new_to_model` | yes |
 | `results/<model>/figures/` | `evaluation/model_analysis.py <model>`: accuracy by similarity, vs nearest structure, confidence, runtime | yes |
 | `results/comparison/` | `evaluation/compare_models.py`: every model's accuracy, runtime, GPU memory and errors; head-to-head on shared targets | yes |
@@ -78,6 +78,9 @@ It is never chosen by comparing with the native.
   - the resumable run loop: one retry, but not after a timeout, and 3 h per unit, which you can
     change with `MODEL_TIMEOUT`.
 - `<model>/setup.sh` creates the venv (uv), installs the pinned version and downloads the weights.
+  Downloads show a progress bar and resume where they stopped if setup is run again; a file
+  counts as complete only once its size matches the server's (OpenFold3 still uses its own
+  `setup_openfold` downloader).
 - `<model>/model.sh` holds the model's command line.
 - The Python side is `src/rnadata/models.py` (writes the inputs, collects the outputs) and
   `src/rnadata/scoring.py`.

@@ -84,6 +84,31 @@ make_venv() {  # $1 = Python version, e.g. 3.11
 
 pip_install() { "$UV" pip install --quiet --python "$VENV/bin/python" "$@" || die "pip install $* failed"; }
 
+# Resumable download with a progress bar. The file grows as DEST.part, across interruptions,
+# and becomes DEST only once its size matches what the server announces, so a download that
+# was cut off is never taken for a complete file. Re-running resumes where it stopped.
+download() {  # $1 URL, $2 destination
+  local url=$1 dst=$2 want have
+  want=$(curl -sIL --retry 3 "$url" | tr -d '\r' | awk 'tolower($1) == "content-length:" { n = $2 } END { print n }')
+  if [ -s "$dst" ]; then
+    have=$(stat -c %s "$dst")
+    [ -z "$want" ] || [ "$have" = "$want" ] && return 0   # complete (or server unreachable)
+    echo "   $(basename "$dst") is incomplete ($have of $want bytes): resuming"
+    mv "$dst" "$dst.part"
+  fi
+  mkdir -p "$(dirname "$dst")"
+  echo "   $(basename "$dst") ($(( ${want:-0} / 1048576 )) MiB)"
+  have=$(stat -c %s "$dst.part" 2> /dev/null || echo 0)
+  if [ -z "$want" ] || [ "$have" != "$want" ]; then
+    curl -fL --retry 5 --retry-delay 10 -C - --progress-bar -o "$dst.part" "$url" \
+      || die "download of $url stopped: run the same setup again to resume"
+  fi
+  have=$(stat -c %s "$dst.part")
+  [ -z "$want" ] || [ "$have" = "$want" ] \
+    || die "$(basename "$dst"): $have of $want bytes: run the same setup again to resume"
+  mv "$dst.part" "$dst"
+}
+
 # PyTorch wheels built for CUDA >= 12.8 have no kernels for GPUs older than compute capability 7.5
 # (V100 = 7.0): torch sees the GPU, but every operation fails with "CUDA error: no kernel image is
 # available for execution on the device". The same torch version built for CUDA 12.6 still has them,
@@ -136,9 +161,12 @@ print('torch', torch.__version__, '| GPU:', torch.cuda.get_device_name(0), 'sm_%
       '| kernels for:', ' '.join(torch.cuda.get_arch_list()))"
 }
 
-write_versions() {  # key=value lines; read by `rnadata model-collect`
+write_versions() {  # key=value lines; copied into results/<model>/ by `rnadata model-collect`
   mkdir -p "$OUT"
-  printf "%s\n" "$@" > "$OUT/versions.txt"
+  # The PyTorch actually installed: check_torch_gpu may have replaced the one the package chose.
+  local torch
+  torch=$("$VENV/bin/python" -c "import torch; print(torch.__version__, '(CUDA', torch.version.cuda + ')')" 2> /dev/null)
+  printf "%s\n" "$@" ${torch:+"torch=$torch"} > "$OUT/versions.txt"
   echo "versions -> $OUT/versions.txt"; cat "$OUT/versions.txt"
 }
 

@@ -17,11 +17,7 @@ echo "== 2/3 Weights and data -> $WEIGHTS/protenix"
 URL=https://protenix.tos-cn-beijing.volces.com
 for f in "checkpoint/$NAME.pt" common/components.cif common/components.cif.rdkit_mol.pkl \
          common/clusters-by-entity-40.txt common/obsolete_release_date.csv; do
-  dst="$WEIGHTS/protenix/$f"
-  [ -s "$dst" ] && continue
-  echo "   $f"
-  mkdir -p "$(dirname "$dst")"
-  curl -fL --retry 3 -o "$dst.part" "$URL/$f" && mv "$dst.part" "$dst" || die "download failed: $URL/$f"
+  download "$URL/$f" "$WEIGHTS/protenix/$f"
 done
 
 echo "== 3/3 GPU check"

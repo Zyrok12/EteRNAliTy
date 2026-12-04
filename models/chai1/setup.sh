@@ -10,19 +10,20 @@ make_venv 3.11
 pip_install "chai_lab==$VERSION"
 
 # Downloaded here so the first prediction times only the model: the six model components every
-# fold loads and the conformer cache (chai_lab/utils/paths.py and chai1.py, v0.6.1). Files
-# already there are skipped. ESM embeddings (protein only) are not used, so not downloaded.
+# fold loads and the conformer cache, about 1.3 GB, at the URLs and paths chai_lab uses
+# (chai_lab/utils/paths.py and chai1.py, v0.6.1). chai_lab skips any file already at its path.
+# Its own downloader shows no progress, cannot resume, and leaves a temporary copy behind each
+# time a download fails. ESM embeddings (protein only) are not used, so not downloaded.
 echo "== 2/3 Weights -> $WEIGHTS/chai1"
-mkdir -p "$WEIGHTS/chai1"
-CHAI_DOWNLOADS_DIR="$WEIGHTS/chai1" "$VENV/bin/python" - <<'PY' || die "weight download failed"
-from chai_lab.utils import paths
-for name in ("feature_embedding.pt", "bond_loss_input_proj.pt", "token_embedder.pt",
-             "trunk.pt", "diffusion_module.pt", "confidence_head.pt"):
-    print("  ", paths.chai1_component(name))
-conformers = getattr(paths, "cached_conformers", None)
-if conformers is not None:
-    print("  ", conformers.get_path())
-PY
+W="$WEIGHTS/chai1"
+URL=https://chaiassets.com/chai1-inference-depencencies
+for f in feature_embedding.pt bond_loss_input_proj.pt token_embedder.pt trunk.pt \
+         diffusion_module.pt confidence_head.pt; do
+  download "$URL/models_v2/$f" "$W/models_v2/$f"
+done
+download "$URL/conformers_v1.apkl" "$W/conformers_v1.apkl"
+# Leftovers of chai_lab's own downloader (failed attempts), which can be hundreds of MB each.
+find "$W" -name "*.download_tmp_*" -delete 2> /dev/null
 
 echo "== 3/3 GPU check"
 check_torch_gpu

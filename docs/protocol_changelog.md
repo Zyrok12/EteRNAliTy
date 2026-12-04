@@ -113,3 +113,15 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   - accuracy by similarity group;
   - runtime, peak GPU memory and failed runs;
   - paired comparisons on the targets judged for both models.
+
+## 2026-12-04: PyTorch on the V100 (no protocol change)
+
+- **Change:** PyTorch builds for CUDA 12.8 or newer have no kernels for the V100 (compute
+  capability 7.0). Model setup now runs a calculation on the GPU, and if that fails it
+  reinstalls PyTorch built for CUDA 12.6: the same version if one exists, otherwise the newest
+  one that does. Setup also records the installed PyTorch in `versions.txt` (`torch=`).
+- **Affected:** OpenFold3 0.5.1 asked for PyTorch 2.15.0, which has no CUDA 12.6 build, so it
+  ran on an older PyTorch. Its version was not recorded for that run. Protenix already had a
+  CUDA 12.6 build and was not changed.
+- **Reason:** without it OpenFold3 cannot run on MyDocker at all; the effect on predictions is
+  expected to be limited to floating-point differences between PyTorch versions.
