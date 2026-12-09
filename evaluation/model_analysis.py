@@ -207,9 +207,22 @@ def summary(d: pd.DataFrame, name: str) -> None:
         import statsmodels.formula.api as smf
         m = smf.ols("tm ~ max_tm + np.log(length) + I(context == 'rna_homomer')", data=d).fit()
         print("OLS:", m.params.round(3).to_dict(), "p:", m.pvalues.map(lambda p: f"{p:.1e}").to_dict())
+    seen_threshold_check(d)
     conf = d.ptm if d.ptm.notna().any() else d.plddt / 100
     print(f"confidence: rho(conf, TM) {spearmanr(conf, d.tm, nan_policy='omit').statistic:.2f}, "
           f"right folds with conf < 0.5: {((d.tm >= GOOD_FOLD) & (conf < 0.5)).sum()} of {(d.tm >= GOOD_FOLD).sum()}")
+
+
+def seen_threshold_check(d: pd.DataFrame, cuts=(0.65, 0.70, 0.75)) -> None:
+    """Sensitivity of the related/seen boundary (0.70 is our own convention; 0.45 is RNA-align's)."""
+    print("seen threshold check (related/seen boundary):")
+    for cut in cuts:
+        rel, seen = d[(d.max_tm >= GOOD_FOLD) & (d.max_tm < cut)], d[d.max_tm >= cut]
+        p = (f"{mannwhitneyu(rel.tm, seen.tm).pvalue:.1e}"
+             if min(len(rel), len(seen)) >= MIN_GROUP else "n/a")
+        print(f"  {cut:.2f}: related n={len(rel)} median {rel.tm.median():.2f} right "
+              f"{(rel.tm >= GOOD_FOLD).sum()} | seen n={len(seen)} median {seen.tm.median():.2f} "
+              f"right {(seen.tm >= GOOD_FOLD).sum()} | related vs seen p={p}")
 
 
 def runtime_summary(t: pd.DataFrame, name: str) -> None:

@@ -10,8 +10,15 @@
   trained on (Spearman ρ = 0.62). It gets **27 of 42** seen targets right, 24 of 66 related ones
   and **1 of 42** novel ones. The trend holds with one value per sequence cluster, after
   accounting for length and homomers, and on monomers only.
+- **Structure, not sequence:** what predicts AF3's accuracy is whether a similar fold existed
+  before its cutoff. Sequence identity to earlier RNAs (`max_seqid`) adds nothing once that is
+  known.
 - **New folds:** the 42 novel targets give a clear picture: AF3 almost never folds an RNA that
   resembles nothing it was trained on (median TM 0.26).
+- **Base pairs:** AF3 gets most of the secondary structure right even when the 3D fold
+  is wrong (median INF 0.83 for canonical pairs on wrong folds, 0.96 on right ones).
+  The non-canonical pairs that hold the fold together are mostly missed (median INF
+  0.22; 0.00 for novel targets, 0.33 for seen ones).
 - **Nearest earlier structure:** AF3's prediction is closer to the native than the most similar
   earlier structure for only **15 of 150** targets.
 - **Confidence:** pTM tracks accuracy (ρ = 0.80), and no target with pTM ≥ 0.5 has the wrong
@@ -31,7 +38,9 @@ trained on (Option A, `docs/protocol_changelog.md`). For AF3 that is the 118 MVP
 | **Top-ranked prediction** | AF3 runs 3 times per target with different random starting points (seeds 1, 2, 3) and produces 5 structures each time, so 15 candidates. We keep the one AF3 itself ranks first; the native is never used to choose | AF3's ranking score |
 | **Accuracy (TM-score)** | How alike the prediction and the experimental structure are, from 0 to 1 (1 = identical). **Right fold** means TM ≥ 0.45 | US-align `-mol RNA -TMscore 1`, residues matched by position, normalised by the native |
 | **`max_tm`** | How similar the target is to anything AF3 could have trained on: the best TM-score between the target and every RNA chain released before 2021-09-30 | US-align against one chain per 90% sequence cluster of those chains (2,146 structures), `python -m rnadata model-similarity` |
+| **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides that are identical in its best significant alignment to an RNA released before 2021-09-30 (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
 | **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
+| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class (`evaluation/base_pairs.py`) |
 
 `max_tm` is also a baseline: it is the score a predictor would get by copying the closest
 earlier structure, if it knew which one to pick (section 3).
@@ -45,7 +54,9 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.38 |
 | Right fold (TM ≥ 0.45) | 52 of 150 (35%) |
 | Closer to the native than the nearest earlier structure | 15 of 150 |
+| Base pairs, median INF | 0.87 canonical · 0.22 non-canonical · 0.67 all |
 | Spearman ρ, `max_tm` vs TM | 0.62 (p < 0.001) |
+| Spearman ρ, `max_seqid` vs TM | 0.45 (p < 0.001) |
 | Spearman ρ, length vs TM | 0.15 (p = 0.07) |
 | Spearman ρ, pTM vs TM | 0.80 |
 | Spearman ρ, pLDDT vs TM | 0.51 |
@@ -70,6 +81,12 @@ genuinely new folds. A date split alone would mix all three.
 The extended targets behave like the MVP. They are a little more often seen, and AF3 does a
 little better on them.
 
+**Sequence and structure.** `max_seqid` is the sequence counterpart of `max_tm`. The two
+agree only in part (ρ = 0.70). The seen targets are mostly near-copies by sequence too
+(median 0.93; 25 of 42 at 90% or more). But 43 of the 108 related or seen targets share less
+than 30% of their sequence with anything earlier: the fold was known, the sequence was not.
+Most novel targets have no sequence relative either (37 of 42 have `max_seqid` 0).
+
 ## 2. Accuracy by similarity group
 
 ![AF3 TM-score by similarity group](figures/af3_by_similarity.png)
@@ -92,6 +109,14 @@ artefact of the obvious confounders:
   Length has p = 0.09 and homomer status p = 0.82.
 - **Monomers only.** The pattern holds: medians 0.26 → 0.40 → 0.49, with 0 of 15, 13 of 39
   and 23 of 33 right folds.
+- **The 0.70 boundary.** Our own threshold between related and seen does not drive the
+  result. At 0.65 the seen group still scores higher than the related one (median TM 0.47 against
+  0.41, Mann–Whitney p = 0.01), and at 0.75 the gap is wider (0.50 against 0.41, p = 2 × 10⁻⁴).
+- **Sequence identity.** Accuracy also rises with `max_seqid` (ρ = 0.45), but less than with
+  `max_tm` (0.62). With both in one linear model, only `max_tm` matters (p = 3 × 10⁻⁸;
+  `max_seqid` p = 0.8). Among targets with a known fold, those without a sequence relative
+  score lower (median TM 0.38 against 0.47), but their nearest folds are also less similar
+  (median `max_tm` 0.55 against 0.71).
 
 **Per target:**
 - **Best:** tRNAs and sarcin–ricin loop fragments, which have many earlier structures.
@@ -138,7 +163,28 @@ when `max_tm` is lower, so AF3 recovers part of what a template would give, not 
   all targets).
 - **pLDDT is less useful** (ρ = 0.51).
 
-## 5. Workflow, runtime, GPU memory and errors
+## 5. Are the base pairs right?
+
+TM-score judges the whole 3D fold. INF asks a simpler question: does the prediction pair the same
+nucleotides as the native? Canonical pairs (Watson–Crick and G–U) make up the secondary structure;
+non-canonical pairs mostly hold the 3D fold together.
+
+| Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
+|---|---|---|---|---|
+| novel | 42 | 0.54 | 0.78 | 0.00 |
+| related | 66 | 0.67 | 0.89 | 0.25 |
+| seen | 42 | 0.72 | 0.90 | 0.33 |
+
+- **Secondary structure is mostly right:** median canonical INF 0.87. On the 52 right folds it
+  is 0.96; on the 98 wrong ones it is still 0.83, and 70 of those 98 have canonical
+  INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
+- **Non-canonical pairs are where it fails:** median INF 0.22, 0.46 on right folds and
+  0.10 on wrong ones. They follow the TM-score more closely than canonical pairs do (Spearman
+  ρ = 0.76, against 0.68).
+- **Single strands of a duplex:** 23JY, 9VSN, 8TSV and 8VFS (22–27 nt) have no base pair within the chain, since
+  they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
+
+## 6. Workflow, runtime, GPU memory and errors
 
 **Workflow** (`models/af3/`, run on CentraleSupélec MyDocker, Tesla V100S 32 GB, 15 CPU cores,
 2-hour sessions):
@@ -206,9 +252,12 @@ when `max_tm` is lower, so AF3 recovers part of what a template would give, not 
    but the monomer-only check gives the same trend.
 3. **Single-sequence mode.** AF3 ran without an MSA. Its published RNA results use MSAs, so
    these numbers are a lower bound, and the MSA condition may narrow the novel/seen gap.
-4. **`max_seqid` is not usable yet.** A parsing bug in the sequence-search step sets it to
-   0 for every target, even where MMseqs2 found a hit (57 of the 150 targets). All results
-   use structural similarity, which is the stronger measure for RNA anyway.
+4. **`max_seqid` misses distant sequence relatives.** It counts only significant local
+   alignments (E-value ≤ 0.01), so the same RNA from another species can score 0 although its
+   structure is a near-copy. The four c-di-GMP-II riboswitch structures from *H. halodurans*
+   (22MT, 22MW, 22MX, 22MZ) have `max_seqid` 0 but `max_tm` 0.73–0.75 against 3Q3Z, the same
+   riboswitch class from *C. acetobutylicum*. It is computed with our own aligner, because
+   MMseqs2's nucleotide output was unreliable (`docs/protocol_changelog.md`).
 5. **Extended targets have no 90% cluster yet,** so the per-cluster check covers the MVP only.
 6. **Correlation, not proof of memorisation.** Well-studied families such as riboswitches,
    tRNAs and introns may also simply be easier to fold. The comparison against the nearest
@@ -218,7 +267,8 @@ when `max_tm` is lower, so AF3 recovers part of what a template would give, not 
 
 | File | Contents |
 |---|---|
-| `results/af3/scores.tsv` | One row per target: target set, length, context, 90% cluster, `new_to_model`, TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_tm`, `max_tm_ref`, similarity group |
+| `results/af3/scores.tsv` | One row per target: target set, length, context, 90% cluster, `new_to_model`, TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_seqid`, `max_tm`, `max_tm_ref`, similarity group |
+| `results/af3/base_pairs.tsv` | One row per target: base pairs in the native and the prediction, pairs shared, INF (all, canonical, non-canonical) |
 | `results/af3/af3_runs.tsv` | One row per target and seed: timings, peak GPU memory, exit code, attempt, AF3 version, weights hash |
 | `results/af3/versions.txt` | AF3 version and weights hash |
 | `results/af3/single_seq/` | Top-ranked prediction per target, with its confidence summary and ranking scores |
@@ -229,4 +279,5 @@ python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq
 python -m rnadata model-similarity --models af3
 python -m rnadata score af3                  # add --rescore to rerun US-align on every target
 python evaluation/model_analysis.py af3
+python evaluation/base_pairs.py af3          # needs: pip install rnapolis
 ```

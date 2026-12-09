@@ -152,7 +152,10 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   it every target would look half-identical to something.
 - **Check:** on the laptop, for the 118 MVP targets at 2023-06-01: every exact copy at 1.0, no
   random sequence with a hit, and median `max_seqid` 0.00 (novel), 0.27 (related) and 0.92
-  (seen).
+  (seen). The MyDocker run gives the same values. Across cutoffs, a target's `max_seqid` never
+  drops at a later cutoff except 8K0Y_B (0.34 at 2021-09-30, 0 at 2023-06-01): the same 19-nt
+  alignment has E-value 0.009 against the smaller reference set and 0.011 against the larger
+  one, just either side of the cut.
 - **Affected:** only `max_seqid` and `seq_hit` in `results/targets_*.tsv`,
   `results/similarity_by_model.tsv` and each model's `scores.tsv`. MMseqs2 is still used for
   the sequence clusters (stage 6). The similarity groups, every prediction and every result use

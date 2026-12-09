@@ -16,6 +16,9 @@ templates · 2026-12-04*
   that resembles nothing released before OpenFold3's cutoff. OpenFold3 gets it wrong (TM 0.19,
   pTM 0.43). A single target is a major limitation: this set cannot show how OpenFold3 handles
   RNA folds it has not seen.
+- **Base pairs:** on right folds OpenFold3 recovers the secondary structure (median INF
+  0.95 for canonical pairs); on wrong folds it loses much of it too (0.61).
+  Non-canonical pairs are mostly missed (median INF 0.15).
 - **Nearest earlier structure:** OpenFold3's prediction is closer to the native than the most
   similar earlier structure for **3 of 17** targets, which are one RNA.
 - **Confidence:** pTM tracks accuracy (ρ = 0.86), and every target with pTM < 0.5 has the wrong
@@ -34,7 +37,9 @@ RNAs it cannot have trained on (Option A, `docs/protocol_changelog.md`). That le
 | **Top-ranked prediction** | OpenFold3 runs with 3 random starting points (seeds 1, 2, 3) and produces 5 structures for each, so 15 candidates per target. We keep the one OpenFold3 itself ranks first; the native is never used to choose | OpenFold3's `sample_ranking_score` |
 | **Accuracy (TM-score)** | How alike the prediction and the experimental structure are, from 0 to 1 (1 = identical). **Right fold** means TM ≥ 0.45 | US-align `-mol RNA -TMscore 1`, residues matched by position, normalised by the native |
 | **`max_tm`** | How similar the target is to anything OpenFold3 could have trained on: the best TM-score between the target and every RNA chain released before 2025-06-30 | US-align against one chain per 90% sequence cluster of those chains, `python -m rnadata model-similarity` |
+| **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides that are identical in its best significant alignment to an RNA released before 2025-06-30 (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
 | **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
+| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class (`evaluation/base_pairs.py`) |
 
 `max_tm` is also a baseline: it is the score a predictor would get by copying the closest
 earlier structure, if it knew which one to pick (section 3).
@@ -48,7 +53,9 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.30 |
 | Right fold (TM ≥ 0.45) | 7 of 17 (41%) |
 | Closer to the native than the nearest earlier structure | 3 of 17 |
+| Base pairs, median INF | 0.68 canonical · 0.15 non-canonical · 0.45 all |
 | Spearman ρ, `max_tm` vs TM | 0.33 (p = 0.19) |
+| Spearman ρ, `max_seqid` vs TM | −0.13 (p = 0.61) |
 | Spearman ρ, length vs TM | −0.57 (p = 0.02) |
 | Spearman ρ, pTM vs TM | 0.86 |
 | Spearman ρ, pLDDT vs TM | 0.72 |
@@ -67,6 +74,11 @@ the same RNA:
 - four c-di-GMP-II riboswitch structures (22MT, 22MW, 22MX, 22MZ);
 - three RhoBAST aptamer structures (9X9N, 9XAN, 9XAQ);
 - two *Geobacillus* RNase P RNA conformers (9ZGP, 9ZGQ).
+
+**Sequence and structure.** `max_seqid` is the sequence counterpart of `max_tm`. On this small
+set the two agree poorly (ρ = 0.25). Most related targets have a sequence relative (8 of 10,
+median `max_seqid` 0.68), while 4 of the 6 seen targets, the c-di-GMP-II riboswitches, have
+none (caveat 5).
 
 ## 2. Accuracy by similarity group
 
@@ -88,6 +100,12 @@ cuts across it:
 
 There are no targets between 100 and 200 nt. One value per 90% cluster gives 3 of 11 clusters
 right: the pre-miR-6074 loop, RhoBAST and the c-di-GMP-II riboswitch.
+
+**The 0.70 boundary.** Moving our own related/seen threshold to 0.65 gives exactly the same
+groups. At 0.75 only 2 seen targets remain, too few to compare.
+
+**Sequence identity.** Accuracy does not follow `max_seqid` (ρ = −0.13, p = 0.61), and only
+weakly `max_tm` (0.33).
 
 **Per target:**
 - **Right:**
@@ -126,7 +144,29 @@ near-copies (9X6B and 9X21, 0.53 and 0.71 TM below the nearest earlier structure
   - RNase P conformer 9ZGQ (pTM 0.52).
 - **pLDDT is informative** (ρ = 0.72). It drops below 60 on all five long targets.
 
-## 5. Workflow, runtime, GPU memory and errors
+## 5. Are the base pairs right?
+
+TM-score judges the whole 3D fold. INF asks a simpler question: does the prediction pair the same
+nucleotides as the native? Canonical pairs (Watson–Crick and G–U) make up the secondary structure;
+non-canonical pairs mostly hold the 3D fold together.
+
+| Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
+|---|---|---|---|---|
+| novel | 1 | 0.00 | 0.00 | 0.00 |
+| related | 10 | 0.45 | 0.66 | 0.12 |
+| seen | 6 | 0.75 | 0.91 | 0.21 |
+
+- **Secondary structure is only partly right:** median canonical INF 0.68. On the 7 right folds
+  it is 0.95. On the 10 wrong ones it is 0.61, and only 1 of them (22MT, INF 0.96) reaches 0.7.
+  The five long wrong targets (201–442 nt) all sit at 0.59–0.61: OpenFold3 misses part of the
+  helices as well as their arrangement.
+- **Non-canonical pairs are where it fails most:** median INF 0.15, 0.25 on right folds and
+  0.08 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.77 for canonical pairs,
+  0.71 for non-canonical ones).
+- **Single strands of a duplex:** 23JY and 9VSN (22–23 nt) have no base pair within the chain, since
+  they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
+
+## 6. Workflow, runtime, GPU memory and errors
 
 **Workflow** (`models/openfold3/`, run with `bash models/run.sh openfold3` on CentraleSupélec
 MyDocker, Tesla V100S 32 GB):
@@ -190,8 +230,12 @@ MyDocker, Tesla V100S 32 GB):
 3. **Homomers were predicted as one chain.** 23JY and 9VSN are one strand of a duplex, and they
    cannot be right alone.
 4. **Single-sequence mode.** OpenFold3 ran without an MSA, so these numbers are a lower bound.
-5. **`max_seqid` is not usable yet.** A parsing bug in the sequence-search step sets it to 0
-   for every target. All results use structural similarity.
+5. **`max_seqid` misses distant sequence relatives.** It counts only significant local
+   alignments (E-value ≤ 0.01), so the same RNA from another species can score 0 although its
+   structure is a near-copy. The four c-di-GMP-II riboswitch structures from *H. halodurans*
+   (22MT, 22MW, 22MX, 22MZ) have `max_seqid` 0 but `max_tm` 0.73–0.75 against 3Q3Z, the same
+   riboswitch class from *C. acetobutylicum*. It is computed with our own aligner, because
+   MMseqs2's nucleotide output was unreliable (`docs/protocol_changelog.md`).
 6. **Reproducibility: an older PyTorch than OpenFold3 installs by default.** OpenFold3 ran on
    the newest PyTorch built for CUDA 12.6, not on the 2.15.0 its install chose (see Errors).
    With the same seeds, another PyTorch build can give slightly different samples. It is
@@ -202,7 +246,8 @@ MyDocker, Tesla V100S 32 GB):
 
 | File | Contents |
 |---|---|
-| `results/openfold3/scores.tsv` | One row per target: TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_tm`, `max_tm_ref`, similarity group |
+| `results/openfold3/scores.tsv` | One row per target: TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_seqid`, `max_tm`, `max_tm_ref`, similarity group |
+| `results/openfold3/base_pairs.tsv` | One row per target: base pairs in the native and the prediction, pairs shared, INF (all, canonical, non-canonical) |
 | `results/openfold3/openfold3_runs.tsv` | One row per target: wall time, peak GPU memory, exit code, attempt, job |
 | `results/openfold3/versions.txt` | Package and weights |
 | `results/openfold3/predictions.tsv`, `models/` | Top-ranked prediction per target (seed, sample, scores; `.cif.gz`) |
@@ -213,4 +258,5 @@ bash models/run.sh openfold3                # on MyDocker; collects into results
 python -m rnadata model-similarity --models openfold3
 python -m rnadata score openfold3
 python evaluation/model_analysis.py openfold3
+python evaluation/base_pairs.py openfold3          # needs: pip install rnapolis
 ```

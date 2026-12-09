@@ -10,8 +10,15 @@ cutoff 2023-06-01) · no MSA, no templates · 2026-12-05*
   trained on (Spearman ρ = 0.68). It gets **23 of 30** seen targets right (median TM 0.76),
   32 of 58 related ones (0.47) and **none of 30** novel ones (0.27). The trend holds with one
   value per sequence cluster, after accounting for length and homomers, and on monomers only.
+- **Structure, not sequence:** what predicts Boltz-2's accuracy is whether a similar fold
+  existed before its cutoff. Sequence identity to earlier RNAs (`max_seqid`) adds nothing once
+  that is known.
 - **New folds:** Boltz-2 does not fold any RNA that resembles nothing it was trained on. The
   best novel predictions, two RNA scaffolds, reach TM 0.42–0.44.
+- **Base pairs:** Boltz-2 gets most of the secondary structure right even when the 3D fold
+  is wrong (median INF 0.86 for canonical pairs on wrong folds, 0.96 on right ones).
+  The non-canonical pairs that hold the fold together are mostly missed (median INF
+  0.20; 0.04 for novel targets, 0.50 for seen ones).
 - **Nearest earlier structure:** Boltz-2's prediction is closer to the native than the most
   similar earlier structure for **19 of 118** targets, mostly compact well-studied folds and
   large introns.
@@ -31,7 +38,9 @@ so that is all 118 MVP targets and no extended ones.
 | **Top-ranked prediction** | Boltz-2 runs with 3 random starting points (seeds 1, 2, 3) and produces 5 structures for each, so 15 candidates per target. We keep the one Boltz-2 itself ranks first; the native is never used to choose | Boltz-2's `confidence_score` |
 | **Accuracy (TM-score)** | How alike the prediction and the experimental structure are, from 0 to 1 (1 = identical). **Right fold** means TM ≥ 0.45 | US-align `-mol RNA -TMscore 1`, residues matched by position, normalised by the native |
 | **`max_tm`** | How similar the target is to anything Boltz-2 could have trained on: the best TM-score between the target and every RNA chain released before 2023-06-01 | US-align against one chain per 90% sequence cluster of those chains; the same values as the dataset's own similarity step, since the cutoff is the same |
+| **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides that are identical in its best significant alignment to an RNA released before 2023-06-01 (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
 | **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
+| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class (`evaluation/base_pairs.py`) |
 
 `max_tm` is also a baseline: it is the score a predictor would get by copying the closest
 earlier structure, if it knew which one to pick (section 3).
@@ -45,7 +54,9 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.43 |
 | Right fold (TM ≥ 0.45) | 55 of 118 (47%) |
 | Closer to the native than the nearest earlier structure | 19 of 118 |
+| Base pairs, median INF | 0.91 canonical · 0.20 non-canonical · 0.73 all |
 | Spearman ρ, `max_tm` vs TM | 0.68 (p < 0.001) |
+| Spearman ρ, `max_seqid` vs TM | 0.44 (p < 0.001) |
 | Spearman ρ, length vs TM | 0.17 (p = 0.07) |
 | Spearman ρ, pTM vs TM | 0.85 |
 | Spearman ρ, pLDDT vs TM | 0.59 |
@@ -61,6 +72,12 @@ Being deposited after the cutoff does not make a structure new. Of the 118 targe
 related to an earlier fold and 30 are near-copies of an earlier structure, such as the group
 II introns (`max_tm` up to 0.998 against 4FAW, a 2012 crystal structure). Only 30 are
 genuinely new folds. A date split alone would mix all three.
+
+**Sequence and structure.** `max_seqid` is the sequence counterpart of `max_tm`. The two
+agree only in part (ρ = 0.62). The seen targets are mostly near-copies by sequence too
+(median 0.92; 17 of 30 at 90% or more). But 37 of the 88 related or seen targets share less
+than 30% of their sequence with anything earlier: the fold was known, the sequence was not.
+Most novel targets have no sequence relative either (25 of 30 have `max_seqid` 0).
 
 ## 2. Accuracy by similarity group
 
@@ -83,6 +100,14 @@ artefact of the obvious confounders:
   matters (coefficient 0.85, p = 2 × 10⁻¹⁶). Length has p = 0.28 and homomer status p = 0.74.
 - **Monomers only.** The pattern holds: medians 0.22 → 0.46 → 0.77, with 0 of 10, 18 of 33
   and 19 of 25 right folds.
+- **The 0.70 boundary.** Our own threshold between related and seen does not drive the
+  result. At 0.65 the seen group still scores higher than the related one (median TM 0.58 against
+  0.44, Mann–Whitney p = 4 × 10⁻⁴), and at 0.75 the gap is wider (0.81 against 0.47, p = 1 × 10⁻⁶).
+- **Sequence identity.** Accuracy also rises with `max_seqid` (ρ = 0.44), but less than with
+  `max_tm` (0.68). With both in one linear model, only `max_tm` matters (p = 9 × 10⁻¹³;
+  `max_seqid` p = 0.6). Among targets with a known fold, those without a sequence relative
+  score lower (median TM 0.44 against 0.59), but their nearest folds are also less similar
+  (median `max_tm` 0.55 against 0.67).
 
 Length on its own matters little (ρ = 0.17): 35 of the 69 targets under 100 nt are right, 3 of
 the 14 between 100 and 199 nt, and 17 of the 35 of 200 nt or more.
@@ -138,7 +163,28 @@ closest earlier structure is; the median shortfall is 0.12 TM.
 - **pLDDT is less useful** (ρ = 0.59). Boltz-2's own ranking score leans on pLDDT, so the top
   sample is not always the one with the highest pTM.
 
-## 5. Workflow, runtime, GPU memory and errors
+## 5. Are the base pairs right?
+
+TM-score judges the whole 3D fold. INF asks a simpler question: does the prediction pair the same
+nucleotides as the native? Canonical pairs (Watson–Crick and G–U) make up the secondary structure;
+non-canonical pairs mostly hold the 3D fold together.
+
+| Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
+|---|---|---|---|---|
+| novel | 30 | 0.59 | 0.77 | 0.04 |
+| related | 58 | 0.70 | 0.92 | 0.21 |
+| seen | 30 | 0.78 | 0.95 | 0.50 |
+
+- **Secondary structure is mostly right:** median canonical INF 0.91. On the 55 right folds it
+  is 0.96; on the 63 wrong ones it is still 0.86, and 44 of those 63 have canonical
+  INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
+- **Non-canonical pairs are where it fails:** median INF 0.20, 0.48 on right folds and
+  0.07 on wrong ones. They follow the TM-score more closely than canonical pairs do (Spearman
+  ρ = 0.72, against 0.61).
+- **Single strands of a duplex:** 23JY, 9VSN, 8TSV and 8VFS (22–27 nt) have no base pair within the chain, since
+  they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
+
+## 6. Workflow, runtime, GPU memory and errors
 
 **Workflow** (`models/boltz2/`, run with `bash models/run.sh boltz2` on CentraleSupélec
 MyDocker, Tesla V100S 32 GB):
@@ -199,8 +245,12 @@ MyDocker, Tesla V100S 32 GB):
    has TM 0.38. Some "wrong" short targets are closer than their TM-score suggests.
 3. **No MSA.** Boltz-2 does not use MSAs for RNA, so single-sequence input is its normal mode
    for RNA, not a reduced one.
-4. **`max_seqid` is not usable yet.** A parsing bug in the sequence-search step sets it to 0
-   for every target. All results use structural similarity.
+4. **`max_seqid` misses distant sequence relatives.** It counts only significant local
+   alignments (E-value ≤ 0.01), so the same RNA from another species can score 0 although its
+   structure is a near-copy. The four c-di-GMP-II riboswitch structures from *H. halodurans*
+   (22MT, 22MW, 22MX, 22MZ) have `max_seqid` 0 but `max_tm` 0.73–0.75 against 3Q3Z, the same
+   riboswitch class from *C. acetobutylicum*. It is computed with our own aligner, because
+   MMseqs2's nucleotide output was unreliable (`docs/protocol_changelog.md`).
 5. **Correlation, not proof of memorisation.** Well-studied families such as riboswitches,
    tRNAs and introns may also simply be easier to fold. The comparison against the nearest
    earlier structure (section 3) is the closest this design gets to separating the two.
@@ -209,7 +259,8 @@ MyDocker, Tesla V100S 32 GB):
 
 | File | Contents |
 |---|---|
-| `results/boltz2/scores.tsv` | One row per target: length, context, 90% cluster, TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_tm`, `max_tm_ref`, similarity group |
+| `results/boltz2/scores.tsv` | One row per target: length, context, 90% cluster, TM, RMSD, right fold, beats nearest, ranking score, pTM, pLDDT, `max_seqid`, `max_tm`, `max_tm_ref`, similarity group |
+| `results/boltz2/base_pairs.tsv` | One row per target: base pairs in the native and the prediction, pairs shared, INF (all, canonical, non-canonical) |
 | `results/boltz2/boltz2_runs.tsv` | One row per target and seed: wall time, peak GPU memory, exit code, attempt, job |
 | `results/boltz2/versions.txt` | Package, weights and PyTorch version |
 | `results/boltz2/predictions.tsv`, `models/` | Top-ranked prediction per target (seed, sample, scores; `.cif.gz`) |
@@ -219,4 +270,5 @@ MyDocker, Tesla V100S 32 GB):
 bash models/run.sh boltz2                   # on MyDocker; collects into results/boltz2/
 python -m rnadata score boltz2
 python evaluation/model_analysis.py boltz2
+python evaluation/base_pairs.py boltz2          # needs: pip install rnapolis
 ```
