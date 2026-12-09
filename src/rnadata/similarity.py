@@ -15,18 +15,39 @@ from .tools import run_tool, tool_path, unique_sequences, write_fasta
 log = logging.getLogger(__name__)
 
 
-def parse_m8_max_identity(path: Path, qlens: dict[str, int]) -> dict[str, float]:
+def count_identities(q: str, t: str, qstart: int, tstart: int, cigar: str, qspan: int) -> int:
+    """Identical aligned nucleotides, walking the CIGAR over our own sequences (1-based starts).
+    Whichever of I/D the alignment's query span says consumes the query is taken as such."""
+    import re
+    ops = [(int(n), op) for n, op in re.findall(r"(\d+)([MID])", cigar)]
+    m = sum(n for n, op in ops if op == "M")
+    q_op = "I" if m + sum(n for n, op in ops if op == "I") == qspan else "D"
+    i, j, same = qstart - 1, tstart - 1, 0
+    for n, op in ops:
+        if op == "M":
+            same += sum(a == b for a, b in zip(q[i:i + n].upper(), t[j:j + n].upper()))
+            i, j = i + n, j + n
+        elif op == q_op:
+            i += n
+        else:
+            j += n
+    return same
+
+
+def parse_m8_max_identity(path: Path, qseqs: dict[str, str], tseqs: dict[str, str]) -> dict[str, float]:
     """max over hits of identical aligned nucleotides / query length (coverage-aware identity).
-    Identities are counted from the aligned sequences (columns query,target,qaln,taln): MMseqs2's
-    own nident column came out 0 for every nucleotide hit."""
+    Columns query,target,qstart,qend,tstart,cigar. The letters are compared from our own
+    sequences: for nucleotide searches MMseqs2 20 reports nident 0 and prints the wrong target
+    sequence in taln, although the alignment coordinates and CIGAR are right."""
     best: dict[str, float] = {}
     n_hits = 0
     for line in Path(path).read_text().splitlines():
         if not line.strip():
             continue
-        q, _t, qaln, taln = line.split("\t")[:4]
-        same = sum(a == b and a != "-" for a, b in zip(qaln.upper(), taln.upper()))
-        best[q] = max(best.get(q, 0.0), same / qlens[q])
+        q, t, qstart, qend, tstart, cigar = line.split("\t")[:6]
+        same = count_identities(qseqs[q], tseqs[t], int(qstart), int(tstart), cigar,
+                                int(qend) - int(qstart) + 1)
+        best[q] = max(best.get(q, 0.0), same / len(qseqs[q]))
         n_hits += 1
     if n_hits and not any(best.values()):
         raise RuntimeError(f"{path}: {n_hits} hits but no identical nucleotide in any of them")
@@ -213,13 +234,14 @@ def search_structures(query_refs: dict[str, list[str]], cfg: dict, work: Path, c
 def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: Path) -> dict:
     qrec = {f"{r.pdb_id}_{r.label_asym_id}": r.seqres_seq for r in queries.itertuples()}
     qfa = write_fasta(qrec, work / "queries.fasta")
-    rfa = write_fasta(unique_sequences(refs), work / "reference.fasta")
+    rrec = unique_sequences(refs)
+    rfa = write_fasta(rrec, work / "reference.fasta")
     m8 = work / "search.m8"
     run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, work / "tmp", "--search-type", 3,
                              "-s", 7.5, "--strand", 1, "-e", 10, "-v", 1,
                              "--alignment-mode", 3,
-                             "--format-output", "query,target,qaln,taln"])
-    return parse_m8_max_identity(m8, {k: len(v) for k, v in qrec.items()})
+                             "--format-output", "query,target,qstart,qend,tstart,cigar"])
+    return parse_m8_max_identity(m8, qrec, rrec)
 
 
 def similarity_queries(df: pd.DataFrame, cfg: dict) -> pd.Series:

@@ -2,35 +2,47 @@ from pathlib import Path
 
 import pytest
 
-from rnadata.similarity import parse_m8_max_identity, parse_usalign_outfmt2
+from rnadata.similarity import count_identities, parse_m8_max_identity, parse_usalign_outfmt2
 
 DATA = Path(__file__).parent / "data"
 
 
+QSEQS = {"q1": "GGGAAAUCCA", "q2": "ACGUACGU", "q3": "UUUU"}
+TSEQS = {"r1": "GGGAAGUCC", "r2": "GGGAAAUCC", "r3": "ACGUUACGA"}
+
+
 def test_parse_m8_max_identity():
-    best = parse_m8_max_identity(DATA / "search.m8", {"q1": 76, "q2": 40, "q3": 30})
-    assert best["q1"] == pytest.approx(9 / 76)     # best of the two hits
-    assert best["q2"] == pytest.approx(7 / 40)     # gaps and mismatches are not identities
+    best = parse_m8_max_identity(DATA / "search.m8", QSEQS, TSEQS)
+    assert best["q1"] == pytest.approx(9 / 10)     # best of the two hits, over the query length
+    assert best["q2"] == pytest.approx(7 / 8)      # gap in the query; mismatch not counted
     assert "q3" not in best
+
+
+def test_count_identities_either_gap_convention():
+    # the same alignment whichever of I/D the CIGAR uses for a target-only residue
+    for cigar in ("4M1D4M", "4M1I4M"):
+        assert count_identities("ACGUACGU", "ACGUUACGA", 1, 1, cigar, qspan=8) == 7
+    assert count_identities("AACGU", "ACGU", 2, 1, "4M", qspan=4) == 4    # offsets
 
 
 def test_parse_m8_all_zero_identity_fails(tmp_path):
     m8 = tmp_path / "search.m8"
-    m8.write_text("q1\tr1\tAAAA\tCCCC\n")
+    m8.write_text("q1\tr1\t1\t4\t1\t4M\n")
     with pytest.raises(RuntimeError):
-        parse_m8_max_identity(m8, {"q1": 4})
+        parse_m8_max_identity(m8, {"q1": "AAAA"}, {"r1": "CCCC"})
 
 
-def test_seq_search_computes_identity(monkeypatch, tmp_path):
+def test_seq_search_uses_coordinates(monkeypatch, tmp_path):
     import pandas as pd
     import rnadata.similarity as sim
     calls = []
     monkeypatch.setattr(sim, "run_tool", lambda cfg, name, args: calls.append(args))
-    monkeypatch.setattr(sim, "parse_m8_max_identity", lambda path, qlens: {})
+    monkeypatch.setattr(sim, "parse_m8_max_identity", lambda path, q, t: {})
     q = pd.DataFrame({"pdb_id": ["9XYZ"], "label_asym_id": ["A"], "seqres_seq": ["GGAUCC"]})
     sim._seq_similarity({}, q, q, tmp_path)
     args = [str(a) for a in calls[0]]
     assert args[args.index("--alignment-mode") + 1] == "3"
+    assert args[args.index("--format-output") + 1] == "query,target,qstart,qend,tstart,cigar"
 
 
 def test_parse_usalign_outfmt2():
