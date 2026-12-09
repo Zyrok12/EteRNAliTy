@@ -128,10 +128,11 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 
 ## 2026-12-09: `max_seqid` fixed (no protocol change)
 
-- **Change:** the MMseqs2 search of stage 7 and `model-similarity` now runs with
-  `--alignment-mode 3`.
-- **Reason:** without it MMseqs2 aligns the sequences but reports 0 identical nucleotides for
-  every hit, so `max_seqid` was 0 for every target.
+- **Change:** the MMseqs2 search of stage 7 and `model-similarity` now outputs the aligned
+  sequences (`qaln`, `taln`, with `--alignment-mode 3`), and identical nucleotides are counted
+  from them. The step stops with an error if every hit has 0 identities.
+- **Reason:** MMseqs2's own `nident` column was 0 for every nucleotide hit, so `max_seqid` was 0
+  for every target. Adding `--alignment-mode 3` alone did not change that.
 - **Affected:** only `max_seqid` in `results/targets_*.tsv`, `results/similarity_by_model.tsv`
   and each model's `scores.tsv`. The similarity groups, every prediction and every result use
   `max_tm`, which is unchanged.

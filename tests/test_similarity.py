@@ -9,9 +9,16 @@ DATA = Path(__file__).parent / "data"
 
 def test_parse_m8_max_identity():
     best = parse_m8_max_identity(DATA / "search.m8", {"q1": 76, "q2": 40, "q3": 30})
-    assert best["q1"] == pytest.approx(70 / 76)
-    assert best["q2"] == pytest.approx(10 / 40)
+    assert best["q1"] == pytest.approx(9 / 76)     # best of the two hits
+    assert best["q2"] == pytest.approx(7 / 40)     # gaps and mismatches are not identities
     assert "q3" not in best
+
+
+def test_parse_m8_all_zero_identity_fails(tmp_path):
+    m8 = tmp_path / "search.m8"
+    m8.write_text("q1\tr1\tAAAA\tCCCC\n")
+    with pytest.raises(RuntimeError):
+        parse_m8_max_identity(m8, {"q1": 4})
 
 
 def test_seq_search_computes_identity(monkeypatch, tmp_path):

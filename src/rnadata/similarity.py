@@ -16,14 +16,20 @@ log = logging.getLogger(__name__)
 
 
 def parse_m8_max_identity(path: Path, qlens: dict[str, int]) -> dict[str, float]:
-    """max over hits of nident / query length (coverage-aware identity)."""
+    """max over hits of identical aligned nucleotides / query length (coverage-aware identity).
+    Identities are counted from the aligned sequences (columns query,target,qaln,taln): MMseqs2's
+    own nident column came out 0 for every nucleotide hit."""
     best: dict[str, float] = {}
+    n_hits = 0
     for line in Path(path).read_text().splitlines():
         if not line.strip():
             continue
-        q, _t, nident = line.split("\t")[:3]
-        ident = int(float(nident)) / qlens[q]
-        best[q] = max(best.get(q, 0.0), ident)
+        q, _t, qaln, taln = line.split("\t")[:4]
+        same = sum(a == b and a != "-" for a, b in zip(qaln.upper(), taln.upper()))
+        best[q] = max(best.get(q, 0.0), same / qlens[q])
+        n_hits += 1
+    if n_hits and not any(best.values()):
+        raise RuntimeError(f"{path}: {n_hits} hits but no identical nucleotide in any of them")
     return best
 
 
@@ -211,8 +217,8 @@ def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: 
     m8 = work / "search.m8"
     run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, work / "tmp", "--search-type", 3,
                              "-s", 7.5, "--strand", 1, "-e", 10, "-v", 1,
-                             "--alignment-mode", 3,   # without it nident is reported as 0
-                             "--format-output", "query,target,nident,alnlen,qlen"])
+                             "--alignment-mode", 3,
+                             "--format-output", "query,target,qaln,taln"])
     return parse_m8_max_identity(m8, {k: len(v) for k, v in qrec.items()})
 
 
