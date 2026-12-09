@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import gzip
 import logging
+import shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -237,11 +238,27 @@ def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: 
     rrec = unique_sequences(refs)
     rfa = write_fasta(rrec, work / "reference.fasta")
     m8 = work / "search.m8"
-    run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, work / "tmp", "--search-type", 3,
+    # A fresh tmp folder: MMseqs2 skips any step whose files already exist there, so a folder
+    # left by an earlier run makes it reuse old databases, whose sequence ids no longer match.
+    tmp = work / "tmp_search"
+    shutil.rmtree(tmp, ignore_errors=True)
+    run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, tmp, "--search-type", 3,
                              "-s", 7.5, "--strand", 1, "-e", 10, "-v", 1,
                              "--alignment-mode", 3,
                              "--format-output", "query,target,qstart,qend,tstart,cigar"])
-    return parse_m8_max_identity(m8, qrec, rrec)
+    shutil.rmtree(tmp, ignore_errors=True)
+    ident = parse_m8_max_identity(m8, qrec, rrec)
+    check_exact_copies(ident, qrec, rrec)
+    return ident
+
+
+def check_exact_copies(ident: dict[str, float], qseqs: dict[str, str], tseqs: dict[str, str]) -> None:
+    """A target whose exact sequence is among the references must get identity 1."""
+    refs = set(tseqs.values())
+    bad = sorted(q for q, s in qseqs.items() if s in refs and ident.get(q, 0.0) < 0.999)
+    if bad:
+        raise RuntimeError(f"max_seqid below 1 for {len(bad)} targets with an exact copy among the "
+                           f"references, e.g. {bad[:5]}: the MMseqs2 hits do not match the sequences")
 
 
 def similarity_queries(df: pd.DataFrame, cfg: dict) -> pd.Series:

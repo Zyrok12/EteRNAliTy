@@ -130,12 +130,16 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 
 - **Change:** the MMseqs2 search of stage 7 and `model-similarity` now outputs only the
   alignment coordinates and CIGAR (`--alignment-mode 3`). Identical nucleotides are counted by
-  walking the CIGAR over our own query and reference sequences. The step stops with an error if
-  every hit has 0 identities.
+  walking the CIGAR over our own query and reference sequences. Each search runs in a fresh
+  temporary folder. The step stops with an error if every hit has 0 identities, or if a target
+  whose exact sequence is among the references does not get identity 1.
 - **Reason:** for these nucleotide searches MMseqs2 20 aligns correctly but reports `nident` 0
   for every hit, and prints the wrong reference sequence in `taln`. Checked on 8RUL: the search
   finds its exact 2012 copy (4FAW) end to end (`394M`), but `nident` is 0 and `taln` is another
   sequence. So `max_seqid` was 0 for every target, and counting from `taln` gave wrong values.
+  In addition, MMseqs2 skips any step whose files are already in its temporary folder, and the
+  pipeline reused the same folder for every run, so the search could pair new sequence ids with
+  databases left by an earlier run.
 - **Affected:** only `max_seqid` in `results/targets_*.tsv`, `results/similarity_by_model.tsv`
   and each model's `scores.tsv`. The similarity groups, every prediction and every result use
   `max_tm`, which is unchanged.

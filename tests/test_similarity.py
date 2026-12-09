@@ -32,6 +32,13 @@ def test_parse_m8_all_zero_identity_fails(tmp_path):
         parse_m8_max_identity(m8, {"q1": "AAAA"}, {"r1": "CCCC"})
 
 
+def test_check_exact_copies():
+    from rnadata.similarity import check_exact_copies
+    check_exact_copies({"q1": 1.0}, {"q1": "ACGU", "q2": "GGGG"}, {"r1": "ACGU"})   # q2: no copy
+    with pytest.raises(RuntimeError):
+        check_exact_copies({"q1": 0.3}, {"q1": "ACGU"}, {"r1": "ACGU"})
+
+
 def test_seq_search_uses_coordinates(monkeypatch, tmp_path):
     import pandas as pd
     import rnadata.similarity as sim
@@ -39,7 +46,8 @@ def test_seq_search_uses_coordinates(monkeypatch, tmp_path):
     monkeypatch.setattr(sim, "run_tool", lambda cfg, name, args: calls.append(args))
     monkeypatch.setattr(sim, "parse_m8_max_identity", lambda path, q, t: {})
     q = pd.DataFrame({"pdb_id": ["9XYZ"], "label_asym_id": ["A"], "seqres_seq": ["GGAUCC"]})
-    sim._seq_similarity({}, q, q, tmp_path)
+    r = q.assign(seqres_seq=["CCCCCC"])
+    sim._seq_similarity({}, q, r, tmp_path)
     args = [str(a) for a in calls[0]]
     assert args[args.index("--alignment-mode") + 1] == "3"
     assert args[args.index("--format-output") + 1] == "query,target,qstart,qend,tstart,cigar"
