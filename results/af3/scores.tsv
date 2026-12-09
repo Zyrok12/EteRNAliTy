@@ -5,12 +5,12 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 9VSN_B	af3	mvp	23	rna_homomer	s004350	True	0.1975	19.9	False	False	0.21	0.21	85.39	2021-09-30	0.0	0.3764	6JXM_A	novel
 8TSV_D	af3	mvp	25	rna_homomer	s000906	True	0.2268	21.96	False	False	0.23	0.23	86.32	2021-09-30	0.0	0.3965	6BSJ_D	novel
 8VFS_B	af3	mvp	27	rna_homomer	s000535	True	0.2171	23.81	False	False	0.39	0.39	93.17	2021-09-30	0.0	0.3485	5MWI_A	novel
-9RB4_A	af3	mvp	27	rna_monomer	s004100	True	0.457	3.79	True	False	0.36	0.36	92.84	2021-09-30	0.9629629629629629	0.905	4NMG_A	seen
+9RB4_A	af3	mvp	27	rna_monomer	s004100	True	0.457	3.79	True	False	0.36	0.36	92.84	2021-09-30	0.9259259259259259	0.905	4NMG_A	seen
 9M6C_C	af3	mvp	32	rna_homomer	s002434	True	0.3169	4.02	False	False	0.29	0.29	73.75	2021-09-30	0.0	0.4795	7AS8_C	related
-8YAM_A	af3	mvp	33	rna_monomer	s001389	True	0.5945	0.77	True	False	0.51	0.51	89.29	2021-09-30	0.0	0.8779	6E1T_A	seen
+8YAM_A	af3	mvp	33	rna_monomer	s001389	True	0.5945	0.77	True	False	0.51	0.51	89.29	2021-09-30	0.9090909090909091	0.8779	6E1T_A	seen
 9JA7_A	af3	mvp	33	rna_monomer	s002587	True	0.3276	4.62	False	False	0.25	0.25	68.18	2021-09-30	0.9393939393939394	0.3934	4QK9_A	novel
-23KA_A	af3	mvp	35	rna_homomer	s002069	True	0.5449	2.04	True	False	0.42	0.42	88.88	2021-09-30	0.0	0.6345	4PCJ_A	related
-8U5J_A	af3	mvp	36	rna_monomer	s003429	True	0.2709	10.0	False	False	0.29	0.29	54.75	2021-09-30	0.027777777777777776	0.5266	6E8S_B	related
+23KA_A	af3	mvp	35	rna_homomer	s002069	True	0.5449	2.04	True	False	0.42	0.42	88.88	2021-09-30	0.6	0.6345	4PCJ_A	related
+8U5J_A	af3	mvp	36	rna_monomer	s003429	True	0.2709	10.0	False	False	0.29	0.29	54.75	2021-09-30	0.9722222222222222	0.5266	6E8S_B	related
 8U5K_C	af3	mvp	36	rna_homomer	s001967	True	0.2718	11.9	False	False	0.38	0.38	71.48	2021-09-30	1.0	0.6625	6C65_B	related
 8U5T_C	af3	mvp	36	rna_homomer	s001970	True	0.2922	13.38	False	False	0.3	0.3	58.94	2021-09-30	0.0	0.6072	6C65_B	related
 8U60_C	af3	mvp	36	rna_homomer	s001967	True	0.2346	12.45	False	False	0.32	0.32	63.82	2021-09-30	0.9722222222222222	0.5647	6C65_B	related
@@ -20,26 +20,26 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 8Q6N_A	af3	mvp	46	rna_monomer	s001593	True	0.4539	4.54	True	False	0.29	0.29	62.4	2021-09-30	0.9782608695652174	0.5203	7ELQ_B	related
 9G4R_A	af3	mvp	47	rna_monomer	s001015	True	0.3702	5.61	False	False	0.42	0.42	68.2	2021-09-30	0.0	0.4756	486D_A	related
 9BUN_D	af3	mvp	48	rna_homomer	s002221	True	0.3008	17.29	False	False	0.28	0.28	48.89	2021-09-30	0.0	0.3965	2BTE_D	novel
-8K7W_A	af3	mvp	49	rna_monomer	s002789	True	0.4319	9.74	False	False	0.3	0.3	57.7	2021-09-30	0.0	0.6369	5OB3_A	related
+8K7W_A	af3	mvp	49	rna_monomer	s002789	True	0.4319	9.74	False	False	0.3	0.3	57.7	2021-09-30	0.8163265306122449	0.6369	5OB3_A	related
 9G4Q_B	af3	mvp	52	rna_homomer	s001077	True	0.2221	17.2	False	False	0.27	0.27	44.35	2021-09-30	0.0	0.4967	4MGN_D	related
 8XZN_A	af3	mvp	53	rna_monomer	s003096	True	0.3813	12.31	False	False	0.3	0.3	62.26	2021-09-30	0.0	0.454	6AZ1_HA	related
-8K0Y_B	af3	mvp	56	rna_homomer	s001502	True	0.6663	1.56	True	True	0.39	0.39	72.95	2021-09-30	0.0	0.5317	5UD5_D	related
-8K85_B	af3	mvp	56	rna_homomer	s002237	True	0.2233	41.73	False	False	0.3	0.3	58.68	2021-09-30	0.0	0.3857	5UNE_A	novel
+8K0Y_B	af3	mvp	56	rna_homomer	s001502	True	0.6663	1.56	True	True	0.39	0.39	72.95	2021-09-30	0.3392857142857143	0.5317	5UD5_D	related
+8K85_B	af3	mvp	56	rna_homomer	s002237	True	0.2233	41.73	False	False	0.3	0.3	58.68	2021-09-30	0.7857142857142857	0.3857	5UNE_A	novel
 9X9N_A	af3	mvp	56	rna_monomer	s001432	True	0.3136	9.27	False	False	0.36	0.36	62.91	2021-09-30	0.0	0.4208	5UD5_D	novel
 8K2Z_A	af3	mvp	57	rna_homomer	s003269	True	0.5884	2.61	True	True	0.41	0.41	68.17	2021-09-30	0.0	0.5086	3AM1_B	related
 8V1I_B	af3	mvp	57	rna_homomer	s003269	True	0.6611	3.38	True	True	0.41	0.41	70.65	2021-09-30	0.0	0.5549	4YYE_D	related
-9DE6_A	af3	mvp	57	rna_homomer	s003233	True	0.4747	4.38	True	False	0.34	0.34	68.89	2021-09-30	0.0	0.5306	2NUE_A	related
-9DE8_A	af3	mvp	57	rna_monomer	s003233	True	0.4383	3.71	False	False	0.29	0.29	63.2	2021-09-30	0.0	0.5074	3NDB_C	related
+9DE6_A	af3	mvp	57	rna_homomer	s003233	True	0.4747	4.38	True	False	0.34	0.34	68.89	2021-09-30	0.8070175438596491	0.5306	2NUE_A	related
+9DE8_A	af3	mvp	57	rna_monomer	s003233	True	0.4383	3.71	False	False	0.29	0.29	63.2	2021-09-30	0.7719298245614035	0.5074	3NDB_C	related
 9L8F_A	af3	mvp	57	rna_monomer	s001432	True	0.3227	11.69	False	False	0.36	0.36	60.63	2021-09-30	0.0	0.451	3NDB_C	related
 9XAN_A	af3	mvp	57	rna_monomer	s001432	True	0.3068	8.96	False	False	0.36	0.36	60.71	2021-09-30	0.0	0.4517	3W1K_J	related
 9XAQ_A	af3	mvp	57	rna_monomer	s001432	True	0.3313	11.81	False	False	0.35	0.35	57.93	2021-09-30	0.0	0.4355	7O80_K	novel
 8K1E_A	af3	mvp	58	rna_homomer	s002618	True	0.6455	2.24	True	True	0.46	0.46	79.29	2021-09-30	0.41379310344827586	0.5171	1IL2_A	related
-9DE7_A	af3	mvp	58	rna_monomer	s003233	True	0.5029	3.22	True	False	0.36	0.36	69.06	2021-09-30	0.0	0.5261	4Y4O_A	related
+9DE7_A	af3	mvp	58	rna_monomer	s003233	True	0.5029	3.22	True	False	0.36	0.36	69.06	2021-09-30	0.7586206896551724	0.5261	4Y4O_A	related
 9FN2_B	af3	mvp	58	rna_homomer	s002301	True	0.3115	11.63	False	False	0.33	0.33	67.18	2021-09-30	0.0	0.3969	6S0Z_B	novel
 9CFN_A	af3	mvp	59	rna_homomer	s000232	True	0.2817	12.83	False	False	0.23	0.23	45.02	2021-09-30	0.0	0.3854	6D3P_A	novel
 8VT5_A	af3	mvp	60	rna_monomer	s002618	True	0.6543	1.8	True	True	0.47	0.47	80.19	2021-09-30	0.4	0.5394	7N1P_DB	related
 8VVJ_A	af3	mvp	64	rna_monomer	s003050	True	0.3896	7.97	False	False	0.33	0.33	56.9	2021-09-30	1.0	0.7926	4XWF_A	seen
-9UW0_A	af3	mvp	65	rna_monomer	s003414	True	0.3122	10.82	False	False	0.27	0.27	41.34	2021-09-30	0.0	0.687	3LA5_A	related
+9UW0_A	af3	mvp	65	rna_monomer	s003414	True	0.3122	10.82	False	False	0.27	0.27	41.34	2021-09-30	0.38461538461538464	0.687	3LA5_A	related
 9HRD_D	af3	mvp	68	rna_homomer	s002911	True	0.2997	15.97	False	False	0.32	0.32	56.25	2021-09-30	0.0	0.4658	6AZ1_HA	related
 9HRG_D	af3	mvp	68	rna_homomer	s002911	True	0.2901	15.57	False	False	0.37	0.37	57.22	2021-09-30	0.0	0.4611	6AZ1_HA	related
 8ZAU_A	af3	mvp	69	rna_monomer	s001266	True	0.298	13.66	False	False	0.26	0.26	54.76	2021-09-30	0.0	0.4028	4BTS_EC	novel
@@ -47,25 +47,25 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 9IWG_B	af3	mvp	69	rna_homomer	s003291	True	0.4495	6.02	False	False	0.39	0.39	64.22	2021-09-30	0.0	0.6537	4FE5_A	related
 9HRF_A	af3	mvp	70	rna_monomer	s002911	True	0.2799	15.15	False	False	0.33	0.33	55.39	2021-09-30	0.0	0.448	6MXQ_A	novel
 9LKE_A	af3	mvp	70	rna_monomer	s003403	True	0.3977	6.96	False	False	0.37	0.37	61.81	2021-09-30	0.0	0.6881	3LA5_A	related
-8KHH_B	af3	mvp	71	rna_homomer	s003414	True	0.4186	9.8	False	False	0.28	0.28	48.07	2021-09-30	0.0	0.654	4FE5_A	related
+8KHH_B	af3	mvp	71	rna_homomer	s003414	True	0.4186	9.8	False	False	0.28	0.28	48.07	2021-09-30	0.352112676056338	0.654	4FE5_A	related
 8UPT_A	af3	mvp	71	rna_monomer	s002993	True	0.5469	4.1	True	False	0.39	0.39	69.07	2021-09-30	0.0	0.723	7N1P_DB	seen
-8Z8Q_B	af3	mvp	71	rna_homomer	s003414	True	0.4131	10.25	False	False	0.27	0.27	45.97	2021-09-30	0.0	0.6638	4TZX_A	related
+8Z8Q_B	af3	mvp	71	rna_homomer	s003414	True	0.4131	10.25	False	False	0.27	0.27	45.97	2021-09-30	0.352112676056338	0.6638	4TZX_A	related
 9V4U_A	af3	mvp	71	rna_monomer	s003403	True	0.4159	7.51	False	False	0.4	0.4	64.69	2021-09-30	0.0	0.6985	3LA5_A	related
-8KED_A	af3	mvp	72	rna_monomer	s003414	True	0.441	9.9	False	False	0.3	0.3	49.58	2021-09-30	0.0	0.6704	4TZX_A	related
+8KED_A	af3	mvp	72	rna_monomer	s003414	True	0.441	9.9	False	False	0.3	0.3	49.58	2021-09-30	0.3472222222222222	0.6704	4TZX_A	related
 8UPY_A	af3	mvp	72	rna_monomer	s002082	True	0.5839	3.82	True	False	0.37	0.37	68.52	2021-09-30	1.0	0.856	7N1P_DB	seen
-9LKV_A	af3	mvp	73	rna_monomer	s003414	True	0.3121	12.4	False	False	0.28	0.28	47.36	2021-09-30	0.0	0.6593	4TZX_A	related
+9LKV_A	af3	mvp	73	rna_monomer	s003414	True	0.3121	12.4	False	False	0.28	0.28	47.36	2021-09-30	0.3424657534246575	0.6593	4TZX_A	related
 8V1H_A	af3	mvp	75	rna_monomer	s002504	True	0.58	2.77	True	True	0.42	0.42	69.85	2021-09-30	0.0	0.4848	7ELE_B	related
 22MW_A	af3	mvp	76	rna_monomer	s003150	True	0.3504	17.01	False	False	0.31	0.31	45.85	2021-09-30	0.0	0.7425	3Q3Z_B	seen
 22MZ_A	af3	mvp	76	rna_monomer	s003150	True	0.3093	17.32	False	False	0.35	0.35	53.24	2021-09-30	0.0	0.7338	3Q3Z_B	seen
 9E5Q_B	af3	mvp	76	rna_homomer	s003109	True	0.4186	7.43	False	False	0.49	0.49	61.75	2021-09-30	0.881578947368421	0.8142	4FRG_B	seen
-12CJ_B	af3	mvp	77	rna_homomer	s002211	True	0.4294	10.78	False	False	0.45	0.45	61.87	2021-09-30	0.0	0.5289	6P2H_A	related
+12CJ_B	af3	mvp	77	rna_homomer	s002211	True	0.4294	10.78	False	False	0.45	0.45	61.87	2021-09-30	0.6493506493506493	0.5289	6P2H_A	related
 22MT_B	af3	mvp	77	rna_homomer	s003150	True	0.4405	15.25	False	False	0.32	0.32	50.26	2021-09-30	0.0	0.7393	3Q3Z_B	seen
 22MX_B	af3	mvp	77	rna_homomer	s003150	True	0.2824	22.04	False	False	0.3	0.3	46.24	2021-09-30	0.0	0.7483	3Q3Z_B	seen
 9EBV_B	af3	mvp	81	rna_homomer	s002352	True	0.3322	11.26	False	False	0.34	0.34	50.75	2021-09-30	0.0	0.3603	6CU1_A	novel
-12CI_B	af3	mvp	82	rna_homomer	s002197	True	0.4981	9.43	True	False	0.48	0.48	64.88	2021-09-30	0.0	0.5226	6P2H_A	related
+12CI_B	af3	mvp	82	rna_homomer	s002197	True	0.4981	9.43	True	False	0.48	0.48	64.88	2021-09-30	0.5609756097560976	0.5226	6P2H_A	related
 9J4N_A	af3	mvp	85	rna_monomer	s001940	True	0.6039	4.48	True	False	0.5	0.5	75.68	2021-09-30	0.0	0.7017	7O80_K	seen
-9BZC_A	af3	mvp	89	rna_monomer	s003806	True	0.5933	6.06	True	True	0.46	0.46	63.29	2021-09-30	0.0	0.5913	5BTP_B	related
-9J4O_A	af3	mvp	89	rna_monomer	s001824	True	0.6229	5.05	True	False	0.49	0.49	77.62	2021-09-30	0.7303370786516854	0.6926	6Z6M_EC	related
+9BZC_A	af3	mvp	89	rna_monomer	s003806	True	0.5933	6.06	True	True	0.46	0.46	63.29	2021-09-30	0.4606741573033708	0.5913	5BTP_B	related
+9J4O_A	af3	mvp	89	rna_monomer	s001824	True	0.6229	5.05	True	False	0.49	0.49	77.62	2021-09-30	0.6629213483146067	0.6926	6Z6M_EC	related
 9NA1_B	af3	mvp	99	rna_homomer	s002869	True	0.3649	17.87	False	False	0.34	0.34	53.69	2021-09-30	0.0	0.3944	4BTS_EC	novel
 9NA7_B	af3	mvp	99	rna_homomer	s002869	True	0.4244	11.78	False	True	0.29	0.29	46.19	2021-09-30	0.0	0.3937	7MQA_C	novel
 8VPV_A	af3	mvp	100	rna_monomer	s001548	True	0.4372	18.25	False	False	0.35	0.35	56.24	2021-09-30	1.0	0.9393	4RZD_A	seen
@@ -78,27 +78,27 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 9NAS_D	af3	mvp	113	rna_homomer	s002864	True	0.3082	15.44	False	False	0.28	0.28	45.62	2021-09-30	0.0	0.3958	7MQA_C	novel
 8T5O_A	af3	mvp	124	rna_monomer	s000928	True	0.4034	8.9	False	False	0.36	0.36	57.86	2021-09-30	0.2661290322580645	0.4519	3EGZ_B	related
 8UO6_B	af3	mvp	134	rna_homomer	s001739	True	0.5673	11.79	True	False	0.38	0.38	61.13	2021-09-30	0.27611940298507465	0.5987	7LYF_A	related
-9NDD_D	af3	mvp	160	rna_homomer	s002866	True	0.3721	12.96	False	False	0.25	0.25	44.67	2021-09-30	0.0	0.3878	3J6B_A	novel
+9NDD_D	af3	mvp	160	rna_homomer	s002866	True	0.3721	12.96	False	False	0.25	0.25	44.67	2021-09-30	0.28125	0.3878	3J6B_A	novel
 9E75_A	af3	mvp	165	rna_monomer	s003117	True	0.1506	38.94	False	False	0.22	0.22	32.56	2021-09-30	0.0	0.3592	5DM6_CA	novel
-9NDX_B	af3	mvp	166	rna_homomer	s002865	True	0.3633	17.81	False	True	0.26	0.26	48.81	2021-09-30	0.2469879518072289	0.3467	3LA5_A	novel
+9NDX_B	af3	mvp	166	rna_homomer	s002865	True	0.3633	17.81	False	True	0.26	0.26	48.81	2021-09-30	0.2710843373493976	0.3467	3LA5_A	novel
 9NAK_A	af3	mvp	168	rna_homomer	s002867	True	0.5199	17.04	True	True	0.33	0.33	53.73	2021-09-30	0.4523809523809524	0.4395	6UGG_B	novel
-9X6B_A	af3	mvp	201	rna_monomer	s002554	True	0.6639	6.83	True	False	0.6	0.6	75.64	2021-09-30	0.8955223880597015	0.8297	1U6B_A	seen
-9V7Q_A	af3	mvp	203	rna_monomer	s002554	True	0.7142	6.54	True	False	0.57	0.57	74.06	2021-09-30	0.8866995073891626	0.8512	1U6B_A	seen
+9X6B_A	af3	mvp	201	rna_monomer	s002554	True	0.6639	6.83	True	False	0.6	0.6	75.64	2021-09-30	0.900497512437811	0.8297	1U6B_A	seen
+9V7Q_A	af3	mvp	203	rna_monomer	s002554	True	0.7142	6.54	True	False	0.57	0.57	74.06	2021-09-30	0.8916256157635468	0.8512	1U6B_A	seen
 9E73_A	af3	mvp	204	rna_monomer	s004223	True	0.1734	38.78	False	False	0.19	0.19	34.29	2021-09-30	0.0	0.3531	5DM6_CA	novel
 9ELY_A	af3	mvp	205	rna_monomer	s004223	True	0.2161	29.43	False	False	0.17	0.17	31.3	2021-09-30	0.0	0.315	1VQ8_A	novel
-9V7P_A	af3	mvp	207	rna_monomer	s002554	True	0.6632	7.44	True	False	0.56	0.56	71.75	2021-09-30	0.8695652173913043	0.8413	1U6B_A	seen
+9V7P_A	af3	mvp	207	rna_monomer	s002554	True	0.6632	7.44	True	False	0.56	0.56	71.75	2021-09-30	0.8743961352657005	0.8413	1U6B_A	seen
 9G7C_A	af3	mvp	224	rna_monomer	s002809	True	0.1397	34.02	False	False	0.18	0.18	29.99	2021-09-30	0.0	0.3485	3J79_A	novel
 9N3I_A	af3	mvp	235	rna_monomer	s003223	True	0.8617	3.31	True	True	0.69	0.69	75.99	2021-09-30	0.9787234042553191	0.8359	6WLT_A	seen
-9K9K_A	af3	mvp	249	rna_monomer	s000117	True	0.6793	9.32	True	False	0.53	0.53	62.79	2021-09-30	0.0	0.6831	1U6B_A	related
-9K9J_A	af3	mvp	251	rna_monomer	s000117	True	0.6445	9.98	True	False	0.5	0.5	59.82	2021-09-30	0.0	0.6836	1U6B_A	related
+9K9K_A	af3	mvp	249	rna_monomer	s000117	True	0.6793	9.32	True	False	0.53	0.53	62.79	2021-09-30	0.18473895582329317	0.6831	1U6B_A	related
+9K9J_A	af3	mvp	251	rna_monomer	s000117	True	0.6445	9.98	True	False	0.5	0.5	59.82	2021-09-30	0.18326693227091634	0.6836	1U6B_A	related
 9E74_A	af3	mvp	255	rna_monomer	s003221	True	0.2006	39.33	False	False	0.34	0.34	40.76	2021-09-30	0.0	0.3719	4V8P_VB	novel
 9KPH_B	af3	mvp	255	rna_homomer	s000031	True	0.26	28.08	False	False	0.23	0.23	33.08	2021-09-30	0.0	0.3459	6SGC_BC	novel
-9KGH_A	af3	mvp	264	rna_monomer	s000291	True	0.2292	33.34	False	False	0.2	0.2	33.19	2021-09-30	0.0	0.7246	1Y0Q_A	seen
-9KGG_A	af3	mvp	267	rna_monomer	s000291	True	0.3347	35.26	False	False	0.21	0.21	33.21	2021-09-30	0.0	0.7349	1Y0Q_A	seen
-9V7O_A	af3	mvp	284	rna_homomer	s002895	True	0.6261	7.2	True	False	0.48	0.48	69.94	2021-09-30	0.6338028169014085	0.8534	1U6B_A	seen
-9MQT_A	af3	mvp	332	rna_monomer	s001233	True	0.1887	36.07	False	False	0.25	0.25	36.24	2021-09-30	0.0	0.5845	1Y0Q_A	related
+9KGH_A	af3	mvp	264	rna_monomer	s000291	True	0.2292	33.34	False	False	0.2	0.2	33.19	2021-09-30	0.13636363636363635	0.7246	1Y0Q_A	seen
+9KGG_A	af3	mvp	267	rna_monomer	s000291	True	0.3347	35.26	False	False	0.21	0.21	33.21	2021-09-30	0.1348314606741573	0.7349	1Y0Q_A	seen
+9V7O_A	af3	mvp	284	rna_homomer	s002895	True	0.6261	7.2	True	False	0.48	0.48	69.94	2021-09-30	0.6373239436619719	0.8534	1U6B_A	seen
+9MQT_A	af3	mvp	332	rna_monomer	s001233	True	0.1887	36.07	False	False	0.25	0.25	36.24	2021-09-30	0.06927710843373494	0.5845	1Y0Q_A	related
 9G4J_A	af3	mvp	334	rna_monomer	s003099	True	0.6392	11.77	True	False	0.55	0.55	63.93	2021-09-30	1.0	0.7724	4Y1O_A	seen
-9K9G_A	af3	mvp	334	rna_monomer	s003011	True	0.3359	33.27	False	False	0.42	0.42	54.78	2021-09-30	0.0	0.471	1U6B_A	related
+9K9G_A	af3	mvp	334	rna_monomer	s003011	True	0.3359	33.27	False	False	0.42	0.42	54.78	2021-09-30	0.1377245508982036	0.471	1U6B_A	related
 9LEE_J	af3	mvp	378	rna_homomer	s002297	True	0.2134	41.53	False	False	0.2	0.2	30.7	2021-09-30	0.0	0.3235	3J79_A	novel
 9X21_A	af3	mvp	381	rna_monomer	s003063	True	0.3886	32.58	False	False	0.42	0.42	52.59	2021-09-30	0.5669291338582677	0.5532	7EZ2_C	related
 9UTI_A	af3	mvp	382	rna_monomer	s004126	True	0.5136	20.05	True	False	0.41	0.41	54.58	2021-09-30	1.0	0.9769	7EZ2_C	seen
@@ -115,11 +115,11 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 8TJX_A	af3	mvp	440	rna_monomer	s002905	True	0.3442	38.23	False	False	0.39	0.39	53.08	2021-09-30	0.475	0.5426	7EZ2_C	related
 9XRD_A	af3	mvp	442	rna_monomer	s000510	True	0.1682	41.6	False	False	0.24	0.24	37.24	2021-09-30	0.0	0.5086	7EZ2_C	related
 9LEL_A	af3	mvp	476	rna_monomer	s002298	True	0.207	63.22	False	False	0.17	0.17	29.73	2021-09-30	0.0	0.3215	6TH6_AA	novel
-9QTJ_A	af3	mvp	481	rna_monomer	s003557	True	0.4736	24.81	True	False	0.4	0.4	52.82	2021-09-30	0.010395010395010396	0.7983	4FAW_A	seen
+9QTJ_A	af3	mvp	481	rna_monomer	s003557	True	0.4736	24.81	True	False	0.4	0.4	52.82	2021-09-30	0.5696465696465697	0.7983	4FAW_A	seen
 9C6J_A	af3	mvp	495	rna_monomer	s003586	True	0.4733	20.94	True	False	0.4	0.4	52.36	2021-09-30	0.6282828282828283	0.9541	4FAW_A	seen
 7SXP_A	af3	extended	22	rna_monomer		True	0.1179	9.85	False	False	0.08	0.08	62.18	2021-09-30	0.0	0.2223	6V9B_A	novel
-7QP2_A	af3	extended	27	rna_monomer		True	0.8672	0.36	True	False	0.45	0.45	97.64	2021-09-30	0.3333333333333333	0.958	4NMG_A	seen
-7QSH_A	af3	extended	27	rna_monomer		True	0.7315	0.65	True	False	0.42	0.42	96.55	2021-09-30	0.9629629629629629	0.9598	4NMG_A	seen
+7QP2_A	af3	extended	27	rna_monomer		True	0.8672	0.36	True	False	0.45	0.45	97.64	2021-09-30	1.0	0.958	4NMG_A	seen
+7QSH_A	af3	extended	27	rna_monomer		True	0.7315	0.65	True	False	0.42	0.42	96.55	2021-09-30	0.9259259259259259	0.9598	4NMG_A	seen
 8FZA_A	af3	extended	30	rna_homomer		True	0.2505	2.54	False	False	0.32	0.32	79.4	2021-09-30	0.0	0.4099	3K1V_A	novel
 8FB3_A	af3	extended	34	rna_homomer		True	0.3988	3.44	False	False	0.34	0.34	68.04	2021-09-30	0.0	0.4518	6E1W_A	related
 8HZE_B	af3	extended	35	rna_homomer		True	0.3534	9.39	False	False	0.33	0.33	70.23	2021-09-30	0.0	0.3672	6N2V_B	novel
@@ -133,14 +133,14 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 8HBA_B	af3	extended	56	rna_homomer		True	0.2186	13.03	False	False	0.3	0.3	39.87	2021-09-30	0.0	0.3279	2L1V_A	novel
 7U4A_A	af3	extended	72	rna_monomer		True	0.2713	20.64	False	False	0.25	0.25	52.22	2021-09-30	0.9583333333333334	0.666	5TPY_A	related
 7VNV_B	af3	extended	78	rna_homomer		True	0.6872	2.19	True	False	0.48	0.48	76.81	2021-09-30	0.8461538461538461	0.7059	3WQY_C	seen
-7VNW_B	af3	extended	78	rna_homomer		True	0.6882	2.36	True	False	0.49	0.49	77.92	2021-09-30	0.0	0.7316	3WQY_C	seen
-7TZS_B	af3	extended	80	rna_homomer		True	0.401	11.14	False	False	0.4	0.4	55.63	2021-09-30	0.0125	0.9188	2GDI_B	seen
+7VNW_B	af3	extended	78	rna_homomer		True	0.6882	2.36	True	False	0.49	0.49	77.92	2021-09-30	0.8589743589743589	0.7316	3WQY_C	seen
+7TZS_B	af3	extended	80	rna_homomer		True	0.401	11.14	False	False	0.4	0.4	55.63	2021-09-30	1.0	0.9188	2GDI_B	seen
 7TDA_A	af3	extended	83	rna_monomer		True	0.4351	9.35	False	False	0.45	0.45	60.43	2021-09-30	1.0	0.8064	3K0J_F	seen
 8HZL_B	af3	extended	84	rna_homomer		True	0.1804	30.99	False	False	0.3	0.3	52.52	2021-09-30	0.0	0.3845	6T4Q_YB	novel
-7UQ6_A	af3	extended	86	rna_monomer		True	0.6386	3.09	True	False	0.46	0.46	72.08	2021-09-30	0.8255813953488372	0.6871	4MGN_D	related
-7UZ0_A	af3	extended	87	rna_monomer		True	0.8364	1.49	True	True	0.48	0.48	78.36	2021-09-30	0.8390804597701149	0.7168	6JXM_A	seen
-7UR5_C	af3	extended	90	rna_homomer		True	0.7204	2.76	True	True	0.43	0.43	67.92	2021-09-30	0.0	0.5637	3RG5_A	related
-7URI_A	af3	extended	90	rna_monomer		True	0.6532	3.27	True	True	0.43	0.43	67.29	2021-09-30	0.0	0.5914	4V8D_V	related
+7UQ6_A	af3	extended	86	rna_monomer		True	0.6386	3.09	True	False	0.46	0.46	72.08	2021-09-30	0.872093023255814	0.6871	4MGN_D	related
+7UZ0_A	af3	extended	87	rna_monomer		True	0.8364	1.49	True	True	0.48	0.48	78.36	2021-09-30	0.8620689655172413	0.7168	6JXM_A	seen
+7UR5_C	af3	extended	90	rna_homomer		True	0.7204	2.76	True	True	0.43	0.43	67.92	2021-09-30	0.26666666666666666	0.5637	3RG5_A	related
+7URI_A	af3	extended	90	rna_monomer		True	0.6532	3.27	True	True	0.43	0.43	67.29	2021-09-30	0.26666666666666666	0.5914	4V8D_V	related
 8SP9_A	af3	extended	153	rna_monomer		True	0.527	18.79	True	False	0.37	0.37	64.73	2021-09-30	0.2549019607843137	0.54	6JXM_A	related
 8S95_A	af3	extended	157	rna_monomer		True	0.5302	15.61	True	False	0.36	0.36	62.5	2021-09-30	0.2356687898089172	0.542	6JXM_A	related
 8SA3_B	af3	extended	210	rna_homomer		True	0.3081	33.75	False	False	0.27	0.27	44.55	2021-09-30	1.0	0.7134	4GMA_A	seen
