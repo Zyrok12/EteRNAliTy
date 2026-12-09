@@ -1,0 +1,4 @@
+target_id	model	seed	sample	ranking_score	ptm	plddt	n_predictions	source
+22MW_A	chai1	1	3	0.1180400401353836	0.5902001857757568	58.26	15	22MW_A/seed_1/pred.model_idx_3.cif
+9QU7_A	chai1	1	4	0.17315195500850677	0.8657597899436951	77.19	15	9QU7_A/seed_1/pred.model_idx_4.cif
+8SP9_A	chai1	1	0	0.12735086679458618	0.6367543339729309	61.85	15	8SP9_A/seed_1/pred.model_idx_0.cif

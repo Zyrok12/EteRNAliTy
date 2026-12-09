@@ -1,0 +1,10 @@
+target_id	model	unit	status	exit_code	attempt	wall_s	first_in_job	peak_gpu_mem_mib	gpu_model	job	stderr_tail
+22MW_A	chai1	seed_1	ok	0	1	266.65	True	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+22MW_A	chai1	seed_2	ok	0	1	308.15	False	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+22MW_A	chai1	seed_3	ok	0	1	309.1	False	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+8SP9_A	chai1	seed_1	ok	0	1	318.74	False	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+8SP9_A	chai1	seed_2	ok	0	1	318.9	False	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+8SP9_A	chai1	seed_3	ok	0	1	321.35	False	8414	Tesla V100S-PCIE-32GB	job_20261205_103446	
+9QU7_A	chai1	seed_1	ok	0	1	881.01	False	11516	Tesla V100S-PCIE-32GB	job_20261205_103446	
+9QU7_A	chai1	seed_2	ok	0	1	888.58	False	11516	Tesla V100S-PCIE-32GB	job_20261205_103446	
+9QU7_A	chai1	seed_3	ok	0	1	885.54	False	11516	Tesla V100S-PCIE-32GB	job_20261205_103446	

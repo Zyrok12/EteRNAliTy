@@ -1,0 +1,3 @@
+package=chai_lab 0.6.1
+weights=chai-1 (training cutoff 2021-01-12)
+torch=2.6.0+cu124 (CUDA 12.4)
