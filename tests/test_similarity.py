@@ -14,6 +14,18 @@ def test_parse_m8_max_identity():
     assert "q3" not in best
 
 
+def test_seq_search_computes_identity(monkeypatch, tmp_path):
+    import pandas as pd
+    import rnadata.similarity as sim
+    calls = []
+    monkeypatch.setattr(sim, "run_tool", lambda cfg, name, args: calls.append(args))
+    monkeypatch.setattr(sim, "parse_m8_max_identity", lambda path, qlens: {})
+    q = pd.DataFrame({"pdb_id": ["9XYZ"], "label_asym_id": ["A"], "seqres_seq": ["GGAUCC"]})
+    sim._seq_similarity({}, q, q, tmp_path)
+    args = [str(a) for a in calls[0]]
+    assert args[args.index("--alignment-mode") + 1] == "3"
+
+
 def test_parse_usalign_outfmt2():
     rows = parse_usalign_outfmt2((DATA / "usalign_outfmt2.txt").read_text())
     assert rows == [("9XYZ_A", "1EHZ_A", 0.4123), ("9XYZ_A", "2BBB_C", 0.8123)]

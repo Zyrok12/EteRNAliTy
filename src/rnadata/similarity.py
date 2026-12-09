@@ -211,6 +211,7 @@ def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: 
     m8 = work / "search.m8"
     run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, work / "tmp", "--search-type", 3,
                              "-s", 7.5, "--strand", 1, "-e", 10, "-v", 1,
+                             "--alignment-mode", 3,   # without it nident is reported as 0
                              "--format-output", "query,target,nident,alnlen,qlen"])
     return parse_m8_max_identity(m8, {k: len(v) for k, v in qrec.items()})
 

@@ -125,3 +125,13 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   CUDA 12.6 build and was not changed.
 - **Reason:** without it OpenFold3 cannot run on MyDocker at all; the effect on predictions is
   expected to be limited to floating-point differences between PyTorch versions.
+
+## 2026-12-09: `max_seqid` fixed (no protocol change)
+
+- **Change:** the MMseqs2 search of stage 7 and `model-similarity` now runs with
+  `--alignment-mode 3`.
+- **Reason:** without it MMseqs2 aligns the sequences but reports 0 identical nucleotides for
+  every hit, so `max_seqid` was 0 for every target.
+- **Affected:** only `max_seqid` in `results/targets_*.tsv`, `results/similarity_by_model.tsv`
+  and each model's `scores.tsv`. The similarity groups, every prediction and every result use
+  `max_tm`, which is unchanged.
