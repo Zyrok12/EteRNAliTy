@@ -6,7 +6,7 @@ For a model with training cutoff C:
                      scored for that model
   references       = RNA chains released before C, by the reference rules (not NA-hybrid,
                      >= reference.length_min nt), whatever their split in the main dataset
-max_seqid (MMseqs2, every reference) and max_tm (US-align, one reference per 90 % cluster) are
+max_seqid (seqident.py, every reference) and max_tm (US-align, one reference per 90 % cluster) are
 defined as in stage 7. The primary cutoff (2023-06-01) IS stage 7, so its values are copied.
 
 Reusing stage 7 (the slow part is US-align, so that is what is reused):

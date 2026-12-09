@@ -1,58 +1,18 @@
-"""Stage 7: max sequence identity (MMseqs2) and max TM-score (US-align) to the pre-cutoff set."""
+"""Stage 7: max sequence identity (seqident.py) and max TM-score (US-align) to the pre-cutoff set."""
 from __future__ import annotations
 
 import csv
 import gzip
 import logging
-import shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import pandas as pd
 
 from .config import cache_dir, frozen_targets
-from .tools import run_tool, tool_path, unique_sequences, write_fasta
+from .tools import run_tool, tool_path, unique_sequences
 
 log = logging.getLogger(__name__)
-
-
-def count_identities(q: str, t: str, qstart: int, tstart: int, cigar: str, qspan: int) -> int:
-    """Identical aligned nucleotides, walking the CIGAR over our own sequences (1-based starts).
-    Whichever of I/D the alignment's query span says consumes the query is taken as such."""
-    import re
-    ops = [(int(n), op) for n, op in re.findall(r"(\d+)([MID])", cigar)]
-    m = sum(n for n, op in ops if op == "M")
-    q_op = "I" if m + sum(n for n, op in ops if op == "I") == qspan else "D"
-    i, j, same = qstart - 1, tstart - 1, 0
-    for n, op in ops:
-        if op == "M":
-            same += sum(a == b for a, b in zip(q[i:i + n].upper(), t[j:j + n].upper()))
-            i, j = i + n, j + n
-        elif op == q_op:
-            i += n
-        else:
-            j += n
-    return same
-
-
-def parse_m8_max_identity(path: Path, qseqs: dict[str, str], tseqs: dict[str, str]) -> dict[str, float]:
-    """max over hits of identical aligned nucleotides / query length (coverage-aware identity).
-    Columns query,target,qstart,qend,tstart,cigar. The letters are compared from our own
-    sequences: for nucleotide searches MMseqs2 20 reports nident 0 and prints the wrong target
-    sequence in taln, although the alignment coordinates and CIGAR are right."""
-    best: dict[str, float] = {}
-    n_hits = 0
-    for line in Path(path).read_text().splitlines():
-        if not line.strip():
-            continue
-        q, t, qstart, qend, tstart, cigar = line.split("\t")[:6]
-        same = count_identities(qseqs[q], tseqs[t], int(qstart), int(tstart), cigar,
-                                int(qend) - int(qstart) + 1)
-        best[q] = max(best.get(q, 0.0), same / len(qseqs[q]))
-        n_hits += 1
-    if n_hits and not any(best.values()):
-        raise RuntimeError(f"{path}: {n_hits} hits but no identical nucleotide in any of them")
-    return best
 
 
 def _chain_name(field: str) -> str:
@@ -233,32 +193,26 @@ def search_structures(query_refs: dict[str, list[str]], cfg: dict, work: Path, c
 
 
 def _seq_similarity(cfg: dict, queries: pd.DataFrame, refs: pd.DataFrame, work: Path) -> dict:
+    """{target: max_seqid} against every reference sequence (src/rnadata/seqident.py)."""
+    from .seqident import max_identity
     qrec = {f"{r.pdb_id}_{r.label_asym_id}": r.seqres_seq for r in queries.itertuples()}
-    qfa = write_fasta(qrec, work / "queries.fasta")
     rrec = unique_sequences(refs)
-    rfa = write_fasta(rrec, work / "reference.fasta")
-    m8 = work / "search.m8"
-    # A fresh tmp folder: MMseqs2 skips any step whose files already exist there, so a folder
-    # left by an earlier run makes it reuse old databases, whose sequence ids no longer match.
-    tmp = work / "tmp_search"
-    shutil.rmtree(tmp, ignore_errors=True)
-    run_tool(cfg, "mmseqs", ["easy-search", qfa, rfa, m8, tmp, "--search-type", 3,
-                             "-s", 7.5, "--strand", 1, "-e", 10, "-v", 1,
-                             "--alignment-mode", 3,
-                             "--format-output", "query,target,qstart,qend,tstart,cigar"])
-    shutil.rmtree(tmp, ignore_errors=True)
-    ident = parse_m8_max_identity(m8, qrec, rrec)
+    ident = max_identity(qrec, rrec)
     check_exact_copies(ident, qrec, rrec)
+    log.info("sequence identity: %d of %d targets share a 12-nt word with a reference",
+             len(ident), len(qrec))
     return ident
 
 
 def check_exact_copies(ident: dict[str, float], qseqs: dict[str, str], tseqs: dict[str, str]) -> None:
-    """A target whose exact sequence is among the references must get identity 1."""
+    """A target whose exact sequence is among the references must get identity 1, or the share of
+    its letters that are A, C, G or U (an unknown nucleotide such as N matches nothing)."""
     refs = set(tseqs.values())
-    bad = sorted(q for q, s in qseqs.items() if s in refs and ident.get(q, 0.0) < 0.999)
+    known = lambda s: sum(c in "ACGUTacgut" for c in s) / len(s)   # noqa: E731
+    bad = sorted(q for q, s in qseqs.items() if s in refs and ident.get(q, 0.0) < known(s) - 1e-9)
     if bad:
-        raise RuntimeError(f"max_seqid below 1 for {len(bad)} targets with an exact copy among the "
-                           f"references, e.g. {bad[:5]}: the MMseqs2 hits do not match the sequences")
+        raise RuntimeError(f"max_seqid too low for {len(bad)} targets with an exact copy among the "
+                           f"references, e.g. {bad[:5]}: the sequence search is wrong")
 
 
 def similarity_queries(df: pd.DataFrame, cfg: dict) -> pd.Series:

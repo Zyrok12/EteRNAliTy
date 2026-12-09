@@ -2,34 +2,36 @@ from pathlib import Path
 
 import pytest
 
-from rnadata.similarity import count_identities, parse_m8_max_identity, parse_usalign_outfmt2
+from rnadata.similarity import parse_usalign_outfmt2
 
 DATA = Path(__file__).parent / "data"
 
 
-QSEQS = {"q1": "GGGAAAUCCA", "q2": "ACGUACGU", "q3": "UUUU"}
-TSEQS = {"r1": "GGGAAGUCC", "r2": "GGGAAAUCC", "r3": "ACGUUACGA"}
+A = "GGCUAGCUUAGCGAUCCGAUAGCUAGGCUAACGGAUCC"          # 38 nt, no repeated 12-nt word
 
 
-def test_parse_m8_max_identity():
-    best = parse_m8_max_identity(DATA / "search.m8", QSEQS, TSEQS)
-    assert best["q1"] == pytest.approx(9 / 10)     # best of the two hits, over the query length
-    assert best["q2"] == pytest.approx(7 / 8)      # gap in the query; mismatch not counted
-    assert "q3" not in best
+def test_local_alignment():
+    from rnadata.seqident import encode, local_alignment
+    assert local_alignment(encode(A), encode(A)) == (2 * len(A), len(A))
+    assert local_alignment(encode(A), encode("UUUU" + A + "CC"))[1] == len(A)  # overhangs are free
+    mut = A[:10] + "A" + A[11:]                                                 # one mismatch
+    assert local_alignment(encode(A), encode(mut))[1] == len(A) - 1
+    assert local_alignment(encode(A), encode(A[:15] + A[16:]))[1] == len(A) - 1  # 1-nt deletion
+    assert local_alignment(encode(A), encode(A.replace("U", "T")))[1] == len(A)  # DNA letters
+    assert local_alignment(encode("ACGUN"), encode("ACGUN"))[1] == 4             # N matches nothing
 
 
-def test_count_identities_either_gap_convention():
-    # the same alignment whichever of I/D the CIGAR uses for a target-only residue
-    for cigar in ("4M1D4M", "4M1I4M"):
-        assert count_identities("ACGUACGU", "ACGUUACGA", 1, 1, cigar, qspan=8) == 7
-    assert count_identities("AACGU", "ACGU", 2, 1, "4M", qspan=4) == 4    # offsets
-
-
-def test_parse_m8_all_zero_identity_fails(tmp_path):
-    m8 = tmp_path / "search.m8"
-    m8.write_text("q1\tr1\t1\t4\t1\t4M\n")
-    with pytest.raises(RuntimeError):
-        parse_m8_max_identity(m8, {"q1": "AAAA"}, {"r1": "CCCC"})
+def test_max_identity():
+    import random
+    from rnadata.seqident import max_identity
+    random.seed(0)
+    rnd = lambda n: "".join(random.choice("ACGU") for _ in range(n))   # noqa: E731
+    refs = {"r1": A[:20] + A[25:], "r2": rnd(5) + A + "GGG", "r3": rnd(300)}
+    got = max_identity({"q1": A, "q2": "U" * 30, "q3": A[:30] + rnd(70), "q4": rnd(80)}, refs)
+    assert got["q1"] == 1.0                                 # exact copy inside r2 wins over r1
+    assert "q2" not in got                                  # no shared 12-nt word: no hit
+    assert 0.3 <= got["q3"] <= 0.33                         # 30 of 100 nt match (+ chance)
+    assert "q4" not in got                                  # unrelated: nothing significant
 
 
 def test_check_exact_copies():
@@ -37,20 +39,7 @@ def test_check_exact_copies():
     check_exact_copies({"q1": 1.0}, {"q1": "ACGU", "q2": "GGGG"}, {"r1": "ACGU"})   # q2: no copy
     with pytest.raises(RuntimeError):
         check_exact_copies({"q1": 0.3}, {"q1": "ACGU"}, {"r1": "ACGU"})
-
-
-def test_seq_search_uses_coordinates(monkeypatch, tmp_path):
-    import pandas as pd
-    import rnadata.similarity as sim
-    calls = []
-    monkeypatch.setattr(sim, "run_tool", lambda cfg, name, args: calls.append(args))
-    monkeypatch.setattr(sim, "parse_m8_max_identity", lambda path, q, t: {})
-    q = pd.DataFrame({"pdb_id": ["9XYZ"], "label_asym_id": ["A"], "seqres_seq": ["GGAUCC"]})
-    r = q.assign(seqres_seq=["CCCCCC"])
-    sim._seq_similarity({}, q, r, tmp_path)
-    args = [str(a) for a in calls[0]]
-    assert args[args.index("--alignment-mode") + 1] == "3"
-    assert args[args.index("--format-output") + 1] == "query,target,qstart,qend,tstart,cigar"
+    check_exact_copies({"q1": 0.75}, {"q1": "ACGN"}, {"r1": "ACGN"})            # N is not identical
 
 
 def test_parse_usalign_outfmt2():

@@ -126,20 +126,34 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Reason:** without it OpenFold3 cannot run on MyDocker at all; the effect on predictions is
   expected to be limited to floating-point differences between PyTorch versions.
 
-## 2026-12-09: `max_seqid` fixed (no protocol change)
+## 2026-12-09: `max_seqid` computed without MMseqs2
 
-- **Change:** the MMseqs2 search of stage 7 and `model-similarity` now outputs only the
-  alignment coordinates and CIGAR (`--alignment-mode 3`). Identical nucleotides are counted by
-  walking the CIGAR over our own query and reference sequences. Each search runs in a fresh
-  temporary folder. The step stops with an error if every hit has 0 identities, or if a target
-  whose exact sequence is among the references does not get identity 1.
-- **Reason:** for these nucleotide searches MMseqs2 20 aligns correctly but reports `nident` 0
-  for every hit, and prints the wrong reference sequence in `taln`. Checked on 8RUL: the search
-  finds its exact 2012 copy (4FAW) end to end (`394M`), but `nident` is 0 and `taln` is another
-  sequence. So `max_seqid` was 0 for every target, and counting from `taln` gave wrong values.
-  In addition, MMseqs2 skips any step whose files are already in its temporary folder, and the
-  pipeline reused the same folder for every run, so the search could pair new sequence ids with
-  databases left by an earlier run.
-- **Affected:** only `max_seqid` in `results/targets_*.tsv`, `results/similarity_by_model.tsv`
-  and each model's `scores.tsv`. The similarity groups, every prediction and every result use
+- **Change:** `max_seqid` (stage 7 and `model-similarity`) is now computed by our own code,
+  `src/rnadata/seqident.py`, instead of an MMseqs2 search:
+  1. **Shortlist:** for each target, the 20 references sharing the most distinct 12-nt words
+     (plus any exact copy).
+  2. **Align:** Smith–Waterman local alignment (match +2, mismatch −3, gap −5), counting the
+     identical nucleotides.
+  3. **Significance:** only alignments with E-value ≤ 0.01 count (blastn's constants for these
+     scores). A target with no significant alignment gets 0, as with no MMseqs2 hit before.
+
+  `max_seqid` keeps its definition: identical nucleotides / target length. The step stops with an
+  error if a target whose exact sequence is among the references does not get identity 1 (or the
+  share of its letters that are A, C, G or U, since an unknown nucleotide matches nothing).
+- **Reason:** MMseqs2 20's nucleotide search output was unreliable here:
+  - `nident` was 0 for every hit, so `max_seqid` was 0 for every target;
+  - `taln` printed the wrong reference sequence. Checked on 8RUL: the search aligned it end to
+    end with its exact 2012 copy (4FAW, `394M`), but `taln` was another sequence;
+  - in the pipeline, some hits were labelled with the wrong reference, even with a fresh
+    temporary folder: 3 targets with an exact copy among the references got identity well
+    below 1 (8RUL, 8SA3, 8YAM at 2023-06-01).
+- **Why local alignment with a significance cut:** aligning a whole target end to end with an
+  unrelated RNA already pairs about half the letters (53–60% for random sequences), so without
+  it every target would look half-identical to something.
+- **Check:** on the laptop, for the 118 MVP targets at 2023-06-01: every exact copy at 1.0, no
+  random sequence with a hit, and median `max_seqid` 0.00 (novel), 0.27 (related) and 0.92
+  (seen).
+- **Affected:** only `max_seqid` and `seq_hit` in `results/targets_*.tsv`,
+  `results/similarity_by_model.tsv` and each model's `scores.tsv`. MMseqs2 is still used for
+  the sequence clusters (stage 6). The similarity groups, every prediction and every result use
   `max_tm`, which is unchanged.
