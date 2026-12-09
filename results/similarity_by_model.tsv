@@ -104,7 +104,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9UTI_A	boltz2	2023-06-01	True	1.0	True	0.9682	7YGA_C				
 9CBU_A	boltz2	2023-06-01	True	1.0	True	0.9695	7YGA_C				
 8RUJ_A	boltz2	2023-06-01	True	1.0	True	0.9981	4FAW_A				
-8RUL_A	boltz2	2023-06-01	True	0.22081218274111675	True	0.9838	4FAW_A				
+8RUL_A	boltz2	2023-06-01	True	0.027918781725888325	True	0.9838	4FAW_A				
 9QU7_A	boltz2	2023-06-01	True	1.0	True	0.9899	4FAW_A				
 8TJV_A	boltz2	2023-06-01	True	0.5011990407673861	True	0.4963	7YGA_C				
 9C6I_A	boltz2	2023-06-01	True	1.0	True	0.9537	4FAW_A				
@@ -173,7 +173,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9VSN_B	chai1	2021-01-12	True	0.0	False	0.3764	6JXM_A	10819.0	2041.0	4.0	126.0
 8TSV_D	chai1	2021-01-12	True	0.0	False	0.3965	6BSJ_D	10819.0	2041.0	4.0	126.0
 8VFS_B	chai1	2021-01-12	True	0.0	False	0.3485	5MWI_A	10819.0	2041.0	4.0	120.0
-9RB4_A	chai1	2021-01-12	True	0.25925925925925924	True	0.905	4NMG_A	10819.0	2041.0	4.0	120.0
+9RB4_A	chai1	2021-01-12	True	0.0	True	0.905	4NMG_A	10819.0	2041.0	4.0	120.0
 9M6C_C	chai1	2021-01-12	True	0.0	False	0.4795	7AS8_C	10819.0	2041.0	4.0	114.0
 8YAM_A	chai1	2021-01-12	True	0.0	False	0.8779	6E1T_A	10819.0	2041.0	4.0	114.0
 9JA7_A	chai1	2021-01-12	True	0.9393939393939394	True	0.3934	4QK9_A	10819.0	2041.0	4.0	114.0
@@ -286,7 +286,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9QTJ_A	chai1	2021-01-12	True	0.5696465696465697	True	0.7983	4FAW_A	10819.0	2041.0	0.0	198.0
 9C6J_A	chai1	2021-01-12	True	0.6282828282828283	True	0.9541	4FAW_A	10819.0	2041.0	1.0	52.0
 7SXP_A	chai1	2021-01-12	True	0.0	False	0.2223	6V9B_A	10819.0	2041.0	0.0	2041.0
-7EDL_A	chai1	2021-01-12	True	0.21739130434782608	True	0.4653	6JBG_B	10819.0	2041.0	0.0	2041.0
+7EDL_A	chai1	2021-01-12	True	0.0	True	0.4653	6JBG_B	10819.0	2041.0	0.0	2041.0
 7EDN_A	chai1	2021-01-12	True	1.0	True	0.4094	4P43_B	10819.0	2041.0	0.0	2041.0
 7MKT_A	chai1	2021-01-12	True	0.0	False	0.1646	4XWF_A	10819.0	2041.0	0.0	2041.0
 7VFT_A	chai1	2021-01-12	True	0.0	False	0.3207	6QUL_B	10819.0	2041.0	0.0	2041.0
@@ -346,7 +346,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 8YAM_A	af3	2021-09-30	True	0.0	False	0.8779	6E1T_A	11427.0	2146.0	4.0	165.0
 9JA7_A	af3	2021-09-30	True	0.9393939393939394	True	0.3934	4QK9_A	11427.0	2146.0	4.0	165.0
 23KA_A	af3	2021-09-30	True	0.0	False	0.6345	4PCJ_A	11427.0	2146.0	4.0	92.0
-8U5J_A	af3	2021-09-30	True	0.3055555555555556	True	0.5266	6E8S_B	11427.0	2146.0	3.0	498.0
+8U5J_A	af3	2021-09-30	True	0.027777777777777776	True	0.5266	6E8S_B	11427.0	2146.0	3.0	498.0
 8U5K_C	af3	2021-09-30	True	1.0	True	0.6625	6C65_B	11427.0	2146.0	4.0	92.0
 8U5T_C	af3	2021-09-30	True	0.0	False	0.6072	6C65_B	11427.0	2146.0	4.0	92.0
 8U60_C	af3	2021-09-30	True	0.9722222222222222	True	0.5647	6C65_B	11427.0	2146.0	4.0	92.0
@@ -451,7 +451,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 8TJX_A	af3	2021-09-30	True	0.475	True	0.5426	7EZ2_C	11427.0	2146.0	0.0	280.0
 9XRD_A	af3	2021-09-30	True	0.0	False	0.5086	7EZ2_C	11427.0	2146.0	0.0	232.0
 9LEL_A	af3	2021-09-30	True	0.0	False	0.3215	6TH6_AA	11427.0	2146.0	0.0	218.0
-9QTJ_A	af3	2021-09-30	True	0.1288981288981289	True	0.7983	4FAW_A	11427.0	2146.0	0.0	208.0
+9QTJ_A	af3	2021-09-30	True	0.010395010395010396	True	0.7983	4FAW_A	11427.0	2146.0	0.0	208.0
 9C6J_A	af3	2021-09-30	True	0.6282828282828283	True	0.9541	4FAW_A	11427.0	2146.0	1.0	42.0
 7SXP_A	af3	2021-09-30	True	0.0	False	0.2223	6V9B_A	11427.0	2146.0	0.0	2146.0
 7EDL_A	af3	2021-09-30	False								
@@ -483,8 +483,8 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 7U4A_A	af3	2021-09-30	True	0.9583333333333334	True	0.666	5TPY_A	11427.0	2146.0	2.0	258.0
 7EQJ_A	af3	2021-09-30	False								
 7VNV_B	af3	2021-09-30	True	0.8461538461538461	True	0.7059	3WQY_C	11427.0	2146.0	0.0	1082.0
-7VNW_B	af3	2021-09-30	True	0.2564102564102564	True	0.7316	3WQY_C	11427.0	2146.0	0.0	1082.0
-7TZS_B	af3	2021-09-30	True	0.2625	True	0.9188	2GDI_B	11427.0	2146.0	0.0	1082.0
+7VNW_B	af3	2021-09-30	True	0.0	True	0.7316	3WQY_C	11427.0	2146.0	0.0	1082.0
+7TZS_B	af3	2021-09-30	True	0.0125	True	0.9188	2GDI_B	11427.0	2146.0	0.0	1082.0
 7TDA_A	af3	2021-09-30	True	1.0	True	0.8064	3K0J_F	11427.0	2146.0	0.0	1082.0
 8HZL_B	af3	2021-09-30	True	0.0	False	0.3845	6T4Q_YB	11427.0	2146.0	2.0	77.0
 7UQ6_A	af3	2021-09-30	True	0.8255813953488372	True	0.6871	4MGN_D	11427.0	2146.0	0.0	1019.0
@@ -604,7 +604,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9G4J_A	protenix	2025-06-30	False								
 9K9G_A	protenix	2025-06-30	False								
 9LEE_J	protenix	2025-06-30	False								
-9X21_A	protenix	2025-06-30	True	0.14960629921259844	True	0.9499	8TJX_A	17940.0	3131.0	1.0	100.0
+9X21_A	protenix	2025-06-30	True	0.12860892388451445	True	0.9499	8TJX_A	17940.0	3131.0	1.0	100.0
 9UTI_A	protenix	2025-06-30	False								
 9CBU_A	protenix	2025-06-30	False								
 8RUJ_A	protenix	2025-06-30	False								
@@ -614,7 +614,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9C6I_A	protenix	2025-06-30	False								
 9OY3_A	protenix	2025-06-30	False								
 9OY4_A	protenix	2025-06-30	False								
-9ZGP_A	protenix	2025-06-30	True	0.2014388489208633	True	0.6323	2A64_A	17940.0	3131.0	1.0	76.0
+9ZGP_A	protenix	2025-06-30	True	0.07913669064748201	True	0.6323	2A64_A	17940.0	3131.0	1.0	76.0
 9ZGQ_A	protenix	2025-06-30	True	0.9976019184652278	True	0.6355	2A64_A	17940.0	3131.0	1.0	76.0
 8TJX_A	protenix	2025-06-30	False								
 9XRD_A	protenix	2025-06-30	True	0.0	False	0.5011	7YGA_C	17940.0	3131.0	1.0	80.0
@@ -772,7 +772,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9G4J_A	openfold3	2025-06-30	False								
 9K9G_A	openfold3	2025-06-30	False								
 9LEE_J	openfold3	2025-06-30	False								
-9X21_A	openfold3	2025-06-30	True	0.14960629921259844	True	0.9499	8TJX_A	17940.0	3131.0	1.0	100.0
+9X21_A	openfold3	2025-06-30	True	0.12860892388451445	True	0.9499	8TJX_A	17940.0	3131.0	1.0	100.0
 9UTI_A	openfold3	2025-06-30	False								
 9CBU_A	openfold3	2025-06-30	False								
 8RUJ_A	openfold3	2025-06-30	False								
@@ -782,7 +782,7 @@ target_id	model	cutoff	new_to_model	max_seqid	seq_hit	max_tm	max_tm_ref	n_refere
 9C6I_A	openfold3	2025-06-30	False								
 9OY3_A	openfold3	2025-06-30	False								
 9OY4_A	openfold3	2025-06-30	False								
-9ZGP_A	openfold3	2025-06-30	True	0.2014388489208633	True	0.6323	2A64_A	17940.0	3131.0	1.0	76.0
+9ZGP_A	openfold3	2025-06-30	True	0.07913669064748201	True	0.6323	2A64_A	17940.0	3131.0	1.0	76.0
 9ZGQ_A	openfold3	2025-06-30	True	0.9976019184652278	True	0.6355	2A64_A	17940.0	3131.0	1.0	76.0
 8TJX_A	openfold3	2025-06-30	False								
 9XRD_A	openfold3	2025-06-30	True	0.0	False	0.5011	7YGA_C	17940.0	3131.0	1.0	80.0

@@ -12,7 +12,7 @@ target_id	model	target_set	length	context	clu90	new_to_model	tm	rmsd	right_fold	
 22MX_B	openfold3	mvp	77	rna_homomer	s003150	True	0.4785	4.08	True	False	0.131791	0.658953	76.59	2025-06-30	0.0	0.7483	3Q3Z_B	seen
 12CI_B	openfold3	mvp	82	rna_homomer	s002197	True	0.2045	23.07	False	False	0.099048	0.495241	67.86	2025-06-30	0.0	0.5226	6P2H_A	related
 9X6B_A	openfold3	mvp	201	rna_monomer	s002554	True	0.2991	26.21	False	False	0.105519	0.527595	59.23	2025-06-30	0.8955223880597015	0.8297	1U6B_A	seen
-9X21_A	openfold3	mvp	381	rna_monomer	s003063	True	0.236	37.36	False	False	0.103704	0.518522	54.18	2025-06-30	0.14960629921259844	0.9499	8TJX_A	seen
-9ZGP_A	openfold3	mvp	417	rna_monomer	s003572	True	0.1684	53.44	False	False	0.08081	0.40405	47.07	2025-06-30	0.2014388489208633	0.6323	2A64_A	related
+9X21_A	openfold3	mvp	381	rna_monomer	s003063	True	0.236	37.36	False	False	0.103704	0.518522	54.18	2025-06-30	0.12860892388451445	0.9499	8TJX_A	seen
+9ZGP_A	openfold3	mvp	417	rna_monomer	s003572	True	0.1684	53.44	False	False	0.08081	0.40405	47.07	2025-06-30	0.07913669064748201	0.6323	2A64_A	related
 9ZGQ_A	openfold3	mvp	417	rna_monomer	s003572	True	0.1536	51.92	False	False	0.10337	0.516848	51.36	2025-06-30	0.9976019184652278	0.6355	2A64_A	related
 9XRD_A	openfold3	mvp	442	rna_monomer	s000510	True	0.1555	39.68	False	False	0.094152	0.470761	48.89	2025-06-30	0.0	0.5011	7YGA_C	related
