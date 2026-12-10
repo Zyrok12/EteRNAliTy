@@ -18,7 +18,7 @@
 - **Base pairs:** AF3 gets most of the secondary structure right even when the 3D fold
   is wrong (median INF 0.83 for canonical pairs on wrong folds, 0.96 on right ones).
   The non-canonical pairs that hold the fold together are mostly missed (median INF
-  0.22; 0.00 for novel targets, 0.33 for seen ones).
+  0.22; 0.00 for novel targets, 0.34 for seen ones).
 - **Nearest earlier structure:** AF3's prediction is closer to the native than the most similar
   earlier structure for only **15 of 150** targets.
 - **Confidence:** pTM tracks accuracy (ρ = 0.80), and no target with pTM ≥ 0.5 has the wrong
@@ -54,7 +54,7 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.38 |
 | Right fold (TM ≥ 0.45) | 52 of 150 (35%) |
 | Closer to the native than the nearest earlier structure | 15 of 150 |
-| Base pairs, median INF | 0.87 canonical · 0.22 non-canonical · 0.67 all |
+| Base pairs, median INF | 0.88 canonical · 0.22 non-canonical · 0.68 all |
 | Spearman ρ, `max_tm` vs TM | 0.62 (p < 0.001) |
 | Spearman ρ, `max_seqid` vs TM | 0.45 (p < 0.001) |
 | Spearman ρ, length vs TM | 0.15 (p = 0.07) |
@@ -172,15 +172,15 @@ non-canonical pairs mostly hold the 3D fold together.
 | Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
 | novel | 42 | 0.54 | 0.78 | 0.00 |
-| related | 66 | 0.67 | 0.89 | 0.25 |
-| seen | 42 | 0.72 | 0.90 | 0.33 |
+| related | 66 | 0.70 | 0.90 | 0.25 |
+| seen | 42 | 0.72 | 0.91 | 0.34 |
 
-- **Secondary structure is mostly right:** median canonical INF 0.87. On the 52 right folds it
+- **Secondary structure is mostly right:** median canonical INF 0.88. On the 52 right folds it
   is 0.96; on the 98 wrong ones it is still 0.83, and 70 of those 98 have canonical
   INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
-- **Non-canonical pairs are where it fails:** median INF 0.22, 0.46 on right folds and
+- **Non-canonical pairs are where it fails:** median INF 0.22, 0.47 on right folds and
   0.10 on wrong ones. They follow the TM-score more closely than canonical pairs do (Spearman
-  ρ = 0.76, against 0.68).
+  ρ = 0.75, against 0.67).
 - **Single strands of a duplex:** 23JY, 9VSN, 8TSV and 8VFS (22–27 nt) have no base pair within the chain, since
   they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
 

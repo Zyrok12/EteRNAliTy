@@ -54,7 +54,7 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.43 |
 | Right fold (TM ≥ 0.45) | 55 of 118 (47%) |
 | Closer to the native than the nearest earlier structure | 19 of 118 |
-| Base pairs, median INF | 0.91 canonical · 0.20 non-canonical · 0.73 all |
+| Base pairs, median INF | 0.92 canonical · 0.20 non-canonical · 0.73 all |
 | Spearman ρ, `max_tm` vs TM | 0.68 (p < 0.001) |
 | Spearman ρ, `max_seqid` vs TM | 0.44 (p < 0.001) |
 | Spearman ρ, length vs TM | 0.17 (p = 0.07) |
@@ -171,16 +171,16 @@ non-canonical pairs mostly hold the 3D fold together.
 
 | Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
-| novel | 30 | 0.59 | 0.77 | 0.04 |
-| related | 58 | 0.70 | 0.92 | 0.21 |
-| seen | 30 | 0.78 | 0.95 | 0.50 |
+| novel | 30 | 0.60 | 0.77 | 0.04 |
+| related | 58 | 0.70 | 0.93 | 0.21 |
+| seen | 30 | 0.79 | 0.96 | 0.50 |
 
-- **Secondary structure is mostly right:** median canonical INF 0.91. On the 55 right folds it
+- **Secondary structure is mostly right:** median canonical INF 0.92. On the 55 right folds it
   is 0.96; on the 63 wrong ones it is still 0.86, and 44 of those 63 have canonical
   INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
-- **Non-canonical pairs are where it fails:** median INF 0.20, 0.48 on right folds and
+- **Non-canonical pairs are where it fails:** median INF 0.20, 0.50 on right folds and
   0.07 on wrong ones. They follow the TM-score more closely than canonical pairs do (Spearman
-  ρ = 0.72, against 0.61).
+  ρ = 0.72, against 0.60).
 - **Single strands of a duplex:** 23JY, 9VSN, 8TSV and 8VFS (22–27 nt) have no base pair within the chain, since
   they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
 

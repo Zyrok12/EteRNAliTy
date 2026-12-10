@@ -16,7 +16,7 @@ package · no MSA, no templates · 2026-12-04*
   RNA folds it has not seen.
 - **Base pairs:** Protenix gets most of the secondary structure right, even on wrong folds
   (median INF 0.82 for canonical pairs, against 0.96 on right ones). Non-canonical
-  pairs are mostly missed (median INF 0.30).
+  pairs are mostly missed (median INF 0.32).
 - **Nearest earlier structure:** Protenix's prediction is closer to the native than the most
   similar earlier structure for **4 of 17** targets, which are two independent RNAs.
 - **Confidence:** pTM tracks accuracy (ρ = 0.88), and every target with pTM < 0.5 has the wrong
@@ -51,7 +51,7 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.48 |
 | Right fold (TM ≥ 0.45) | 9 of 17 (53%) |
 | Closer to the native than the nearest earlier structure | 4 of 17 |
-| Base pairs, median INF | 0.86 canonical · 0.30 non-canonical · 0.70 all |
+| Base pairs, median INF | 0.88 canonical · 0.32 non-canonical · 0.71 all |
 | Spearman ρ, `max_tm` vs TM | 0.57 (p = 0.02) |
 | Spearman ρ, `max_seqid` vs TM | 0.39 (p = 0.12) |
 | Spearman ρ, length vs TM | −0.09 (p = 0.72) |
@@ -150,13 +150,13 @@ non-canonical pairs mostly hold the 3D fold together.
 | Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
 | novel | 1 | 0.00 | 0.00 | 0.00 |
-| related | 10 | 0.69 | 0.84 | 0.36 |
+| related | 10 | 0.71 | 0.86 | 0.38 |
 | seen | 6 | 0.75 | 0.90 | 0.32 |
 
-- **Secondary structure is mostly right:** median canonical INF 0.86. On the 9 right folds it
+- **Secondary structure is mostly right:** median canonical INF 0.88. On the 9 right folds it
   is 0.96; on the 8 wrong ones it is still 0.82, and 5 of those 8 have canonical
   INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
-- **Non-canonical pairs are where it fails:** median INF 0.30, 0.55 on right folds and
+- **Non-canonical pairs are where it fails:** median INF 0.32, 0.55 on right folds and
   0.16 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.90 for canonical pairs,
   0.71 for non-canonical ones).
 - **Single strands of a duplex:** 23JY and 9VSN (22–23 nt) have no base pair within the chain, since

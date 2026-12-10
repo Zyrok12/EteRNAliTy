@@ -6,7 +6,8 @@ INF (Parisien et al. 2009, used in RNA-Puzzles and CASP-RNA) = sqrt(PPV x sensit
 base pairs found in both structures. Pairs are annotated with RNApolis (Leontis-Westhof classes)
 and matched by residue number (prediction and native share the SEQRES numbering) and class:
 - inf_all: every base pair;
-- inf_wc: canonical pairs only (cWW A-U, G-C, G-U);
+- inf_wc: canonical pairs only (cWW A-U, G-C, G-U), with the letters taken from SEQRES, so a
+  modified or 5'-phosphorylated residue (GTP, GDP, CCC, 5MC, ...) counts as its parent base;
 - inf_nwc: the other (non-canonical) pairs.
 INF is empty when neither structure has a pair of that kind, and 0 when only one has.
 
@@ -29,8 +30,20 @@ from rnadata.scoring import GOOD_FOLD, RESULTS, prediction_path
 CANONICAL = {"AU", "UA", "GC", "CG", "GU", "UG"}
 
 
-def base_pairs(path) -> set[tuple[int, int, str, bool]]:
+def seqres() -> dict[str, str]:
+    """SEQRES sequence (one letter per residue, parent base for modified ones) of every target."""
+    t = pd.concat([pd.read_csv(RESULTS / f"targets_{s}.tsv", sep="\t") for s in ("mvp", "extended")])
+    return dict(zip(t.pdb_id + "_" + t.label_asym_id, t.seqres_seq))
+
+
+def is_canonical(i: int, j: int, lw: str, seq: str) -> bool:
+    """cWW A-U, G-C or G-U between residues i and j (1-based) of the SEQRES sequence."""
+    return lw == "cWW" and seq[i - 1] + seq[j - 1] in CANONICAL
+
+
+def base_pairs(path, seq: str) -> set[tuple[int, int, str, bool]]:
     """(residue i, residue j, Leontis-Westhof class, canonical) for every base pair, i < j.
+    seq is the target's SEQRES sequence, whose numbering natives and predictions share.
     gemmi writes the structure as PDB text first: RNApolis's own mmCIF reader fails on Windows."""
     from rnapolis.annotator import extract_base_interactions, read_3d_structure
     st = gemmi.read_structure(str(path))
@@ -38,9 +51,8 @@ def base_pairs(path) -> set[tuple[int, int, str, bool]]:
     s3d = read_3d_structure(io.StringIO(st.make_pdb_string()), nucleic_acid_only=True)
     out = set()
     for bp in extract_base_interactions(s3d).base_pairs:
-        (i, a), (j, b) = sorted([(bp.nt1.number, bp.nt1.name), (bp.nt2.number, bp.nt2.name)])
-        lw = bp.lw.value
-        out.add((i, j, lw, lw == "cWW" and a[-1:] + b[-1:] in CANONICAL))
+        i, j = sorted([bp.nt1.number, bp.nt2.number])
+        out.add((i, j, bp.lw.value, is_canonical(i, j, bp.lw.value, seq)))
     return out
 
 
@@ -53,9 +65,9 @@ def inf(native: set, pred: set) -> float | None:
     return math.sqrt(tp / len(pred) * tp / len(native))
 
 
-def target_row(model: str, tid: str) -> dict:
-    nat = base_pairs(RESULTS / "natives" / f"{tid}.pdb.gz")
-    pred = base_pairs(prediction_path(model, tid))
+def target_row(model: str, tid: str, seq: str) -> dict:
+    nat = base_pairs(RESULTS / "natives" / f"{tid}.pdb.gz", seq)
+    pred = base_pairs(prediction_path(model, tid), seq)
     wc = lambda s: {p for p in s if p[3]}            # noqa: E731
     nwc = lambda s: {p for p in s if not p[3]}       # noqa: E731
     return {"target_id": tid, "n_native_bp": len(nat), "n_pred_bp": len(pred),
@@ -68,7 +80,8 @@ def run(model: str) -> None:
     scores = read_scores(model)
     if scores is None:
         sys.exit(f"no results/{model}/scores.tsv: run python -m rnadata score {model} first")
-    rows = [target_row(model, tid) for tid in scores.target_id]
+    seqs = seqres()
+    rows = [target_row(model, tid, seqs[tid]) for tid in scores.target_id]
     bp = pd.DataFrame(rows).round(3)
     bp.to_csv(RESULTS / model / "base_pairs.tsv", sep="\t", index=False, lineterminator="\n")
     d = judged(scores).merge(bp, on="target_id")

@@ -17,7 +17,7 @@ templates · 2026-12-04*
   pTM 0.43). A single target is a major limitation: this set cannot show how OpenFold3 handles
   RNA folds it has not seen.
 - **Base pairs:** on right folds OpenFold3 recovers the secondary structure (median INF
-  0.95 for canonical pairs); on wrong folds it loses much of it too (0.61).
+  0.98 for canonical pairs); on wrong folds it loses much of it too (0.61).
   Non-canonical pairs are mostly missed (median INF 0.15).
 - **Nearest earlier structure:** OpenFold3's prediction is closer to the native than the most
   similar earlier structure for **3 of 17** targets, which are one RNA.
@@ -53,7 +53,7 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.30 |
 | Right fold (TM ≥ 0.45) | 7 of 17 (41%) |
 | Closer to the native than the nearest earlier structure | 3 of 17 |
-| Base pairs, median INF | 0.68 canonical · 0.15 non-canonical · 0.45 all |
+| Base pairs, median INF | 0.71 canonical · 0.15 non-canonical · 0.48 all |
 | Spearman ρ, `max_tm` vs TM | 0.33 (p = 0.19) |
 | Spearman ρ, `max_seqid` vs TM | −0.13 (p = 0.61) |
 | Spearman ρ, length vs TM | −0.57 (p = 0.02) |
@@ -153,16 +153,17 @@ non-canonical pairs mostly hold the 3D fold together.
 | Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
 | novel | 1 | 0.00 | 0.00 | 0.00 |
-| related | 10 | 0.45 | 0.66 | 0.12 |
-| seen | 6 | 0.75 | 0.91 | 0.21 |
+| related | 10 | 0.47 | 0.68 | 0.12 |
+| seen | 6 | 0.75 | 0.90 | 0.21 |
 
-- **Secondary structure is only partly right:** median canonical INF 0.68. On the 7 right folds
-  it is 0.95. On the 10 wrong ones it is 0.61, and only 1 of them (22MT, INF 0.96) reaches 0.7.
+- **Secondary structure is only partly right:** median canonical INF 0.71. On the 7 right folds
+  it is 0.98. On the 10 wrong ones it is 0.61, and only 2 of them reach 0.7 (22MT, INF 0.96, and
+  12CJ, 0.71).
   The five long wrong targets (201–442 nt) all sit at 0.59–0.61: OpenFold3 misses part of the
   helices as well as their arrangement.
-- **Non-canonical pairs are where it fails most:** median INF 0.15, 0.25 on right folds and
-  0.08 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.77 for canonical pairs,
-  0.71 for non-canonical ones).
+- **Non-canonical pairs are where it fails most:** median INF 0.15, 0.27 on right folds and
+  0.08 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.79 for canonical pairs,
+  0.74 for non-canonical ones).
 - **Single strands of a duplex:** 23JY and 9VSN (22–23 nt) have no base pair within the chain, since
   they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
 
