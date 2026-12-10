@@ -59,4 +59,5 @@ desktop.ini
 !models/README.md
 !models/*/README.md
 !results/*/*_results.md
+!supplementary/*/*_results.md
 docs/*.html

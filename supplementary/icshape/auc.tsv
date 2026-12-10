@@ -1,0 +1,59 @@
+dataset	method	condition	target_id	structure	n_probed	n_paired	n_unpaired	n_noncanonical_only	n_differ_from_native	auc	auc_any_pair
+sars2_invivo	icSHAPE	in cells	9E9Q_A	native	97	74	23	8	0	0.9521	0.9256
+sars2_invivo	icSHAPE	in cells	9E9Q_A	af3	97	74	23	12	0	0.9521	0.8943
+sars2_invivo	icSHAPE	in cells	9E9Q_A	boltz2	97	74	23	10	0	0.9521	0.9011
+sars2_invivo	icSHAPE	in cells	7MKY_A	native	60	49	11	8	0	0.6883	0.7602
+sars2_invitro	icSHAPE	refolded	9E9Q_A	native	97	74	23	8	0	0.824	0.8671
+sars2_invitro	icSHAPE	refolded	9E9Q_A	af3	97	74	23	12	0	0.824	0.7955
+sars2_invitro	icSHAPE	refolded	9E9Q_A	boltz2	97	74	23	10	0	0.824	0.7724
+sars2_invitro	icSHAPE	refolded	7MKY_A	native	60	49	11	8	0	0.7356	0.9181
+zika_invivo	icSHAPE	in cells	7U4A_A	native	62	46	16	7	0	0.8315	0.8491
+zika_invivo	icSHAPE	in cells	7U4A_A	af3	62	47	15	2	11	0.5894	0.6146
+zika_invivo	icSHAPE	in cells	7LYG_A	native	64	41	23	3	0	0.7625	0.6909
+zika_invivo	icSHAPE	in cells	8TSV_D	native	20	0	20	0	0		
+zika_invivo	icSHAPE	in cells	8TSV_D	af3	20	18	2	0	18	1.0	1.0
+zika_invivo	icSHAPE	in cells	8TSV_D	boltz2	20	18	2	0	18	1.0	1.0
+zika_invitro	icSHAPE	refolded	7U4A_A	native	62	46	16	7	0	0.7853	0.7505
+zika_invitro	icSHAPE	refolded	7U4A_A	af3	62	47	15	2	11	0.7305	0.763
+zika_invitro	icSHAPE	refolded	7LYG_A	native	64	41	23	3	0	0.8526	0.7909
+zika_invitro	icSHAPE	refolded	8TSV_D	native	20	0	20	0	0		
+zika_invitro	icSHAPE	refolded	8TSV_D	af3	20	18	2	0	18	1.0	1.0
+zika_invitro	icSHAPE	refolded	8TSV_D	boltz2	20	18	2	0	18	1.0	1.0
+k562_invivo	icSHAPE	in cells	8V1I_B	native	57	40	17	6	0	0.7154	0.6828
+k562_invivo	icSHAPE	in cells	8V1I_B	af3	57	44	13	8	4	0.7177	0.7077
+k562_invivo	icSHAPE	in cells	8V1I_B	boltz2	57	44	13	9	4	0.7177	0.6321
+k562_invivo	icSHAPE	in cells	8V1H_A	native	57	44	13	5	0	0.7177	0.7079
+k562_invivo	icSHAPE	in cells	8V1H_A	af3	57	44	13	9	0	0.7177	0.6321
+k562_invivo	icSHAPE	in cells	8V1H_A	boltz2	57	44	13	7	0	0.7177	0.5964
+k562_invivo	icSHAPE	in cells	8K2Z_A	native	55	42	13	7	0	0.7216	0.7313
+k562_invivo	icSHAPE	in cells	8K2Z_A	af3	55	42	13	11	0	0.7216	0.6509
+k562_invivo	icSHAPE	in cells	8K2Z_A	boltz2	55	42	13	9	0	0.7216	0.6324
+k562_invitro	icSHAPE	refolded	8V1I_B	native	57	40	17	6	0	0.5971	0.666
+k562_invitro	icSHAPE	refolded	8V1I_B	af3	57	44	13	8	4	0.6364	0.7885
+k562_invitro	icSHAPE	refolded	8V1I_B	boltz2	57	44	13	9	4	0.6364	0.7264
+k562_invitro	icSHAPE	refolded	8V1H_A	native	57	44	13	5	0	0.6364	0.7372
+k562_invitro	icSHAPE	refolded	8V1H_A	af3	57	44	13	9	0	0.6364	0.7217
+k562_invitro	icSHAPE	refolded	8V1H_A	boltz2	57	44	13	7	0	0.6364	0.7255
+k562_invitro	icSHAPE	refolded	8K2Z_A	native	55	42	13	7	0	0.6438	0.733
+k562_invitro	icSHAPE	refolded	8K2Z_A	af3	55	42	13	11	0	0.6438	0.7311
+k562_invitro	icSHAPE	refolded	8K2Z_A	boltz2	55	42	13	9	0	0.6438	0.7304
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	native	53	46	7	3	0	0.972	0.9796
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	af3	53	46	7	2	0	0.972	0.9583
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	boltz2	53	46	7	5	0	0.972	0.8922
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	native	51	45	6	2	0	0.9704	0.9521
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	af3	51	44	7	3	1	0.9351	0.867
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	boltz2	51	44	7	2	1	0.9351	0.9
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	native	51	43	8	1	0	0.8314	0.8019
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	af3	51	44	7	4	3	0.9351	0.8681
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	boltz2	51	44	7	2	3	0.9351	0.9
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	native	72	55	17	3	0	0.7155	0.7377
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	af3	72	57	15	7	6	0.7988	0.8633
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	boltz2	72	57	15	8	4	0.7883	0.7341
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	native	46	24	22	16	0	0.7737	0.7958
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	af3	46	24	22	12	0	0.7737	0.6472
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	boltz2	46	24	22	16	0	0.7737	0.7042
+ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	native	76	44	32	20	0	0.6914	0.7689
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	native	46	24	22	16	0	0.8163	0.7896
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	af3	46	24	22	12	0	0.8163	0.7847
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	boltz2	46	24	22	16	0	0.8163	0.8042
+ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	native	76	44	32	20	0	0.4467	0.3581

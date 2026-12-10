@@ -1,0 +1,1416 @@
+dataset	method	condition	source	target_id	ref	ref_pos	pos	nt	reactivity
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	171	1	C	0.117
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	172	2	U	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	173	3	C	0.105
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	174	4	G	0.907
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	175	5	U	0.038
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	176	6	C	0.011
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	177	7	U	0.215
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	178	8	A	0.028
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	179	9	U	0.019
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	180	10	C	0.022
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	181	11	U	0.081
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	182	12	U	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	183	13	C	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	184	14	U	0.12
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	185	15	G	0.236
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	186	16	C	0.583
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	187	17	A	0.756
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	188	18	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	189	19	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	190	20	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	191	21	U	0.006
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	192	22	G	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	193	23	C	0.036
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	194	24	U	0.447
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	195	25	U	0.485
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	196	26	A	0.018
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	197	27	C	0.005
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	198	28	G	0.001
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	199	29	G	0.016
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	206	34	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	207	35	C	0.016
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	208	36	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	209	37	U	0.007
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	210	38	G	1.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	211	39	U	0.131
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	212	40	U	0.118
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	213	41	G	0.011
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	214	42	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	215	43	A	0.006
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	216	44	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	217	45	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	218	46	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	219	47	G	0.064
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	220	48	A	0.36
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	221	49	U	0.318
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	222	50	C	0.554
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	223	51	A	0.727
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	224	52	U	0.132
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	225	53	C	0.023
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	226	54	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	227	55	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	228	56	C	0.021
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	229	57	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	230	58	C	0.176
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	231	59	A	0.025
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	232	60	U	0.016
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	233	61	C	0.051
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	234	62	U	0.065
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	235	63	A	0.643
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	236	64	G	0.031
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	237	65	G	0.021
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	238	66	U	0.092
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	239	67	U	0.943
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	240	68	U	0.199
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	241	69	C	0.398
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	242	70	G	0.179
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	243	71	U	0.209
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	244	72	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	245	73	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	246	74	G	0.003
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	247	75	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	248	76	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	249	77	U	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	250	78	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	251	79	U	0.001
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	252	80	G	0.099
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	253	81	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	254	82	C	0.004
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	255	83	C	0.039
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	256	84	G	0.063
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	257	85	A	1.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	258	86	A	0.684
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	259	87	A	0.118
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	260	88	G	0.01
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	261	89	G	0.001
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	262	90	U	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	263	91	A	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	264	92	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	265	93	G	0.02
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	266	94	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	267	95	U	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	268	96	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	269	97	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	270	98	A	0.004
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	271	99	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	272	100	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	273	101	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13476	1	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13477	2	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13478	3	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13479	4	U	0.003
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13480	5	G	0.182
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13481	6	U	0.492
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13482	7	A	0.46
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13483	8	A	0.387
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13484	9	G	0.187
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13485	10	U	0.162
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13486	11	G	0.1
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13487	12	C	0.252
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13488	13	A	0.099
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13489	14	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13490	15	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13491	16	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13492	17	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13493	18	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13494	19	U	0.102
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13495	20	C	0.167
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13496	21	U	0.482
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13497	22	U	0.731
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13498	23	A	0.376
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13499	24	C	0.479
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13500	25	A	0.119
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13501	26	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13502	27	C	0.454
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13503	28	G	0.571
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13504	29	U	0.611
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13505	30	G	0.011
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13506	31	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13507	32	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13508	33	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13509	34	C	0.025
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13510	35	A	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13511	36	C	0.069
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13512	37	A	0.014
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13514	38	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13515	39	C	0.114
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13519	43	A	0.308
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13523	47	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13524	48	U	0.013
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13525	49	G	0.092
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13526	50	A	0.218
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13527	51	U	0.027
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13528	52	G	0.008
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13529	53	U	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13530	54	C	0.002
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13531	55	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13532	56	U	0.225
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13533	57	A	0.638
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13534	58	U	0.793
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13535	59	A	0.307
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13536	60	C	0.346
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13537	61	A	0.154
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13538	62	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13539	63	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13540	64	G	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13541	65	C	0.0
+sars2_invivo	icSHAPE	in cells	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13542	66	U	0.664
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	171	1	C	0.263
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	172	2	U	0.037
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	173	3	C	0.122
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	174	4	G	0.429
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	175	5	U	0.136
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	176	6	C	0.029
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	177	7	U	0.133
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	178	8	A	0.097
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	179	9	U	0.048
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	180	10	C	0.035
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	181	11	U	0.109
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	182	12	U	0.206
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	183	13	C	0.38
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	184	14	U	0.229
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	185	15	G	0.313
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	186	16	C	0.399
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	187	17	A	0.098
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	188	18	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	189	19	G	0.032
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	190	20	C	0.002
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	191	21	U	0.183
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	192	22	G	0.608
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	193	23	C	0.085
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	194	24	U	0.202
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	195	25	U	0.207
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	196	26	A	0.072
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	197	27	C	0.168
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	198	28	G	1.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	199	29	G	0.29
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	206	34	C	0.093
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	207	35	C	1.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	208	36	G	0.28
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	209	37	U	0.128
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	210	38	G	0.235
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	211	39	U	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	212	40	U	0.004
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	213	41	G	0.01
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	214	42	C	0.011
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	215	43	A	0.019
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	216	44	G	0.02
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	217	45	C	0.411
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	218	46	C	0.072
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	219	47	G	1.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	220	48	A	0.928
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	221	49	U	0.324
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	222	50	C	0.239
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	223	51	A	0.213
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	224	52	U	0.043
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	225	53	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	226	54	A	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	227	55	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	228	56	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	229	57	A	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	230	58	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	231	59	A	0.007
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	232	60	U	0.006
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	233	61	C	0.009
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	234	62	U	0.058
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	235	63	A	0.291
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	236	64	G	0.03
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	237	65	G	0.035
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	238	66	U	0.137
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	239	67	U	0.817
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	240	68	U	0.414
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	241	69	C	0.704
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	242	70	G	0.518
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	243	71	U	0.718
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	244	72	C	0.003
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	245	73	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	246	74	G	0.012
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	247	75	G	0.009
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	248	76	G	0.04
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	249	77	U	0.009
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	250	78	G	0.006
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	251	79	U	0.009
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	252	80	G	0.148
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	253	81	A	0.02
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	254	82	C	0.038
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	255	83	C	0.069
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	256	84	G	0.098
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	257	85	A	0.702
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	258	86	A	0.367
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	259	87	A	0.182
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	260	88	G	0.012
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	261	89	G	0.014
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	262	90	U	0.012
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	263	91	A	0.004
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	264	92	A	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	265	93	G	0.074
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	266	94	A	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	267	95	U	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	268	96	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	269	97	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	270	98	A	0.007
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	271	99	G	0.016
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	272	100	A	0.007
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	9E9Q_A	SARS-CoV-2	273	101	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13476	1	C	0.014
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13477	2	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13478	3	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13479	4	U	0.005
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13480	5	G	0.186
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13481	6	U	0.25
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13482	7	A	0.093
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13483	8	A	0.013
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13484	9	G	0.024
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13485	10	U	0.042
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13486	11	G	0.096
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13487	12	C	0.197
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13488	13	A	0.134
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13489	14	G	0.007
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13490	15	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13491	16	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13492	17	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13493	18	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13494	19	U	0.234
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13495	20	C	0.172
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13496	21	U	0.663
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13497	22	U	0.673
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13498	23	A	0.54
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13499	24	C	0.36
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13500	25	A	0.12
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13501	26	C	0.012
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13502	27	C	0.117
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13503	28	G	0.091
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13504	29	U	0.248
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13505	30	G	0.034
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13506	31	C	0.004
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13507	32	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13508	33	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13509	34	C	0.01
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13510	35	A	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13511	36	C	0.055
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13512	37	A	0.036
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13514	38	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13515	39	C	0.084
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13519	43	A	0.959
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13523	47	C	0.033
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13524	48	U	0.178
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13525	49	G	0.427
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13526	50	A	0.998
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13527	51	U	0.149
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13528	52	G	0.037
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13529	53	U	0.008
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13530	54	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13531	55	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13532	56	U	0.066
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13533	57	A	0.079
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13534	58	U	0.347
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13535	59	A	0.025
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13536	60	C	0.159
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13537	61	A	0.131
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13538	62	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13539	63	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13540	64	G	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13541	65	C	0.0
+sars2_invitro	icSHAPE	refolded	Sun et al. 2021, Cell (GSE153984)	7MKY_A	SARS-CoV-2	13542	66	U	0.063
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10384	3	G	0.226
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10385	4	U	0.109
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10386	5	C	0.187
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10387	6	A	0.026
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10388	7	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10389	8	G	0.074
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10390	9	C	0.13
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10391	10	C	0.281
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10393	12	G	0.016
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10394	13	C	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10396	17	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10397	18	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10398	19	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10399	20	C	0.716
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10401	21	G	0.426
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10402	22	C	0.508
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10403	23	C	0.485
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10404	24	A	0.415
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10405	25	C	0.335
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10406	26	A	0.233
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10407	27	G	0.248
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10408	28	U	0.457
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10409	29	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10410	30	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10411	31	G	0.138
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10412	32	G	0.017
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10413	33	G	0.163
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10414	34	G	0.074
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10415	35	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10416	36	A	0.516
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10417	37	A	0.633
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10418	38	G	0.361
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10419	39	C	0.5
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10420	40	U	0.266
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10421	41	G	0.258
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10422	42	U	0.447
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10423	43	G	0.03
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10424	44	C	0.067
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10425	45	A	0.098
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10426	46	G	0.077
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10427	47	C	0.272
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10428	48	C	0.205
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10429	49	U	0.729
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10430	50	G	0.398
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10431	51	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10432	52	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10433	53	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10434	54	C	0.065
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10436	56	C	0.144
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10438	58	C	0.332
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10439	59	C	0.124
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10440	60	C	0.169
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10441	61	A	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10443	63	G	0.18
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10444	64	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10446	65	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10447	66	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10448	67	G	0.591
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10450	68	U	0.092
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10451	69	G	0.142
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10452	70	G	0.046
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10453	71	G	0.323
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	8	39	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	9	40	A	0.367
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	10	41	U	0.584
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	11	42	C	0.17
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	12	43	U	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	13	44	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	14	45	U	0.138
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	15	46	G	0.473
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	16	47	U	0.642
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	17	48	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	18	49	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	19	50	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	20	51	U	0.241
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	21	52	C	0.026
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	22	53	A	0.076
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	23	54	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	24	55	A	0.065
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	25	56	C	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	26	57	U	0.743
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	27	58	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	28	59	C	0.113
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	29	60	G	0.212
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	30	61	A	0.333
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	31	62	C	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	32	63	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	33	64	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	34	65	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	35	66	U	0.587
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	36	67	C	0.131
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	37	68	G	0.243
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	38	69	A	0.491
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	39	70	G	0.089
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	40	71	U	0.095
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	41	72	U	0.117
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	42	73	U	0.051
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	43	74	G	0.148
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	44	75	A	0.671
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	45	76	A	0.248
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	46	77	G	0.005
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	47	78	C	0.153
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	48	79	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	49	80	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	50	81	A	0.781
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	51	82	A	0.742
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	52	83	G	0.009
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	53	84	C	0.115
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	54	85	U	0.358
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	55	86	A	0.49
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	56	87	G	0.284
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	57	88	C	0.216
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	58	89	A	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	59	90	A	0.238
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	60	91	C	0.031
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	61	92	A	0.084
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	62	93	G	0.202
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	63	94	U	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	64	95	A	0.314
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	65	96	U	0.172
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	66	97	C	0.122
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	67	98	A	0.011
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	68	99	A	0.197
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	69	100	C	0.201
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	70	101	A	0.291
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	71	102	G	0.894
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	21	1	C	0.026
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	22	2	A	0.076
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	23	3	G	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	24	4	A	0.065
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	25	5	C	0.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	26	6	U	0.743
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	27	7	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	28	8	C	0.113
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	29	9	G	0.212
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	30	10	A	0.333
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	33	13	G	1.0
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	35	17	U	0.587
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	36	18	C	0.131
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	37	19	G	0.243
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	38	20	A	0.491
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	39	21	G	0.089
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	40	22	U	0.095
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	41	23	U	0.117
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	42	24	U	0.051
+zika_invivo	icSHAPE	in cells	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	43	25	G	0.148
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10384	3	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10385	4	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10386	5	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10387	6	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10388	7	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10389	8	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10390	9	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10391	10	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10393	12	G	0.007
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10394	13	C	0.127
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10396	17	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10397	18	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10398	19	U	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10399	20	C	0.226
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10401	21	G	0.068
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10402	22	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10403	23	C	0.125
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10404	24	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10405	25	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10406	26	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10407	27	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10408	28	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10409	29	U	0.276
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10410	30	U	0.801
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10411	31	G	0.013
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10412	32	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10413	33	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10414	34	G	0.052
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10415	35	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10416	36	A	0.054
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10417	37	A	0.158
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10418	38	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10419	39	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10420	40	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10421	41	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10422	42	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10423	43	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10424	44	C	0.037
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10425	45	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10426	46	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10427	47	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10428	48	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10429	49	U	0.02
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10430	50	G	0.171
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10431	51	U	0.551
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10432	52	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10433	53	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10434	54	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10436	56	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10438	58	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10439	59	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10440	60	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10441	61	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10443	63	G	0.092
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10444	64	A	0.674
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10446	65	A	0.582
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10447	66	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10448	67	G	0.18
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10450	68	U	0.005
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10451	69	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10452	70	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7U4A_A	MR766(+)	10453	71	G	0.149
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	8	39	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	9	40	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	10	41	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	11	42	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	12	43	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	13	44	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	14	45	U	0.054
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	15	46	G	0.471
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	16	47	U	0.587
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	17	48	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	18	49	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	19	50	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	20	51	U	0.175
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	21	52	C	0.094
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	22	53	A	0.039
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	23	54	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	24	55	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	25	56	C	0.049
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	26	57	U	0.136
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	27	58	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	28	59	C	0.096
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	29	60	G	0.558
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	30	61	A	0.586
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	31	62	C	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	32	63	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	33	64	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	34	65	U	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	35	66	U	0.769
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	36	67	C	0.125
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	37	68	G	0.343
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	38	69	A	0.319
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	39	70	G	0.069
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	40	71	U	0.006
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	41	72	U	0.068
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	42	73	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	43	74	G	0.194
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	44	75	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	45	76	A	0.13
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	46	77	G	0.005
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	47	78	C	0.226
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	48	79	G	0.211
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	49	80	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	50	81	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	51	82	A	0.632
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	52	83	G	0.059
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	53	84	C	0.173
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	54	85	U	0.404
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	55	86	A	0.168
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	56	87	G	0.356
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	57	88	C	0.344
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	58	89	A	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	59	90	A	0.049
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	60	91	C	0.005
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	61	92	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	62	93	G	0.067
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	63	94	U	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	64	95	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	65	96	U	0.008
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	66	97	C	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	67	98	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	68	99	A	0.025
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	69	100	C	0.075
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	70	101	A	0.048
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	7LYG_A	PRVABC59(+)	71	102	G	0.035
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	21	1	C	0.094
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	22	2	A	0.039
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	23	3	G	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	24	4	A	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	25	5	C	0.049
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	26	6	U	0.136
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	27	7	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	28	8	C	0.096
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	29	9	G	0.558
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	30	10	A	0.586
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	33	13	G	1.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	35	17	U	0.769
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	36	18	C	0.125
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	37	19	G	0.343
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	38	20	A	0.319
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	39	21	G	0.069
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	40	22	U	0.006
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	41	23	U	0.068
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	42	24	U	0.0
+zika_invitro	icSHAPE	refolded	Li et al. 2018, Cell Host Microbe (RASP)	8TSV_D	PRVABC59(+)	43	25	G	0.194
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	217	1	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	218	2	A	0.226
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	219	3	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	220	4	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	221	5	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	222	6	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	223	7	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	224	8	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	225	9	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	226	10	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	227	11	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	228	12	U	0.734
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	229	13	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	230	14	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	231	15	G	0.341
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	232	16	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	233	17	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	234	18	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	235	19	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	236	20	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	237	21	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	238	22	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	239	23	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	240	24	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	241	25	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	242	26	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	243	27	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	244	28	C	0.783
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	245	29	C	0.398
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	246	30	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	247	31	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	248	32	G	0.585
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	249	33	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	250	34	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	251	35	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	252	36	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	253	37	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	254	38	G	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	255	39	U	0.955
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	256	40	U	0.114
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	257	41	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	258	42	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	259	43	A	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	260	44	A	0.044
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	261	45	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	262	46	C	0.081
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	263	47	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	264	48	C	0.042
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	265	49	U	0.228
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	266	50	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	267	51	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	268	52	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	269	53	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	270	54	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	271	55	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	272	56	U	0.123
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	273	57	C	0.136
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	217	10	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	218	11	A	0.226
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	219	12	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	220	13	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	221	14	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	222	15	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	223	16	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	224	17	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	225	18	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	226	19	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	227	20	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	228	21	U	0.734
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	229	22	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	230	23	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	231	24	G	0.341
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	232	25	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	233	26	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	234	27	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	235	28	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	236	29	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	237	30	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	238	31	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	239	32	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	240	33	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	241	34	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	242	35	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	243	36	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	244	37	C	0.783
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	245	38	C	0.398
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	246	39	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	247	40	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	248	41	G	0.585
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	249	42	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	250	43	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	251	44	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	252	45	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	253	46	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	254	47	G	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	255	48	U	0.955
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	256	49	U	0.114
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	257	50	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	258	51	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	259	52	A	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	260	53	A	0.044
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	261	54	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	262	55	C	0.081
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	263	56	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	264	57	C	0.042
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	265	58	U	0.228
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	266	59	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	267	60	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	268	61	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	269	62	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	270	63	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	271	64	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	272	65	U	0.123
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	273	66	C	0.136
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	219	3	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	220	4	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	221	5	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	222	6	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	223	7	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	224	8	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	225	9	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	226	10	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	227	11	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	228	12	U	0.734
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	229	13	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	230	14	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	231	15	G	0.341
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	232	16	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	233	17	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	234	18	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	235	19	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	236	20	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	237	21	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	238	22	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	239	23	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	240	24	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	241	25	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	242	26	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	243	27	U	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	244	28	C	0.783
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	245	29	C	0.398
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	246	30	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	247	31	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	248	32	G	0.585
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	249	33	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	250	34	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	251	35	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	252	36	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	253	37	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	254	38	G	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	255	39	U	0.955
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	256	40	U	0.114
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	257	41	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	258	42	A	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	259	43	A	1.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	260	44	A	0.044
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	261	45	U	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	262	46	C	0.081
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	263	47	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	264	48	C	0.042
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	265	49	U	0.228
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	266	50	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	267	51	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	268	52	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	269	53	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	270	54	C	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	271	55	G	0.0
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	272	56	U	0.123
+k562_invivo	icSHAPE	in cells	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	273	57	C	0.136
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	217	1	G	0.005
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	218	2	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	219	3	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	220	4	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	221	5	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	222	6	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	223	7	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	224	8	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	225	9	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	226	10	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	227	11	G	0.083
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	228	12	U	0.371
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	229	13	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	230	14	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	231	15	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	232	16	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	233	17	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	234	18	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	235	19	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	236	20	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	237	21	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	238	22	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	239	23	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	240	24	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	241	25	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	242	26	U	0.575
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	243	27	U	0.401
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	244	28	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	245	29	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	246	30	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	247	31	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	248	32	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	249	33	A	0.089
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	250	34	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	251	35	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	252	36	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	253	37	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	254	38	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	255	39	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	256	40	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	257	41	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	258	42	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	259	43	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	260	44	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	261	45	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	262	46	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	263	47	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	264	48	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	265	49	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	266	50	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	267	51	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	268	52	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	269	53	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	270	54	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	271	55	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	272	56	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1I_B	chr11(+)	273	57	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	217	10	G	0.005
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	218	11	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	219	12	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	220	13	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	221	14	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	222	15	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	223	16	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	224	17	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	225	18	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	226	19	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	227	20	G	0.083
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	228	21	U	0.371
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	229	22	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	230	23	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	231	24	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	232	25	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	233	26	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	234	27	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	235	28	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	236	29	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	237	30	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	238	31	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	239	32	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	240	33	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	241	34	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	242	35	U	0.575
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	243	36	U	0.401
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	244	37	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	245	38	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	246	39	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	247	40	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	248	41	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	249	42	A	0.089
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	250	43	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	251	44	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	252	45	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	253	46	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	254	47	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	255	48	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	256	49	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	257	50	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	258	51	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	259	52	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	260	53	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	261	54	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	262	55	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	263	56	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	264	57	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	265	58	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	266	59	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	267	60	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	268	61	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	269	62	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	270	63	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	271	64	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	272	65	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8V1H_A	chr11(+)	273	66	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	219	3	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	220	4	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	221	5	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	222	6	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	223	7	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	224	8	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	225	9	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	226	10	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	227	11	G	0.083
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	228	12	U	0.371
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	229	13	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	230	14	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	231	15	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	232	16	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	233	17	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	234	18	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	235	19	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	236	20	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	237	21	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	238	22	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	239	23	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	240	24	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	241	25	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	242	26	U	0.575
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	243	27	U	0.401
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	244	28	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	245	29	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	246	30	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	247	31	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	248	32	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	249	33	A	0.089
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	250	34	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	251	35	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	252	36	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	253	37	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	254	38	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	255	39	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	256	40	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	257	41	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	258	42	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	259	43	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	260	44	A	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	261	45	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	262	46	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	263	47	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	264	48	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	265	49	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	266	50	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	267	51	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	268	52	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	269	53	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	270	54	C	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	271	55	G	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	272	56	U	0.0
+k562_invitro	icSHAPE	refolded	Chan et al. 2021, NAR (RASP)	8K2Z_A	chr11(+)	273	57	C	0.0
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9076	1	G	-0.0631
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9077	2	G	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9078	3	U	-0.2721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9079	4	C	0.3167
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9080	5	U	0.0605
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9081	6	C	-0.0545
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9082	7	U	0.3228
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9083	8	C	0.0357
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9084	9	U	0.3414
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9085	10	G	-0.0506
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9086	11	G	-0.0002
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9087	12	U	-0.0346
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9088	13	U	-0.0028
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9089	14	A	0.1132
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9090	15	G	0.2763
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9091	16	A	0.9282
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9092	17	C	0.0275
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9093	18	C	0.0516
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9094	19	A	-0.0035
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9095	20	G	0.1018
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9096	21	A	2.2367
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9097	22	U	0.8925
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9098	23	C	4.7233
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9099	24	U	0.6503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9100	25	G	0.0396
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9101	26	A	0.0291
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9102	27	G	-0.0298
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9103	28	C	0.2393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9104	29	C	0.6721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9109	34	A	0.4626
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9110	35	G	-0.0278
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9111	36	C	-0.1038
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9112	37	U	0.0405
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9113	38	C	0.0473
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9114	39	U	0.2503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9115	40	C	0.0871
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9116	41	U	0.1022
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9117	42	G	0.4171
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9118	43	G	-0.0526
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9119	44	C	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9120	45	U	-0.1754
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9121	46	A	-0.0502
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9122	47	A	0.1075
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9123	48	C	0.0749
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9124	49	U	-0.0348
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9125	50	A	-0.0393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9126	51	G	0.0399
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9127	52	G	0.0098
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9128	53	G	0.1149
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9129	54	A	0.1985
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9130	55	A	-0.0112
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9131	56	C	0.2757
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE6_A	HIV-1(+)	9132	57	C	0.1618
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9076	1	G	-0.0631
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9077	2	G	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9078	3	U	-0.2721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9079	4	C	0.3167
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9080	5	U	0.0605
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9081	6	C	-0.0545
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9082	7	U	0.3228
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9083	8	C	0.0357
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9084	9	U	0.3414
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9085	10	G	-0.0506
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9086	11	G	-0.0002
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9087	12	U	-0.0346
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9088	13	U	-0.0028
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9089	14	A	0.1132
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9092	17	C	0.0275
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9093	18	C	0.0516
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9094	19	A	-0.0035
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9095	20	G	0.1018
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9096	21	A	2.2367
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9097	22	U	0.8925
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9098	23	C	4.7233
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9099	24	U	0.6503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9100	25	G	0.0396
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9101	26	A	0.0291
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9102	27	G	-0.0298
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9103	28	C	0.2393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9104	29	C	0.6721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9109	34	A	0.4626
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9110	35	G	-0.0278
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9111	36	C	-0.1038
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9112	37	U	0.0405
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9113	38	C	0.0473
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9114	39	U	0.2503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9115	40	C	0.0871
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9116	41	U	0.1022
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9117	42	G	0.4171
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9118	43	G	-0.0526
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9119	44	C	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9120	45	U	-0.1754
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9121	46	A	-0.0502
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9122	47	A	0.1075
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9123	48	C	0.0749
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9124	49	U	-0.0348
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9125	50	A	-0.0393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9126	51	G	0.0399
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9127	52	G	0.0098
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9128	53	G	0.1149
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9129	54	A	0.1985
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9130	55	A	-0.0112
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9131	56	C	0.2757
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE7_A	HIV-1(+)	9132	57	C	0.1618
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9076	1	G	-0.0631
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9077	2	G	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9078	3	U	-0.2721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9079	4	C	0.3167
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9080	5	U	0.0605
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9081	6	C	-0.0545
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9082	7	U	0.3228
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9083	8	C	0.0357
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9084	9	U	0.3414
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9085	10	G	-0.0506
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9086	11	G	-0.0002
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9087	12	U	-0.0346
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9088	13	U	-0.0028
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9089	14	A	0.1132
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9092	17	C	0.0275
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9093	18	C	0.0516
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9094	19	A	-0.0035
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9095	20	G	0.1018
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9096	21	A	2.2367
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9097	22	U	0.8925
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9098	23	C	4.7233
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9099	24	U	0.6503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9100	25	G	0.0396
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9101	26	A	0.0291
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9102	27	G	-0.0298
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9103	28	C	0.2393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9104	29	C	0.6721
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9109	34	A	0.4626
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9110	35	G	-0.0278
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9111	36	C	-0.1038
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9112	37	U	0.0405
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9113	38	C	0.0473
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9114	39	U	0.2503
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9115	40	C	0.0871
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9116	41	U	0.1022
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9117	42	G	0.4171
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9118	43	G	-0.0526
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9119	44	C	0.1629
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9120	45	U	-0.1754
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9121	46	A	-0.0502
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9122	47	A	0.1075
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9123	48	C	0.0749
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9124	49	U	-0.0348
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9125	50	A	-0.0393
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9126	51	G	0.0399
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9127	52	G	0.0098
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9128	53	G	0.1149
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9129	54	A	0.1985
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9130	55	A	-0.0112
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9131	56	C	0.2757
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	9DE8_A	HIV-1(+)	9132	57	C	0.1618
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7331	22	G	0.3815
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7332	23	A	0.7483
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7333	24	G	-0.0444
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7334	25	C	0.0842
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7335	26	A	-0.5204
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7336	27	G	-0.0662
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7337	28	C	-0.0061
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7339	29	G	0.0383
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7340	30	G	0.073
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7343	31	G	0.0724
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7344	32	C	0.0056
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7345	33	A	0.041
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7346	34	C	-0.3766
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7347	35	U	0.5392
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7348	36	A	0.6307
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7349	37	U	0.8255
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7350	38	G	0.6435
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7351	39	G	0.3725
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7352	40	G	0.4879
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7353	41	C	0.427
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7355	42	G	-0.0792
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7356	43	C	-0.0015
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7357	44	A	-0.0149
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7359	47	G	0.2237
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7360	48	U	0.0129
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7361	49	C	0.2405
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7362	50	A	0.7233
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7363	51	A	1.681
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7364	52	U	0.8457
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7365	54	G	0.2803
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7366	55	A	-0.0065
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7367	56	C	-0.0032
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7368	57	G	-0.0785
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7369	58	C	0.0968
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7370	59	U	0.2832
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7371	60	G	0.4312
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7372	61	A	0.5491
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7373	62	C	0.215
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7374	63	G	0.1472
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7375	64	G	1.0004
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7376	65	U	0.9799
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7377	66	A	0.7173
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7378	67	C	0.1338
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7379	68	A	0.5474
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7380	69	G	-0.0146
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7381	70	G	0.5061
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7382	71	C	0.1835
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7383	72	C	-0.0205
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7384	73	A	-0.0622
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7385	74	G	0.1858
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7386	75	A	0.1085
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7387	76	C	0.0806
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7388	77	A	0.229
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7389	78	A	0.6564
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7390	79	U	0.1118
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7391	80	U	1.0913
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7392	81	A	0.7762
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7393	82	U	-0.1258
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7394	83	U	0.3821
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7395	84	G	-0.0186
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7396	85	U	-0.0554
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7397	86	C	0.0963
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7398	87	U	0.179
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7399	88	G	0.8706
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7401	90	U	0.527
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7402	91	A	0.7698
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7403	92	U	0.0357
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7404	93	A	0.226
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7405	94	G	0.112
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7406	95	U	0.0548
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7407	96	G	0.1252
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	Siegfried et al. 2014, Nat Methods (RASP)	8UO6_B	HIV-1(+)	7408	97	C	0.3625
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943407	2	C	-0.02
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943408	3	G	0.07
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943410	5	G	0.12
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943411	6	A	1.49
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943413	8	U	1.06
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943414	9	G	0.18
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943415	10	G	0.26
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943416	11	C	0.21
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943417	12	G	0.13
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943418	13	A	-0.03
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943419	14	A	0.32
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943420	15	A	1.05
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943421	16	U	0.68
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943422	17	U	0.37
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943423	18	G	1.48
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943424	19	G	0.27
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943425	20	U	0.98
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943426	21	A	1.35
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943427	22	G	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943428	23	A	0.34
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943429	24	C	0.22
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943430	25	G	-0.19
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943431	26	C	-0.03
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943432	27	A	0.31
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943433	28	C	0.06
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943451	46	G	0.09
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943452	47	C	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943453	48	C	-0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943454	49	G	0.64
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943455	50	C	0.82
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943456	51	A	0.63
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943457	52	A	0.44
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943458	53	G	0.79
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943459	54	G	0.17
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943460	55	U	1.3
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943462	57	U	0.29
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943463	58	G	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943464	59	C	0.09
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943465	60	G	0.27
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943466	61	A	0.55
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943467	62	G	0.3
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943468	63	U	0.5
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943469	64	U	0.5
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943470	65	C	0.69
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943471	66	A	0.95
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943472	67	A	0.29
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780291	1	G	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780292	2	G	-0.16
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780293	3	G	0.17
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780294	4	U	-0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780295	5	G	0.11
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780296	6	A	0.54
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780297	7	U	0.1
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780298	8	U	-0.53
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780299	9	A	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780300	10	G	0.03
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780301	11	C	0.11
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780302	12	U	0.05
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780303	13	C	-1.0
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780304	14	A	-0.15
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780305	15	G	0.42
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780306	16	C	0.78
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780307	17	U	0.7
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780308	18	G	0.16
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780309	19	G	0.42
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780310	20	G	0.35
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780311	21	A	0.15
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780312	22	G	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780313	23	A	-0.06
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780314	24	G	-0.17
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780315	25	C	-0.1
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780316	26	A	0.38
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780317	27	C	0.1
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780318	28	C	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780319	29	U	0.07
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780320	30	C	0.15
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780321	31	C	0.01
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780322	32	C	0.32
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780323	33	U	0.18
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780324	34	U	0.37
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780325	35	A	0.54
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780326	36	C	0.16
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780327	37	A	-0.09
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780328	38	A	0.5
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780329	39	G	0.15
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780330	40	G	0.1
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780331	41	A	-0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780332	42	G	0.11
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780333	43	G	0.2
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780334	44	G	0.36
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780335	45	G	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780336	46	G	-0.02
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780337	47	U	0.24
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780338	48	C	0.28
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780339	49	G	0.01
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780340	50	G	0.32
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780341	51	C	0.24
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780342	52	G	0.03
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780343	53	G	0.19
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780344	54	U	0.12
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780345	55	U	0.29
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780346	56	C	0.12
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780347	57	G	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780348	58	A	0.28
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780349	59	U	0.07
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780350	60	C	-0.02
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780351	61	C	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780352	62	C	-0.07
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780353	63	G	0.02
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780354	64	U	-0.06
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780355	65	C	0.15
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780356	66	A	0.23
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780357	67	U	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780358	68	C	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780359	69	A	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780360	70	C	0.44
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780361	71	C	0.13
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780362	72	C	0.08
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780363	73	A	0.45
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780364	74	C	0.12
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780365	75	C	0.04
+ecoli_incell	SHAPE-MaP	in cells	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780366	76	A	0.13
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943407	2	C	0.28
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943408	3	G	0.06
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943410	5	G	-0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943411	6	A	0.42
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943413	8	U	0.37
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943414	9	G	0.24
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943415	10	G	0.03
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943416	11	C	0.37
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943417	12	G	-0.26
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943418	13	A	0.17
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943419	14	A	-0.08
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943420	15	A	0.42
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943421	16	U	0.52
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943422	17	U	0.28
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943423	18	G	1.3
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943424	19	G	0.35
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943425	20	U	0.38
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943426	21	A	0.28
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943427	22	G	0.24
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943428	23	A	0.36
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943429	24	C	-0.02
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943430	25	G	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943431	26	C	0.04
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943432	27	A	0.34
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943433	28	C	-0.06
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943451	46	G	0.06
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943452	47	C	0.15
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943453	48	C	0.01
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943454	49	G	0.42
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943455	50	C	0.35
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943456	51	A	0.36
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943457	52	A	0.17
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943458	53	G	-0.14
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943459	54	G	0.04
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943460	55	U	0.14
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943462	57	U	-0.02
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943463	58	G	-0.03
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943464	59	C	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943465	60	G	0.15
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943466	61	A	0.27
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943467	62	G	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943468	63	U	0.24
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943469	64	U	0.44
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943470	65	C	0.04
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943471	66	A	0.22
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	9J4N_A	U00096.2(-)	3943472	67	A	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780291	1	G	0.25
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780292	2	G	0.33
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780293	3	G	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780294	4	U	-0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780295	5	G	0.04
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780296	6	A	0.25
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780297	7	U	0.04
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780298	8	U	0.35
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780299	9	A	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780300	10	G	0.13
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780301	11	C	0.13
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780302	12	U	1.08
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780303	13	C	1.02
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780304	14	A	0.18
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780305	15	G	0.23
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780306	16	C	0.41
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780307	17	U	-0.14
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780308	18	G	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780309	19	G	1.66
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780310	20	G	0.53
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780311	21	A	0.2
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780312	22	G	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780313	23	A	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780314	24	G	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780315	25	C	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780316	26	A	0.45
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780317	27	C	0.2
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780318	28	C	-0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780319	29	U	0.65
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780320	30	C	0.39
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780321	31	C	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780322	32	C	0.49
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780323	33	U	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780324	34	U	-0.24
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780325	35	A	0.69
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780326	36	C	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780327	37	A	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780328	38	A	0.75
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780329	39	G	0.08
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780330	40	G	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780331	41	A	0.33
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780332	42	G	0.33
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780333	43	G	0.1
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780334	44	G	1.87
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780335	45	G	-0.18
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780336	46	G	-0.28
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780337	47	U	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780338	48	C	0.1
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780339	49	G	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780340	50	G	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780341	51	C	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780342	52	G	0.02
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780343	53	G	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780344	54	U	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780345	55	U	-0.02
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780346	56	C	0.14
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780347	57	G	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780348	58	A	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780349	59	U	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780350	60	C	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780351	61	C	0.05
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780352	62	C	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780353	63	G	0.36
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780354	64	U	0.09
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780355	65	C	0.01
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780356	66	A	0.13
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780357	67	U	0.4
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780358	68	C	0.0
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780359	69	A	0.19
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780360	70	C	0.59
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780361	71	C	0.28
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780362	72	C	-0.16
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780363	73	A	-0.13
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780364	74	C	-0.11
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780365	75	C	-0.07
+ecoli_cellfree	SHAPE-MaP	cell-free	Mustoe et al. 2018, Cell (RASP)	7EQJ_A	U00096.2(+)	780366	76	A	-0.0

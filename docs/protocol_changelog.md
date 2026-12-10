@@ -160,3 +160,29 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   `results/similarity_by_model.tsv` and each model's `scores.tsv`. MMseqs2 is still used for
   the sequence clusters (stage 6). The similarity groups, every prediction and every result use
   `max_tm`, which is unchanged.
+
+## 2026-12-09: probing-data check added (no protocol change)
+
+- **Change:** a supplementary check compares each structure with chemical probing data:
+  - icSHAPE: SARS-CoV-2, Zika, human K562;
+  - SHAPE-MaP: HIV-1, E. coli.
+
+  It covers 14 targets with probed sequences (`evaluation/icshape.py`,
+  `supplementary/icshape/`). The score is the AUC with which reactivity separates the
+  nucleotides a structure leaves unpaired from those it pairs. The native structure is the
+  control.
+- **Reason:** an independent, non-crystallographic test of the predicted secondary structure.
+- **Unchanged:** targets, cutoffs and every score in the model reports.
+
+## 2026-12-10: modified residues counted as their parent base in base pairs (no protocol change)
+
+- **Change:** `evaluation/base_pairs.py` decides whether a pair is canonical from the SEQRES letters.
+  It used the residue name before, so a G named `GTP` or `GDP` (5' phosphates) or a modified C
+  (`CCC`, `CBV`) never formed a canonical pair.
+- **Effect on INF:** 26 native structures have such a pair, most of them at the end of a helix. The
+  reported median INF values change by at most 0.03, and no conclusion changes.
+- **Effect on the probing check:** larger. HIV TAR structures 9DE6 and 9DE7 do form their terminal
+  G1-C57 pair, so the models do not fit the data better than these two crystals.
+- **Also:** the probing check now draws one figure per target, and reports the AUC with every base
+  pair counted as a robustness check.
+- **Unchanged:** predictions, TM-scores, RMSD, similarity groups.
