@@ -19,3 +19,15 @@ def test_is_canonical_uses_the_seqres_letter():
 def test_seqres_covers_every_target():
     s = bp.seqres()
     assert len(s) == 168 and s["9DE6_A"].startswith("GG")
+
+
+def test_resolved_skips_missing_bases():
+    # 9DE8: residue 57 is absent, 1 and 4 have no base.
+    assert set(range(1, 58)) - bp.resolved(bp.RESULTS / "natives" / "9DE8_A.pdb.gz") == {1, 4, 57}
+
+
+def test_pairs_on_unresolved_residues_are_ignored(monkeypatch):
+    nat, pred = {(2, 9, "cWW", True)}, {(2, 9, "cWW", True), (1, 10, "cWW", True)}
+    monkeypatch.setattr(bp, "base_pairs", lambda path, seq: nat if "natives" in str(path) else pred)
+    monkeypatch.setattr(bp, "resolved", lambda path: set(range(2, 10)))
+    assert bp.target_row("af3", "9DE8_A", "")["inf_all"] == 1.0

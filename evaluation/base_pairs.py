@@ -9,7 +9,8 @@ and matched by residue number (prediction and native share the SEQRES numbering)
 - inf_wc: canonical pairs only (cWW A-U, G-C, G-U), with the letters taken from SEQRES, so a
   modified or 5'-phosphorylated residue (GTP, GDP, CCC, 5MC, ...) counts as its parent base;
 - inf_nwc: the other (non-canonical) pairs.
-INF is empty when neither structure has a pair of that kind, and 0 when only one has.
+Predicted pairs are ignored when the native does not resolve both bases: nothing says whether they
+exist. INF is empty when neither structure has a pair of that kind, and 0 when only one has.
 
 Writes results/<model>/base_pairs.tsv and prints INF by similarity group (scores.tsv).
 """
@@ -41,6 +42,14 @@ def is_canonical(i: int, j: int, lw: str, seq: str) -> bool:
     return lw == "cWW" and seq[i - 1] + seq[j - 1] in CANONICAL
 
 
+def resolved(path) -> set[int]:
+    """Residue numbers whose base is modelled (a disordered residue may be absent or lack its base).
+    These four ring carbons exist in every base of the targets, deaza and pseudouridine included,
+    except one synthetic base that RNApolis cannot pair either (A1J in 9RB4)."""
+    return {r.seqid.num for r in gemmi.read_structure(str(path))[0][0]
+            if {"C2", "C4", "C5", "C6"} <= {a.name for a in r}}
+
+
 def base_pairs(path, seq: str) -> set[tuple[int, int, str, bool]]:
     """(residue i, residue j, Leontis-Westhof class, canonical) for every base pair, i < j.
     seq is the target's SEQRES sequence, whose numbering natives and predictions share.
@@ -66,8 +75,9 @@ def inf(native: set, pred: set) -> float | None:
 
 
 def target_row(model: str, tid: str, seq: str) -> dict:
-    nat = base_pairs(RESULTS / "natives" / f"{tid}.pdb.gz", seq)
-    pred = base_pairs(prediction_path(model, tid), seq)
+    native = RESULTS / "natives" / f"{tid}.pdb.gz"
+    nat, ok = base_pairs(native, seq), resolved(native)
+    pred = {p for p in base_pairs(prediction_path(model, tid), seq) if p[0] in ok and p[1] in ok}
     wc = lambda s: {p for p in s if p[3]}            # noqa: E731
     nwc = lambda s: {p for p in s if not p[3]}       # noqa: E731
     return {"target_id": tid, "n_native_bp": len(nat), "n_pred_bp": len(pred),

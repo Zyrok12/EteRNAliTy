@@ -16,9 +16,9 @@
 - **New folds:** the 42 novel targets give a clear picture: AF3 almost never folds an RNA that
   resembles nothing it was trained on (median TM 0.26).
 - **Base pairs:** AF3 gets most of the secondary structure right even when the 3D fold
-  is wrong (median INF 0.83 for canonical pairs on wrong folds, 0.96 on right ones).
+  is wrong (median INF 0.85 for canonical pairs on wrong folds, 0.97 on right ones).
   The non-canonical pairs that hold the fold together are mostly missed (median INF
-  0.22; 0.00 for novel targets, 0.34 for seen ones).
+  0.23; 0.00 for novel targets, 0.36 for seen ones).
 - **Nearest earlier structure:** AF3's prediction is closer to the native than the most similar
   earlier structure for only **15 of 150** targets.
 - **Confidence:** pTM tracks accuracy (ρ = 0.80), and no target with pTM ≥ 0.5 has the wrong
@@ -40,7 +40,7 @@ trained on (Option A, `docs/protocol_changelog.md`). For AF3 that is the 118 MVP
 | **`max_tm`** | How similar the target is to anything AF3 could have trained on: the best TM-score between the target and every RNA chain released before 2021-09-30 | US-align against one chain per 90% sequence cluster of those chains (2,146 structures), `python -m rnadata model-similarity` |
 | **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides that are identical in its best significant alignment to an RNA released before 2021-09-30 (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
 | **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
-| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class (`evaluation/base_pairs.py`) |
+| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class; predicted pairs on residues the native does not resolve are ignored (`evaluation/base_pairs.py`) |
 
 `max_tm` is also a baseline: it is the score a predictor would get by copying the closest
 earlier structure, if it knew which one to pick (section 3).
@@ -54,7 +54,7 @@ earlier structure, if it knew which one to pick (section 3).
 | Median TM-score | 0.38 |
 | Right fold (TM ≥ 0.45) | 52 of 150 (35%) |
 | Closer to the native than the nearest earlier structure | 15 of 150 |
-| Base pairs, median INF | 0.88 canonical · 0.22 non-canonical · 0.68 all |
+| Base pairs, median INF | 0.89 canonical · 0.23 non-canonical · 0.70 all |
 | Spearman ρ, `max_tm` vs TM | 0.62 (p < 0.001) |
 | Spearman ρ, `max_seqid` vs TM | 0.45 (p < 0.001) |
 | Spearman ρ, length vs TM | 0.15 (p = 0.07) |
@@ -171,16 +171,16 @@ non-canonical pairs mostly hold the 3D fold together.
 
 | Group | Targets | INF, all pairs | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
-| novel | 42 | 0.54 | 0.78 | 0.00 |
+| novel | 42 | 0.55 | 0.81 | 0.00 |
 | related | 66 | 0.70 | 0.90 | 0.25 |
-| seen | 42 | 0.72 | 0.91 | 0.34 |
+| seen | 42 | 0.75 | 0.94 | 0.36 |
 
-- **Secondary structure is mostly right:** median canonical INF 0.88. On the 52 right folds it
-  is 0.96; on the 98 wrong ones it is still 0.83, and 70 of those 98 have canonical
+- **Secondary structure is mostly right:** median canonical INF 0.89. On the 52 right folds it
+  is 0.97; on the 98 wrong ones it is still 0.85, and 72 of those 98 have canonical
   INF ≥ 0.7. A wrong fold usually has the right helices, arranged wrongly in space.
-- **Non-canonical pairs are where it fails:** median INF 0.22, 0.47 on right folds and
+- **Non-canonical pairs are where it fails:** median INF 0.23, 0.50 on right folds and
   0.10 on wrong ones. They follow the TM-score more closely than canonical pairs do (Spearman
-  ρ = 0.75, against 0.67).
+  ρ = 0.76, against 0.69).
 - **Single strands of a duplex:** 23JY, 9VSN, 8TSV and 8VFS (22–27 nt) have no base pair within the chain, since
   they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
 

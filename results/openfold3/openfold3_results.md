@@ -17,7 +17,7 @@ templates · 2026-12-04*
   pTM 0.43). A single target is a major limitation: this set cannot show how OpenFold3 handles
   RNA folds it has not seen.
 - **Base pairs:** on right folds OpenFold3 recovers the secondary structure (median INF
-  0.98 for canonical pairs); on wrong folds it loses much of it too (0.61).
+  0.98 for canonical pairs); on wrong folds it loses much of it too (0.62).
   Non-canonical pairs are mostly missed (median INF 0.15).
 - **Nearest earlier structure:** OpenFold3's prediction is closer to the native than the most
   similar earlier structure for **3 of 17** targets, which are one RNA.
@@ -39,7 +39,7 @@ RNAs it cannot have trained on (Option A, `docs/protocol_changelog.md`). That le
 | **`max_tm`** | How similar the target is to anything OpenFold3 could have trained on: the best TM-score between the target and every RNA chain released before 2025-06-30 | US-align against one chain per 90% sequence cluster of those chains, `python -m rnadata model-similarity` |
 | **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides that are identical in its best significant alignment to an RNA released before 2025-06-30 (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
 | **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
-| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class (`evaluation/base_pairs.py`) |
+| **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1: the geometric mean of the share of predicted pairs that are real and the share of real pairs that are predicted. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | Base pairs annotated with RNApolis (Leontis–Westhof classes), matched by residue number and class; predicted pairs on residues the native does not resolve are ignored (`evaluation/base_pairs.py`) |
 
 `max_tm` is also a baseline: it is the score a predictor would get by copying the closest
 earlier structure, if it knew which one to pick (section 3).
@@ -154,16 +154,16 @@ non-canonical pairs mostly hold the 3D fold together.
 |---|---|---|---|---|
 | novel | 1 | 0.00 | 0.00 | 0.00 |
 | related | 10 | 0.47 | 0.68 | 0.12 |
-| seen | 6 | 0.75 | 0.90 | 0.21 |
+| seen | 6 | 0.75 | 0.90 | 0.22 |
 
 - **Secondary structure is only partly right:** median canonical INF 0.71. On the 7 right folds
-  it is 0.98. On the 10 wrong ones it is 0.61, and only 2 of them reach 0.7 (22MT, INF 0.96, and
+  it is 0.98. On the 10 wrong ones it is 0.62, and only 2 of them reach 0.7 (22MT, INF 0.96, and
   12CJ, 0.71).
-  The five long wrong targets (201–442 nt) all sit at 0.59–0.61: OpenFold3 misses part of the
+  The five long wrong targets (201–442 nt) all sit at 0.59–0.63: OpenFold3 misses part of the
   helices as well as their arrangement.
 - **Non-canonical pairs are where it fails most:** median INF 0.15, 0.27 on right folds and
-  0.08 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.79 for canonical pairs,
-  0.74 for non-canonical ones).
+  0.09 on wrong ones. Both kinds track the TM-score (Spearman ρ = 0.80 for canonical pairs,
+  0.73 for non-canonical ones).
 - **Single strands of a duplex:** 23JY and 9VSN (22–23 nt) have no base pair within the chain, since
   they pair with a second strand. Any pair predicted for them counts as wrong, so their INF is 0.
 

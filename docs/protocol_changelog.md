@@ -186,3 +186,16 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Also:** the probing check now draws one figure per target, and reports the AUC with every base
   pair counted as a robustness check.
 - **Unchanged:** predictions, TM-scores, RMSD, similarity groups.
+
+## 2026-12-10: unresolved residues left out of the base-pair scores (no protocol change)
+
+- **Change:** 81 of the 168 natives lack at least one base (disordered residues). A predicted pair on
+  such a residue counted as wrong in INF, and the residue counted as unpaired in the probing check.
+  Both now leave it out.
+- **Effect on INF:** no target's INF over all pairs goes down. The reported medians rise by at most
+  0.03, and no conclusion changes.
+- **Effect on the probing check:** the open G1-C57 pair reported for HIV TAR 9DE8 was a base and a
+  residue missing from the crystal. The models do not score higher than any of the three TAR crystals.
+- **Also:** two targets added to the probing check, 7LYF (dengue SHAPE-MaP) and 8TJX (Zika icSHAPE),
+  for 16 in total.
+- **Unchanged:** predictions, TM-scores, RMSD, similarity groups.

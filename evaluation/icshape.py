@@ -11,9 +11,14 @@ chance). Paired = in a canonical base pair (cWW A-U, G-C, G-U, RNApolis, as in b
 auc_any_pair repeats it counting non-canonical pairs too, as a robustness check only: those
 nucleotides are often flexible enough to react.
 
+A nucleotide whose base is missing from the native is not evidence of "unpaired", so every structure
+of a target is scored on the probed nucleotides the native resolves (n_scored). Two targets have no
+native control, and their predictions are scored on every probed nucleotide: 8TSV (its native pairs
+with a second chain) and 8TJX (the probed part is not resolved).
+
 Targets are mapped onto the probed transcript or genome by local alignment; only nucleotides
 identical to it and with a reactivity value are used. The datasets below come from RASP v2
-(rasp2.zhanglab.net) and GEO. The search was not exhaustive: 7LYF and 8TJX also have partial data.
+(rasp2.zhanglab.net) and GEO. The search was not exhaustive.
 
 Output (supplementary/icshape/): reactivity.tsv, auc.tsv, figures/<PDB id>.png.
 """
@@ -46,9 +51,18 @@ DATASETS = [
     ("sars2_invitro", "icSHAPE", "refolded", "Sun et al. 2021, Cell (GSE153984)",
      ("xlsx", "SARS2-invitro"), ["9E9Q_A", "7MKY_A"]),
     ("zika_invivo", "icSHAPE", "in cells", "Li et al. 2018, Cell Host Microbe (RASP)",
-     ("rasp", "Zika/CellHost/zika_vivo.bed.gz", "Zika.fa.gz"), ["7U4A_A", "7LYG_A", "8TSV_D"]),
+     ("rasp", "Zika/CellHost/zika_vivo.bed.gz", "Zika.fa.gz"),
+     ["7U4A_A", "8TJX_A", "7LYG_A", "8TSV_D"]),
     ("zika_invitro", "icSHAPE", "refolded", "Li et al. 2018, Cell Host Microbe (RASP)",
-     ("rasp", "Zika/CellHost/zika_vitro.bed.gz", "Zika.fa.gz"), ["7U4A_A", "7LYG_A", "8TSV_D"]),
+     ("rasp", "Zika/CellHost/zika_vitro.bed.gz", "Zika.fa.gz"),
+     ["7U4A_A", "8TJX_A", "7LYG_A", "8TSV_D"]),
+    ("dengue_exvirion", "SHAPE-MaP", "ex virion", "Dethoff et al. 2018, PNAS (RASP)",
+     ("rasp", "Dengue/PNAS_Dengue_Weeks/exviron_1M7.bed.gz", "Dengue.fa.gz"), ["7LYF_A"]),
+    ("dengue_virion", "SHAPE-MaP", "in virions", "Dethoff et al. 2018, PNAS (RASP)",
+     ("rasp", "Dengue/PNAS_Dengue_Weeks/inviron_1M7.bed.gz", "Dengue.fa.gz"), ["7LYF_A"]),
+    ("dengue_refolded", "SHAPE-MaP", "refolded", "Dethoff et al. 2019, Biochemistry (RASP)",
+     ("rasp", "Dengue/SHAPE-MaP_Biochemistry_2019_Dethoff/Refolded_1M7_Reactivity.bed.gz", "Dengue.fa.gz"),
+     ["7LYF_A"]),
     ("k562_invivo", "icSHAPE", "in cells", "Chan et al. 2021, NAR (RASP)",
      ("rasp", "hg38/icSHAPE_NAR_2021_Chan/invivo.bed.gz", MASC_REGION), ["8V1I_B", "8V1H_A", "8K2Z_A"]),
     ("k562_invitro", "icSHAPE", "refolded", "Chan et al. 2021, NAR (RASP)",
@@ -61,10 +75,12 @@ DATASETS = [
      ("rasp", "ecoli/Cell_2018/cellfree_SHAPE.bed.gz", "ecoli.fa.gz"), ["9J4N_A", "7EQJ_A"]),
 ]
 RNA = {"9E9Q_A": "SARS-CoV-2 SL5", "7MKY_A": "SARS-CoV-2 frameshift element", "7U4A_A": "Zika xrRNA1",
-       "7LYG_A": "Zika stem-loop A", "8TSV_D": "Zika SLA top stem", "8V1I_B": "Human mascRNA",
+       "7LYG_A": "Zika stem-loop A", "7LYF_A": "Dengue stem-loop A",
+       "8TJX_A": "Zika xrRNA1 in a ribozyme scaffold", "8TSV_D": "Zika SLA top stem", "8V1I_B": "Human mascRNA",
        "8V1H_A": "Human pre-mascRNA", "8K2Z_A": "Human mascRNA A2G", "9DE6_A": "HIV TAR",
        "9DE7_A": "HIV TAR G16A/A17G", "9DE8_A": "HIV TAR, CaCl₂ soak", "8UO6_B": "HIV RRE stem-loop II",
        "9J4N_A": "E. coli tRNA-Leu", "7EQJ_A": "E. coli tRNA-Val"}
+NO_CONTROL = {"8TSV_D": "pairs with\na second chain", "8TJX_A": "not resolved"}
 SHORT = {"hiv_1m7": "genomic RNA"}                   # shorter axis label than the dataset's condition
 log = logging.getLogger("icshape")
 COMP = str.maketrans("ACGU", "UGCA")
@@ -241,23 +257,33 @@ def structures(targets) -> dict[str, dict[str, dict[int, str]]]:
     return out
 
 
+def scored_positions(tid: str) -> set[int] | None:
+    """Positions the native resolves; None (no restriction) for targets without a native control."""
+    from base_pairs import resolved
+    return None if tid in NO_CONTROL else resolved(RESULTS / "natives" / f"{tid}.pdb.gz")
+
+
 def score() -> pd.DataFrame:
     react = pd.read_csv(OUT / "reactivity.tsv", sep="\t")
     rows = []
     pairs = structures(react.target_id.unique())
     for (ds, tid), r in react.groupby(["dataset", "target_id"], sort=False):
+        ok, n_probed = scored_positions(tid), len(r)
+        r = r if ok is None else r[r.pos.isin(ok)]
         native = r.pos.map(pairs[tid]["native"]) == "canonical"
         for name, state in pairs[tid].items():
+            if name == "native" and ok is None:
+                continue
             st = r.pos.map(state)
             can, anyp = st == "canonical", st.notna()
             rows.append({"dataset": ds, "method": r.method.iloc[0], "condition": r.condition.iloc[0],
-                         "target_id": tid, "structure": name, "n_probed": len(r),
+                         "target_id": tid, "structure": name, "n_probed": n_probed, "n_scored": len(r),
                          "n_paired": int(can.sum()), "n_unpaired": int((~can).sum()),
                          "n_noncanonical_only": int((st == "other").sum()),
-                         "n_differ_from_native": int((can != native).sum()),
+                         "n_differ_from_native": None if ok is None else int((can != native).sum()),
                          "auc": auc(r.reactivity[~can], r.reactivity[can]),
                          "auc_any_pair": auc(r.reactivity[~anyp], r.reactivity[anyp])})
-    df = pd.DataFrame(rows).round(4)
+    df = pd.DataFrame(rows).round(4).astype({"n_differ_from_native": "Int64"})
     df.to_csv(OUT / "auc.tsv", sep="\t", index=False, lineterminator="\n")
     for col in ("auc", "auc_any_pair"):
         print(f"\n{col}\n" + df.pivot_table(index=["target_id", "dataset"], columns="structure",
@@ -275,7 +301,8 @@ def plot(react: pd.DataFrame, pairs: dict, scores: pd.DataFrame) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from base_pairs import seqres
+    from base_pairs import resolved, seqres
+    from matplotlib.lines import Line2D
     from matplotlib.patches import Patch, Rectangle
     ink, ink2, grid, bar, shade = "#0b0b0b", "#52514e", "#e6e5e0", "#7d7c75", "#fde3d3"
     fill = {"canonical": "#104281", "other": "#86b6ef", None: "white"}
@@ -283,10 +310,12 @@ def plot(react: pd.DataFrame, pairs: dict, scores: pd.DataFrame) -> None:
     seqs = seqres()
     for tid, r in react.groupby("target_id", sort=False):
         seq, states = seqs[tid], pairs[tid]
+        modelled = resolved(RESULTS / "natives" / f"{tid}.pdb.gz")
         lo, hi = r.pos.min(), r.pos.max()
-        probed = set(r.pos)
-        differ = [i for i in sorted(probed) if any((s.get(i) == "canonical") != (states["native"].get(i) == "canonical")
-                                                   for s in states.values())]
+        probed, ok = set(r.pos), scored_positions(tid)
+        used = probed if ok is None else probed & ok
+        differ = [] if ok is None else [i for i in sorted(used) if len(
+            {s.get(i) == "canonical" for s in states.values()}) > 1]
         dss = list(r.dataset.unique())
         n, k = hi - lo + 1, len(states)
         w = max(7.2, 0.125 * n + 2.2)
@@ -315,13 +344,15 @@ def plot(react: pd.DataFrame, pairs: dict, scores: pd.DataFrame) -> None:
         ax = axes[-1]
         for row, (name, s) in enumerate(states.items()):
             for i in range(lo, hi + 1):
+                if name == "native" and i not in modelled:
+                    ax.text(i, row, "×", ha="center", va="center", fontsize=8, color=ink2)
+                    continue
                 ax.add_patch(Rectangle((i - 0.41, row - 0.36), 0.82, 0.72, facecolor=fill[s.get(i)],
                                        edgecolor="#b4b3ab" if s.get(i) is None else "none", lw=0.6, zorder=2,
-                                       alpha=1 if i in probed else 0.3))
+                                       alpha=1 if i in used else 0.3))
             a = scores[(scores.target_id == tid) & (scores.structure == name)].set_index("dataset").auc
-            txt = " / ".join("–" if pd.isna(a[d]) else f"{a[d]:.2f}" for d in dss)
-            if not s:
-                txt = "no AUC: pairs with\na second chain"     # 8TSV crystallises as a duplex
+            txt = ("no AUC: " + NO_CONTROL[tid] if name == "native" and ok is None
+                   else " / ".join(f"{a[d]:.2f}" for d in dss))
             ax.text(1.01, row, txt, va="center", fontsize=8, color=ink, transform=ax.get_yaxis_transform())
         conds = [SHORT.get(d, r.condition[r.dataset == d].iloc[0]) for d in dss]
         ax.text(1.01, -0.62, "AUC" + (":\n" + " / ".join(conds) if len(dss) > 1 else ""), va="bottom",
@@ -339,8 +370,10 @@ def plot(react: pd.DataFrame, pairs: dict, scores: pd.DataFrame) -> None:
         keys = [Patch(facecolor=fill["canonical"], label="canonical pair"),
                 Patch(facecolor=fill["other"], label="non-canonical pair only"),
                 Patch(facecolor="white", edgecolor="#b4b3ab", label="unpaired")]
-        if len(probed) < n:
-            keys.append(Patch(facecolor=fill["canonical"], alpha=0.3, label="faded: no data"))
+        if len(used) < n:
+            keys.append(Patch(facecolor=fill["canonical"], alpha=0.3, label="faded: not scored"))
+        if not set(range(lo, hi + 1)) <= modelled:
+            keys.append(Line2D([], [], ls="", marker="x", ms=4, color=ink2, label="not in the native"))
         if differ:
             keys.append(Patch(facecolor=shade, label="canonical pairing differs from the native"))
         fig.legend(handles=keys, loc="lower left", bbox_to_anchor=(axes[0].get_position().x0 - 0.01, 0.0),
