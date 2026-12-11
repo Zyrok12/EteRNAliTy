@@ -117,3 +117,12 @@ target_id	model	seed	sample	ranking_score	ptm	plddt	n_predictions	source
 9LEL_A	boltz2	1	0	0.32597678899765015	0.21980534493923187	35.25	15	9LEL_A/seed_1/boltz_results_9LEL_A/predictions/9LEL_A/9LEL_A_model_0.cif
 9QTJ_A	boltz2	1	0	0.6670924425125122	0.5570873022079468	69.46	15	9QTJ_A/seed_1/boltz_results_9QTJ_A/predictions/9QTJ_A/9QTJ_A_model_0.cif
 9C6J_A	boltz2	3	0	0.72185218334198	0.5632539391517639	76.15	15	9C6J_A/seed_3/boltz_results_9C6J_A/predictions/9C6J_A/9C6J_A_model_0.cif
+8FZA_A	boltz2	2	0	0.6517383456230164	0.48020705580711365	69.46	15	8FZA_A/seed_2/boltz_results_8FZA_A/predictions/8FZA_A/8FZA_A_model_0.cif
+8HZE_B	boltz2	3	0	0.7184285521507263	0.39626947045326233	79.9	15	8HZE_B/seed_3/boltz_results_8HZE_B/predictions/8HZE_B/8HZE_B_model_0.cif
+8HZK_B	boltz2	2	0	0.7317116856575012	0.4237000048160553	80.87	15	8HZK_B/seed_2/boltz_results_8HZK_B/predictions/8HZK_B/8HZK_B_model_0.cif
+8ITS_A	boltz2	2	0	0.6055728197097778	0.3915879428386688	65.91	15	8ITS_A/seed_2/boltz_results_8ITS_A/predictions/8ITS_A/8ITS_A_model_0.cif
+7U4A_A	boltz2	2	0	0.560291051864624	0.3716449737548828	60.75	15	7U4A_A/seed_2/boltz_results_7U4A_A/predictions/7U4A_A/7U4A_A_model_0.cif
+8HZL_B	boltz2	2	0	0.5809451341629028	0.4270601272583008	61.94	15	8HZL_B/seed_2/boltz_results_8HZL_B/predictions/8HZL_B/8HZL_B_model_0.cif
+8SP9_A	boltz2	3	0	0.6598927974700928	0.4949791133403778	70.11	15	8SP9_A/seed_3/boltz_results_8SP9_A/predictions/8SP9_A/8SP9_A_model_0.cif
+8S95_A	boltz2	2	0	0.6573154926300049	0.49116429686546326	69.89	15	8S95_A/seed_2/boltz_results_8S95_A/predictions/8S95_A/8S95_A_model_0.cif
+8SA3_B	boltz2	3	0	0.6177557706832886	0.5823042988777161	62.66	15	8SA3_B/seed_3/boltz_results_8SA3_B/predictions/8SA3_B/8SA3_B_model_0.cif
