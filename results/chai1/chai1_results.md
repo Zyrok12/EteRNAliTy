@@ -19,7 +19,7 @@ no MSA, no templates · definitions in
 
 | At a glance | |
 |---|---|
-| Targets | 167 (118 MVP in 81 clusters at 90% identity, 49 extended) |
+| Targets | 167 (118 MVP + 49 extended) in 114 clusters at 90% identity |
 | Similarity groups (`max_tm` at 2021-01-12) | 50 novel · 73 related · 44 seen |
 | Median TM · right folds | 0.33 · 42 (25%) |
 | Base pairs, median INF | 0.87 canonical · 0.11 non-canonical · 0.65 all |
@@ -43,7 +43,7 @@ p = 8 × 10⁻¹²), and the trend survives every check:
 
 | Check | Result (novel → related → seen) |
 |---|---|
-| One value per 90% cluster (81 MVP clusters) | median TM 0.24 → 0.33 → 0.43; right 0 of 29, 6 of 36, 7 of 16 |
+| One value per 90% cluster (114 clusters) | median TM 0.24 → 0.36 → 0.58; right 0 of 40, 13 of 49, 15 of 25 |
 | Length and homomers in one model | `max_tm` dominates (coefficient 0.63, p = 1 × 10⁻²⁰); longer RNAs score slightly lower (p = 0.03); homomer p = 0.44 |
 | Monomers only | median TM 0.25 → 0.32 → 0.46; right 0 of 22, 14 of 44, 17 of 34 |
 | Related/seen boundary at 0.65 or 0.75 | seen still higher: 0.43 vs 0.33 (p = 3 × 10⁻⁴); 0.51 vs 0.35 (p = 7 × 10⁻⁶) |
