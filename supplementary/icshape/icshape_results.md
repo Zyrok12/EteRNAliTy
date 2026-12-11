@@ -3,20 +3,25 @@
 *Brief 1 · supplementary · 16 targets with probing data · icSHAPE and SHAPE-MaP · 2026-12-11*
 
 **Short answer:**
-- **Coverage:** the check uses **16 of the 168 targets**: 9 with icSHAPE and 7 with SHAPE-MaP.
-  AF3 is judged on 12 of the 16, Boltz-2 on 11 and Chai-1 on all 16. Protenix and OpenFold3 are
-  judged on none.
+- **Coverage:** the check uses **16 of the benchmark's targets**: 9 with icSHAPE and 7 with
+  SHAPE-MaP. AF3 is judged on 13 of the 16, Boltz-2 on 12 and Chai-1 on all 16. Protenix and
+  OpenFold3 are judged on 2 (SL5 and tRNA-Leu).
 - **The check works:** the native structures agree with the data. The reactivity separates the
   nucleotides they leave unpaired from the paired ones with an AUC of 0.59–0.98 (median 0.74).
   The one exception is the E. coli tRNA-Val in the cell-free data (0.45).
-- **AF3 and Boltz-2 mostly match the native:** on 5 of the 10 targets where AF3 can be compared
-  with the native, and 5 of Boltz-2's 9, the prediction pairs exactly the same scored nucleotides,
-  so the AUC is identical: SL5, two of the three mascRNAs, one TAR structure and tRNA-Leu.
+- **AF3 and Boltz-2 mostly match the native:** on 6 of the 11 targets where AF3 can be compared
+  with the native, and 5 of Boltz-2's 10, the prediction pairs exactly the same scored nucleotides,
+  so the AUC is identical: SL5, two of the three mascRNAs, one TAR structure, tRNA-Leu and, for
+  AF3, tRNA-Val.
+- **Protenix and OpenFold3 match it too, on their two targets:** both pair the same nucleotides
+  as the native on SL5, and OpenFold3 also on tRNA-Leu. Protenix differs there at 2 nucleotides
+  and stays within 0.02 of the native.
 - **Chai-1 differs more:** it matches the native exactly only on tRNA-Val, and differs at 1 to
   14 scored nucleotides on the other 13 targets with a native.
 - **Clear misses:**
   - AF3's Zika xrRNA1 (7U4A) pairs five nucleotides that react strongly in cells. Its AUC there
-    drops from 0.83 (native) to 0.59. Chai-1 misses the same RNA less (0.67).
+    drops from 0.83 (native) to 0.59. Chai-1 misses the same RNA less (0.67), and Boltz-2 stays
+    close to the native (0.79).
   - Chai-1 scores below the native on all three mascRNAs (0.55–0.60 against 0.67–0.74 in cells),
     because it leaves 8–10 nucleotides of the native's helices unpaired, nearly all of them
     unreactive.
@@ -81,40 +86,40 @@ because the rest is a scaffold.
 
 AUC per target and dataset:
 
-| Target | RNA | Data | Scored nt | Native | AF3 | Boltz-2 | Chai-1 |
-|---|---|---|---|---|---|---|---|
-| 9E9Q | SARS-CoV-2 SL5 | icSHAPE, in cells | 95 | 0.95 | 0.95 | 0.95 | 0.89 |
-| | | icSHAPE, refolded | 95 | 0.81 | 0.81 | 0.81 | 0.78 |
-| 7U4A | Zika xrRNA1 (mutant) | icSHAPE, in cells | 62 | 0.83 | **0.59** | – | **0.67** |
-| | | icSHAPE, refolded | 62 | 0.79 | 0.73 | – | 0.79 |
-| 8TJX | Zika xrRNA1 in a ribozyme scaffold | icSHAPE, in cells | 54 | not resolved | 0.72 | 0.80 | 0.77 |
-| | | icSHAPE, refolded | 54 | not resolved | 0.72 | 0.78 | 0.66 |
-| 8TSV | Zika SLA top stem | icSHAPE, in cells | 20 | no pairs | 1.00 | 1.00 | 0.97 |
-| | | icSHAPE, refolded | 20 | no pairs | 1.00 | 1.00 | 0.97 |
-| 8V1I | human mascRNA | icSHAPE, in cells | 56 | 0.74 | 0.75 | 0.75 | 0.60 |
-| | | icSHAPE, refolded | 56 | 0.60 | 0.65 | 0.65 | 0.56 |
-| 8V1H | human pre-mascRNA | icSHAPE, in cells | 53 | 0.67 | 0.67 | 0.67 | 0.55 |
-| | | icSHAPE, refolded | 53 | 0.59 | 0.59 | 0.59 | 0.53 |
-| 8K2Z | human mascRNA A2G | icSHAPE, in cells | 55 | 0.72 | 0.72 | 0.72 | 0.58 |
-| | | icSHAPE, refolded | 55 | 0.64 | 0.64 | 0.64 | 0.57 |
-| 9DE6 | HIV TAR | SHAPE-MaP | 50 | 0.96 | 0.96 | 0.96 | 0.93 |
-| 9DE7 | HIV TAR G16A/A17G | SHAPE-MaP | 48 | 0.96 | 0.90 | 0.90 | 0.90 |
-| 9DE8 | HIV TAR (CaCl₂ soak) | SHAPE-MaP | 48 | 0.98 | 0.94 | 0.94 | 0.94 |
-| 8UO6 | HIV RRE SLII | SHAPE-MaP | 72 | 0.72 | 0.80 | 0.79 | 0.73 |
-| 9J4N | E. coli tRNA-Leu | SHAPE-MaP, in cells | 44 | 0.77 | 0.77 | 0.77 | 0.74 |
-| | | SHAPE-MaP, cell-free | 44 | 0.81 | 0.81 | 0.81 | 0.73 |
-| 7MKY | SARS-CoV-2 frameshift element | icSHAPE, in cells | 59 | 0.66 | – | – | 0.63 |
-| | | icSHAPE, refolded | 59 | 0.72 | – | – | 0.74 |
-| 7LYG | Zika stem-loop A | icSHAPE, in cells | 64 | 0.76 | – | – | **0.84** |
-| | | icSHAPE, refolded | 64 | 0.85 | – | – | **0.93** |
-| 7LYF | dengue stem-loop A | SHAPE-MaP, ex virion | 55 | 0.82 | – | – | 0.79 |
-| | | SHAPE-MaP, in virions | 55 | 0.63 | – | – | 0.64 |
-| | | SHAPE-MaP, refolded | 55 | 0.60 | – | – | 0.64 |
-| 7EQJ | E. coli tRNA-Val | SHAPE-MaP, in cells | 76 | 0.69 | – | – | 0.69 |
-| | | SHAPE-MaP, cell-free | 76 | 0.45 | – | – | 0.45 |
+| Target | RNA | Data | Scored nt | Native | AF3 | Boltz-2 | Chai-1 | Protenix | OpenFold3 |
+|---|---|---|---|---|---|---|---|---|---|
+| 9E9Q | SARS-CoV-2 SL5 | icSHAPE, in cells | 95 | 0.95 | 0.95 | 0.95 | 0.89 | 0.95 | 0.95 |
+| | | icSHAPE, refolded | 95 | 0.81 | 0.81 | 0.81 | 0.78 | 0.81 | 0.81 |
+| 7U4A | Zika xrRNA1 (mutant) | icSHAPE, in cells | 62 | 0.83 | **0.59** | 0.79 | **0.67** | – | – |
+| | | icSHAPE, refolded | 62 | 0.79 | 0.73 | 0.79 | 0.79 | – | – |
+| 8TJX | Zika xrRNA1 in a ribozyme scaffold | icSHAPE, in cells | 54 | not resolved | 0.72 | 0.80 | 0.77 | – | – |
+| | | icSHAPE, refolded | 54 | not resolved | 0.72 | 0.78 | 0.66 | – | – |
+| 8TSV | Zika SLA top stem | icSHAPE, in cells | 20 | no pairs | 1.00 | 1.00 | 0.97 | – | – |
+| | | icSHAPE, refolded | 20 | no pairs | 1.00 | 1.00 | 0.97 | – | – |
+| 8V1I | human mascRNA | icSHAPE, in cells | 56 | 0.74 | 0.75 | 0.75 | 0.60 | – | – |
+| | | icSHAPE, refolded | 56 | 0.60 | 0.65 | 0.65 | 0.56 | – | – |
+| 8V1H | human pre-mascRNA | icSHAPE, in cells | 53 | 0.67 | 0.67 | 0.67 | 0.55 | – | – |
+| | | icSHAPE, refolded | 53 | 0.59 | 0.59 | 0.59 | 0.53 | – | – |
+| 8K2Z | human mascRNA A2G | icSHAPE, in cells | 55 | 0.72 | 0.72 | 0.72 | 0.58 | – | – |
+| | | icSHAPE, refolded | 55 | 0.64 | 0.64 | 0.64 | 0.57 | – | – |
+| 9DE6 | HIV TAR | SHAPE-MaP | 50 | 0.96 | 0.96 | 0.96 | 0.93 | – | – |
+| 9DE7 | HIV TAR G16A/A17G | SHAPE-MaP | 48 | 0.96 | 0.90 | 0.90 | 0.90 | – | – |
+| 9DE8 | HIV TAR (CaCl₂ soak) | SHAPE-MaP | 48 | 0.98 | 0.94 | 0.94 | 0.94 | – | – |
+| 8UO6 | HIV RRE SLII | SHAPE-MaP | 72 | 0.72 | 0.80 | 0.79 | 0.73 | – | – |
+| 9J4N | E. coli tRNA-Leu | SHAPE-MaP, in cells | 44 | 0.77 | 0.77 | 0.77 | 0.74 | 0.79 | 0.77 |
+| | | SHAPE-MaP, cell-free | 44 | 0.81 | 0.81 | 0.81 | 0.73 | 0.80 | 0.81 |
+| 7MKY | SARS-CoV-2 frameshift element | icSHAPE, in cells | 59 | 0.66 | – | – | 0.63 | – | – |
+| | | icSHAPE, refolded | 59 | 0.72 | – | – | 0.74 | – | – |
+| 7LYG | Zika stem-loop A | icSHAPE, in cells | 64 | 0.76 | – | – | **0.84** | – | – |
+| | | icSHAPE, refolded | 64 | 0.85 | – | – | **0.93** | – | – |
+| 7LYF | dengue stem-loop A | SHAPE-MaP, ex virion | 55 | 0.82 | – | – | 0.79 | – | – |
+| | | SHAPE-MaP, in virions | 55 | 0.63 | – | – | 0.64 | – | – |
+| | | SHAPE-MaP, refolded | 55 | 0.60 | – | – | 0.64 | – | – |
+| 7EQJ | E. coli tRNA-Val | SHAPE-MaP, in cells | 76 | 0.69 | 0.69 | – | 0.69 | – | – |
+| | | SHAPE-MaP, cell-free | 76 | 0.45 | 0.45 | – | 0.45 | – | – |
 
-"–" means the model is not judged on that target. Only Chai-1 is judged on 7MKY, 7LYG, 7LYF
-and 7EQJ.
+"–" means the model is not judged on that target. Only Chai-1 is judged on 7MKY, 7LYG and 7LYF,
+and only AF3 and Chai-1 on 7EQJ. Protenix and OpenFold3 are judged only on 9E9Q and 9J4N.
 
 ## Nucleotide by nucleotide
 
@@ -133,6 +138,9 @@ differs from the native's. A cross marks a base missing from the native.
 - It leaves G31–G34 unpaired, although they react little. In the native they form a pseudoknot.
 - In the refolded RNA the gap is small (0.73 against 0.79), because A36, A37 and A53 react little
   there.
+- **Boltz-2** differs from the native at one nucleotide: it forms three of the four pseudoknot
+  pairs and leaves G34 unpaired, which reacts little. It ties with the native refolded (0.79) and
+  is close in cells (0.79 against 0.83).
 - **Chai-1** differs at 7 nucleotides. It also leaves the pseudoknot G31–G34 unpaired and pairs
   A53 (reactivity 1.0 in cells), but leaves U29–A37 as the native does. It scores 0.67 in cells
   and ties with the native refolded (0.79).
@@ -151,8 +159,8 @@ differs from the native's. A cross marks a base missing from the native.
   from two nucleotides, G401 and G402: they react little, and AF3 leaves them unpaired.
 - Refolded, Chai-1 drops to 0.66, the lowest of the three. Among other differences, it pairs U399,
   which reacts strongly in the refolded RNA (0.80).
-- AF3's miss therefore depends on the construct. Boltz-2 is not judged on 7U4A, so this is the only
-  place to compare it with the other two on this RNA.
+- AF3's miss therefore depends on the construct. Boltz-2 forms the pseudoknot in both constructs
+  and fits the data best of the three in both.
 
 **Zika stem-loop A (7LYG): Chai-1 fits better than the crystal**
 
@@ -214,20 +222,23 @@ differs from the native's. A cross marks a base missing from the native.
 - Its 3D folds are wrong or borderline here (TM 0.32–0.48).
 
 **The other targets**
-- **SL5 (9E9Q):** AF3 and Boltz-2 pair the same nucleotides as the native. Chai-1 pairs C16,
+- **SL5 (9E9Q):** AF3, Boltz-2, Protenix and OpenFold3 pair the same nucleotides as the native.
+  Chai-1 pairs C16,
   which is reactive (0.58 in cells), and leaves C13, U14 and A54 unpaired, which react little in
   cells (0.89 against 0.95).
-- **tRNA-Leu (9J4N):** AF3 and Boltz-2 pair the same nucleotides as the native. Chai-1 leaves G12
-  and C24 unpaired, which react little; the gap is larger in the cell-free data (0.73 against
-  0.81).
+- **tRNA-Leu (9J4N):** AF3, Boltz-2 and OpenFold3 pair the same nucleotides as the native.
+  Chai-1 leaves G12 and C24 unpaired, which react little; the gap is larger in the cell-free data
+  (0.73 against 0.81). Protenix leaves G19 and C65 unpaired. C65 is reactive in cells (0.69), so
+  Protenix scores slightly above the native there (0.79 against 0.77) and level cell-free (0.80
+  against 0.81).
 - **Frameshift element (7MKY):** Chai-1 differs at 3 nucleotides and stays close to the native
   (0.63 and 0.74 against 0.66 and 0.72).
 - **Dengue stem-loop A (7LYF):** the native fits the RNA taken out of the virion well (0.82), and the
   in-virion (0.63) and refolded (0.60) data less. Chai-1 differs at 9 nucleotides and stays
   within 0.04 of the native in all three conditions.
-- **tRNA-Val (7EQJ):** Chai-1 pairs exactly the same scored nucleotides as the native.
+- **tRNA-Val (7EQJ):** AF3 and Chai-1 pair exactly the same scored nucleotides as the native.
 - **AF3 and Boltz-2:** their canonical pairing is the same at every probed nucleotide of their
-  shared targets, except 4 nucleotides of 8UO6 and 2 of 8TJX.
+  shared targets, except 4 nucleotides of 8UO6, 2 of 8TJX and 10 of 7U4A.
 - Figures: [9E9Q](figures/9E9Q.png), [8V1H](figures/8V1H.png), [8K2Z](figures/8K2Z.png),
   [9DE6](figures/9DE6.png), [9DE7](figures/9DE7.png), [9J4N](figures/9J4N.png),
   [7MKY](figures/7MKY.png), [7LYF](figures/7LYF.png) and [7EQJ](figures/7EQJ.png).
@@ -260,15 +271,17 @@ Canonical pairs stay the main definition. The other one is a robustness check:
   Boltz-2 does not (0.73), and Chai-1 stays level (0.74).
 - **Mostly holds:** on 8TJX in cells Boltz-2 stays ahead of AF3, by less (0.79 against 0.75).
   Refolded, they are level (0.75 and 0.76).
-- **Changes:** AF3 and Boltz-2 no longer tie with the native on tRNA-Leu in cells (0.63 and 0.70
-  against 0.83). They agree with it on the helices, not on the non-canonical pairs.
+- **Changes:** AF3, Boltz-2 and Protenix no longer tie with the native on tRNA-Leu in cells (0.63,
+  0.70 and 0.58 against 0.83). They agree with it on the helices, not on the non-canonical pairs.
+  OpenFold3 stays level (0.81).
+- **Changes:** Boltz-2 falls behind the native on Zika xrRNA1 in cells (0.73 against 0.85).
 
 ## Caveats
 
 1. **Few RNAs.**
    - The 16 targets are 10 distinct RNAs: the three mascRNA variants count as one, and so do the
      three TAR variants, the two Zika stem-loop A constructs and the two xrRNA1 constructs.
-   - Only one of AF3's 12 targets shows a clear miss. Chai-1's two clear misses are two distinct
+   - Only one of AF3's 13 targets shows a clear miss. Chai-1's two clear misses are two distinct
      RNAs, one of them the three mascRNA variants.
    - Read this section as case studies, not a rate.
 2. **The cell is not the crystal.**

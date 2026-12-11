@@ -2,7 +2,7 @@
 
 Models: `boltz2`, `chai1`, `protenix`, `openfold3`. Every command takes the model name, so each
 model is installed and run on its own. Run the commands on MyDocker, in a GPU session, from the
-repo folder.
+repo folder. AF3 has its own workflow: [models/af3/README.md](models/af3/README.md).
 
 ## 0. Every new terminal
 
@@ -32,7 +32,7 @@ bash models/run.sh boltz2             # then: every target the model is judged o
 - **Results:** when the run ends, the predictions are collected into `results/boltz2/`.
 - **Only judged targets:** by default a model runs only the targets it is judged on (table in
   section 4). `--all` also runs the MVP targets it may have trained on (OpenFold3, Protenix: all
-  118 instead of 17). The benchmark does not need them; they can be added later with
+  118 instead of 63). The benchmark does not need them; they can be added later with
   `bash models/run.sh <model> --all`, which skips the targets already done.
 
 ## 3. Check how it is progressing
@@ -54,11 +54,16 @@ the run).
 ## 4. When it has finished
 
 ```bash
-python -m rnadata score boltz2                 # -> results/boltz2/scores.tsv
+python -m rnadata score boltz2                 # -> results/boltz2/scores.tsv (needs section 5 first)
 python evaluation/model_analysis.py boltz2     # figures + numbers -> results/boltz2/figures/
+python evaluation/base_pairs.py boltz2         # base-pair INF -> results/boltz2/base_pairs.tsv
 python evaluation/compare_models.py            # every model so far -> results/comparison/
 git add results && git commit -m "Boltz-2 results" && git push
 ```
+
+`score` runs US-align, so it runs on MyDocker. The other three only read `results/` and can run
+on any computer with the package installed (`pip install -e .[analysis]`, or
+`PYTHONPATH=src` with the same packages).
 
 - **`scores.tsv`** has one row per target, with:
   - accuracy: TM-score, RMSD, right fold;
@@ -74,8 +79,10 @@ Which targets each model runs on (column `new_to_model` in `scores.tsv`):
 
 | Model | Targets run (default) | With `--all` |
 |---|---|---|
-| Boltz-2, Chai-1, AF3 | 118 MVP + its extended targets | same |
-| OpenFold3, Protenix | 63 MVP (released on/after 2025-06-30) + its extended targets | 118 MVP (only the 63 are judged) |
+| AF3 | 118 MVP + 47 extended = 165 | same |
+| Boltz-2 | 118 MVP + 9 extended = 127 | same |
+| Chai-1 | 118 MVP + 65 extended = 183 | same |
+| OpenFold3, Protenix | 63 MVP (released on/after 2025-06-30), no extended targets | 118 MVP (only the 63 are judged) |
 
 A model is judged on the targets released on or after its cutoff (every cutoff is a PDB release
 date). The extended targets (`results/targets_extended.tsv`, column `extended_for`) are RNAs
@@ -96,3 +103,12 @@ the structures released before each model's cutoff.
 - **Other models:** the work reuses stage 7's saved US-align results and only aligns what changed.
   The extended targets are searched in full; for the MVP targets, earlier runs are reused.
 - **Resuming:** if the session ends, re-run the same command and it carries on.
+
+## 6. Probing data (supplementary, optional)
+
+```bash
+python evaluation/icshape.py extract   # once: downloads ~60 MB (streamed), writes reactivity.tsv
+python evaluation/icshape.py score     # every model with a scores.tsv -> supplementary/icshape/
+```
+
+The report is [supplementary/icshape/icshape_results.md](supplementary/icshape/icshape_results.md).

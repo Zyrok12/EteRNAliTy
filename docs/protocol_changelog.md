@@ -231,6 +231,12 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
     `config/extended_targets.txt`. Every target already there is kept, and a model gets at most
     one target per sequence.
 - **Unchanged:** the MVP itself (118 targets deposited on or after 2023-06-01, `split.py` and the
-  spec's §4.2), the selection rules, existing predictions and TM-scores.
+  spec's §4.2), the selection rules, existing predictions and TM-scores. The `post_cutoff_<model>`
+  columns of `metadata.tsv` and `targets_mvp.tsv` (stage 3) keep the deposit rule; they are
+  informational and not used to judge models (`new_to_model` in `scores.tsv` is).
 - **Affected:** every model's `scores.tsv`, `similarity_by_model.tsv`, all reports. New
   predictions are needed for the added targets.
+- **Outcome (2026-12-11):** the reselection gave 66 extended targets (AF3 47, Boltz-2 9,
+  Chai-1 65; 16 of them new RNAs). After the new runs, the models are judged on AF3 165,
+  Boltz-2 127, Chai-1 183, Protenix 63 and OpenFold3 63 targets, all with a prediction and a
+  score. Reports and `results/comparison/final_results.md` were rewritten with these sets.

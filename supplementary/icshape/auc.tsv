@@ -3,16 +3,21 @@ sars2_invivo	icSHAPE	in cells	9E9Q_A	native	97	95	74	21	8	0	0.9508	0.9226
 sars2_invivo	icSHAPE	in cells	9E9Q_A	af3	97	95	74	21	10	0	0.9508	0.9069
 sars2_invivo	icSHAPE	in cells	9E9Q_A	boltz2	97	95	74	21	8	0	0.9508	0.9146
 sars2_invivo	icSHAPE	in cells	9E9Q_A	chai1	97	95	72	23	10	4	0.8859	0.811
+sars2_invivo	icSHAPE	in cells	9E9Q_A	protenix	97	95	74	21	15	0	0.9508	0.8876
+sars2_invivo	icSHAPE	in cells	9E9Q_A	openfold3	97	95	74	21	12	0	0.9508	0.9296
 sars2_invivo	icSHAPE	in cells	7MKY_A	native	60	59	49	10	8	0	0.6571	0.6404
 sars2_invivo	icSHAPE	in cells	7MKY_A	chai1	60	59	50	9	2	3	0.6333	0.5824
 sars2_invitro	icSHAPE	refolded	9E9Q_A	native	97	95	74	21	8	0	0.8098	0.8523
 sars2_invitro	icSHAPE	refolded	9E9Q_A	af3	97	95	74	21	10	0	0.8098	0.8122
 sars2_invitro	icSHAPE	refolded	9E9Q_A	boltz2	97	95	74	21	8	0	0.8098	0.7894
 sars2_invitro	icSHAPE	refolded	9E9Q_A	chai1	97	95	72	23	10	4	0.7811	0.7364
+sars2_invitro	icSHAPE	refolded	9E9Q_A	protenix	97	95	74	21	15	0	0.8098	0.8221
+sars2_invitro	icSHAPE	refolded	9E9Q_A	openfold3	97	95	74	21	12	0	0.8098	0.7739
 sars2_invitro	icSHAPE	refolded	7MKY_A	native	60	59	49	10	8	0	0.7194	0.9298
 sars2_invitro	icSHAPE	refolded	7MKY_A	chai1	60	59	50	9	2	3	0.74	0.6676
 zika_invivo	icSHAPE	in cells	7U4A_A	native	62	62	46	16	7	0	0.8315	0.8491
 zika_invivo	icSHAPE	in cells	7U4A_A	af3	62	62	47	15	2	11	0.5894	0.6146
+zika_invivo	icSHAPE	in cells	7U4A_A	boltz2	62	62	45	17	4	1	0.7915	0.7276
 zika_invivo	icSHAPE	in cells	7U4A_A	chai1	62	62	43	19	5	7	0.6726	0.7054
 zika_invivo	icSHAPE	in cells	8TJX_A	af3	54	54	37	17	5		0.7194	0.745
 zika_invivo	icSHAPE	in cells	8TJX_A	boltz2	54	54	39	15	7		0.7991	0.7921
@@ -24,6 +29,7 @@ zika_invivo	icSHAPE	in cells	8TSV_D	boltz2	20	20	18	2	0		1.0	1.0
 zika_invivo	icSHAPE	in cells	8TSV_D	chai1	20	20	19	1	0		0.9737	0.9737
 zika_invitro	icSHAPE	refolded	7U4A_A	native	62	62	46	16	7	0	0.7853	0.7505
 zika_invitro	icSHAPE	refolded	7U4A_A	af3	62	62	47	15	2	11	0.7305	0.763
+zika_invitro	icSHAPE	refolded	7U4A_A	boltz2	62	62	45	17	4	1	0.7869	0.7363
 zika_invitro	icSHAPE	refolded	7U4A_A	chai1	62	62	43	19	5	7	0.787	0.8348
 zika_invitro	icSHAPE	refolded	8TJX_A	af3	54	54	37	17	5		0.7178	0.7579
 zika_invitro	icSHAPE	refolded	8TJX_A	boltz2	54	54	39	15	7		0.7769	0.7514
@@ -83,11 +89,17 @@ ecoli_incell	SHAPE-MaP	in cells	9J4N_A	native	46	44	24	20	16	0	0.7698	0.825
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	af3	46	44	24	20	12	0	0.7698	0.6319
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	boltz2	46	44	24	20	16	0	0.7698	0.7
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	chai1	46	44	22	22	14	2	0.7407	0.691
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	protenix	46	44	22	22	11	2	0.7872	0.5771
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	openfold3	46	44	24	20	17	0	0.7698	0.813
 ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	native	76	76	44	32	20	0	0.6914	0.7689
+ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	af3	76	76	44	32	20	0	0.6914	0.6341
 ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	chai1	76	76	44	32	14	0	0.6914	0.7045
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	native	46	44	24	20	16	0	0.8052	0.7594
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	af3	46	44	24	20	12	0	0.8052	0.7656
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	boltz2	46	44	24	20	16	0	0.8052	0.7812
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	chai1	46	44	22	22	14	2	0.7273	0.7951
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	protenix	46	44	22	22	11	2	0.8037	0.6336
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	openfold3	46	44	24	20	17	0	0.8052	0.8293
 ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	native	76	76	44	32	20	0	0.4467	0.3581
+ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	af3	76	76	44	32	20	0	0.4467	0.3047
 ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	chai1	76	76	44	32	14	0	0.4467	0.3918

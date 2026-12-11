@@ -36,6 +36,8 @@ def annotate(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     cut = primary_cutoff(cfg)
     df["split"] = [assign_split(d, r, cut) for d, r in zip(df["deposit_date"], df["release_date"])]
     df["context"] = [assign_context(r) for r in df.to_dict("records")]
-    for model, mdate in model_cutoffs(cfg).items():   # deposition rule, per model
+    # Informational only, deposition rule (frozen with the stage 8 export). Models are judged by
+    # release date since 2026-12-11: see new_to_model in rnadata.targets / scores.tsv.
+    for model, mdate in model_cutoffs(cfg).items():
         df[f"post_cutoff_{model}"] = df["deposit_date"].fillna("") >= mdate.isoformat()
     return df

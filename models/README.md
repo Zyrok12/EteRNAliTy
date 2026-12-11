@@ -35,16 +35,17 @@ Each model runs with its newest weights, so models have different training cutof
     still a reference at that cutoff. Only the other chunks, and chains stage 7 never used, are
     aligned.
   - `--plan` prints how much is reused before anything runs.
-- **Comparing models:** the comparison across all models uses the 17 targets that are new to
-  every model. Chai-1 and AF3 can also be compared on their 150 shared targets, and OpenFold3 and Protenix
-  (same cutoff) on their 17.
+- **Comparing models:** the comparison across all models uses the 63 targets that are new to
+  every model. AF3, Boltz-2 and Chai-1 are also compared on the 118 MVP targets, and every pair of
+  models on all the targets they share (`results/comparison/pairwise.tsv`).
 
 ## Running a model
 
 See [HOW_TO_RUN.md](../HOW_TO_RUN.md). The short version is `bash models/setup.sh <model>`,
 then `bash models/run.sh <model> --smoke`, then `bash models/run.sh <model>`. Check progress
 with `bash models/status.sh <model>`. When it has finished, run `python -m rnadata score <model>`,
-`python evaluation/model_analysis.py <model>` and `python evaluation/compare_models.py`.
+`python evaluation/model_analysis.py <model>`, `python evaluation/base_pairs.py <model>` and
+`python evaluation/compare_models.py`.
 `python -m rnadata model-similarity` is run once, for all models, before scoring.
 
 ## Where things go
@@ -137,6 +138,10 @@ The model reports keep only a one-line summary of these.
      itself, resumes, checks each size against the server's, and unpacks again if an earlier
      unpacking did not finish.
   2. PyTorch without V100 kernels: see "V100 notes" above.
+  3. A reinstall on 2026-12-11 (its venv was no longer on the cluster) failed at import,
+     first with `No module named 'packaging.requirements'`, then `cannot import name 'S' from
+     'sympy'`: broken packages from the uv cache. Deleting the venv and `/tmp/uv-cache` and running
+     setup again fixed it, with the same versions as before (boltz 2.2.1, PyTorch 2.14.1).
 - **Chai-1:**
   1. Its own downloader has the same problems and leaves a temporary copy behind after each
      failure. Setup downloads the six model components and the conformer cache (about 1.3 GB)

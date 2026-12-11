@@ -1,29 +1,31 @@
 # Protenix on post-cutoff RNA
 
-*Brief 1 · 17 MVP targets · `protenix_base_20250630_v1.0.0` (run with the `protenix` 2.0.0
+*Brief 1 · 63 MVP targets · `protenix_base_20250630_v1.0.0` (run with the `protenix` 2.0.0
 package), training cutoff 2025-06-30 · no MSA, no templates · definitions in
 [How the models were judged](../comparison/final_results.md#how-the-models-were-judged)*
 
 **In short:**
-- **Accuracy:** right fold (TM ≥ 0.45) for **9 of 17** targets, median TM 0.48.
-- **Similarity:** the best predictions are the targets closest to earlier structures (ρ = 0.57).
-  4 of 6 seen targets right, 5 of 10 related.
-- **One novel target only:** 9VSN, a 23-nt duplex strand, which it gets wrong (TM 0.18). This
-  set cannot show how Protenix handles new folds.
-- **Base pairs:** the helices are mostly right even on wrong folds (canonical INF 0.82 there);
-  the tertiary contacts mostly are not (non-canonical INF 0.32).
-- **Confidence:** pTM tracks accuracy (ρ = 0.88). Every target below 0.5 is wrong; 3 of the 12
-  above are wrong too.
-- **Cost:** 59 min on one V100S, peak 8.3 GB, 0 failed runs.
+- **Accuracy:** right fold (TM ≥ 0.45) for **37 of 63** targets, median TM 0.49.
+- **Similarity helps, less steeply than for the other models:** 17 of 28 seen targets right, 20
+  of 31 related (ρ = 0.40 between `max_tm` and TM). Several seen targets are long RNAs it still
+  gets wrong.
+- **Four novel targets only,** none right. This set cannot show how Protenix handles new folds.
+- **Often beats a template:** closer to the native than the nearest earlier structure for 15 of
+  63 targets, about eight distinct RNAs.
+- **Base pairs:** the helices are mostly right even on wrong folds (canonical INF 0.83 there);
+  the tertiary contacts mostly are not (non-canonical INF 0.31).
+- **Confidence:** pTM tracks accuracy (ρ = 0.85). 12 of the 13 targets below 0.5 are wrong; 14
+  of the 50 above are wrong too. Above 0.7, 20 of 21 are right.
+- **Cost:** 3.5 h on one V100S, peak 10.1 GB, 0 failed runs.
 
 | At a glance | |
 |---|---|
-| Targets | 17 (11 clusters at 90% identity) |
-| Similarity groups (`max_tm` at 2025-06-30) | 1 novel · 10 related · 6 seen |
-| Median TM · right folds | 0.48 · 9 (53%) |
-| Base pairs, median INF | 0.88 canonical · 0.32 non-canonical · 0.71 all |
-| Spearman ρ with TM | `max_tm` 0.57 (p = 0.02) · `max_seqid` 0.39 (p = 0.12) · length −0.09 · pTM 0.88 · pLDDT 0.40 |
-| Runtime · peak memory · failures | 59 min (median 144 s per target) · 8.3 GB · 0 of 17 calls |
+| Targets | 63 MVP (released on or after 2025-06-30) in 45 clusters at 90% identity |
+| Similarity groups (`max_tm` at 2025-06-30) | 4 novel · 31 related · 28 seen |
+| Median TM · right folds | 0.49 · 37 (59%) |
+| Base pairs, median INF | 0.92 canonical · 0.31 non-canonical · 0.75 all |
+| Spearman ρ with TM | `max_tm` 0.40 (p = 0.001) · `max_seqid` 0.21 (p = 0.09) · length −0.01 · pTM 0.85 · pLDDT 0.59 |
+| Runtime · peak memory · failures | 3.5 h (median 148 s per target) · 10.1 GB · 0 of 63 calls |
 
 ## 1. Accuracy by similarity
 
@@ -31,81 +33,102 @@ package), training cutoff 2025-06-30 · no MSA, no templates · definitions in
 
 | Group | Targets | Median TM | Right fold | Median pTM |
 |---|---|---|---|---|
-| novel | 1 | 0.18 | 0 | 0.38 |
-| related | 10 | 0.43 | 5 | 0.62 |
-| seen | 6 | 0.61 | 4 | 0.55 |
+| novel | 4 | 0.34 | 0 | 0.44 |
+| related | 31 | 0.48 | 20 (65%) | 0.56 |
+| seen | 28 | 0.60 | 17 (61%) | 0.67 |
 
-A recent cutoff leaves few targets and few of them new
-([distribution](figures/max_tm_distribution.png)). Several are variants of one RNA: four
-c-di-GMP-II riboswitches, three RhoBAST aptamers, two RNase P conformers. With one novel target,
-no test between groups is meaningful:
+A recent cutoff leaves few new folds: 59 of the 63 targets have an earlier structure with the same
+fold ([distribution](figures/max_tm_distribution.png)). Seen targets score highest, but the
+related group has as many right folds in proportion. With four novel targets, the checks below
+are descriptive:
 
-| Check | Result |
+| Check | Result (novel → related → seen) |
 |---|---|
-| One value per 90% cluster (11 clusters) | 6 of 11 right; seen clusters 0.51–0.93, the novel one 0.18 |
-| Length | no effect (ρ = −0.09): 7 of 12 under 100 nt right, 2 of 5 of 200 nt or more |
-| Related/seen boundary at 0.65 or 0.75 | same groups at 0.65; only 2 seen targets at 0.75 |
-| `max_seqid` | follows accuracy less than `max_tm` (ρ = 0.39 vs 0.57) |
+| Novel against seen | Mann–Whitney p = 0.03, on 4 novel targets |
+| One value per 90% cluster (45 clusters) | median TM 0.34 → 0.48 → 0.56; right 0 of 4, 14 of 21, 12 of 20 |
+| Length and homomers in one model | only `max_tm` matters (coefficient 0.75, p = 1 × 10⁻⁴); length p = 0.17, homomer p = 0.87 |
+| Monomers only | median TM 0.33 → 0.47 → 0.63; right 0 of 1, 9 of 16, 14 of 22 |
+| Related/seen boundary at 0.65 or 0.75 | seen higher: 0.63 vs 0.48 (p = 0.07); 0.75 vs 0.47 (p = 0.001) |
+| `max_seqid` and `max_tm` together | only `max_tm` matters (p = 0.002; `max_seqid` p = 0.7) |
+| Length | no effect (ρ = −0.01): 22 of 33 under 100 nt right, 12 of 24 of 200 nt or more |
 
 **Per target:**
-- **Right:** the Azoarcus pre-tRNA intron (9X6B, TM 0.92), the Tetrahymena-scaffolded SicX sRNA
-  (9X21, 0.93), the three RhoBAST aptamers (0.66–0.79), two c-di-GMP-II riboswitches
-  (0.57–0.66), a pre-miR-6074 loop (23KA, 0.61) and the dopamine aptamer DGR-1B (12CJ, 0.48).
-- **Wrong:** the two A9G/U55C riboswitch variants (TM 0.41–0.44, near-copies of 3Q3Z), the two
-  RNase P conformers (0.22–0.29), the CboIStron group I intron (9XRD, 0.22), DGR-1A (12CI, 0.38)
-  and the two short duplexes (23JY, 9VSN; 0.18–0.25).
+- **Best:** the *Oceanobacillus* group II intron (9QU7, TM 0.98), the Tetrahymena ribozyme
+  (9UTI, 0.98), three Azoarcus pre-tRNA intron structures (0.86–0.94), the Tetrahymena-scaffolded
+  SicX sRNA (9X21, 0.93) and the 2'-dG-III riboswitch (9UW0, 0.88).
+- **Known fold, still wrong:** 11 of the 28 seen targets, among them the three raiA RNAs (TM
+  0.20–0.25, `max_tm` 0.74–0.96), the two GOLLD RNA structures (0.20–0.24) and the two T4 *td*
+  introns (0.42).
+- **Worst:** the 23-nt duplex strand 9VSN (0.18), the raiA and GOLLD RNAs, the CboIStron group I
+  intron (9XRD, 0.22) and the four *Geobacillus* RNase P conformers (0.22–0.29).
 
 ## 2. Against the nearest earlier structure
 
 ![Protenix TM-score against max_tm](figures/protenix_vs_nearest_structure.png)
 
-- **4 of 17** predictions are closer to the native than the nearest earlier structure: the three
-  RhoBAST structures (one RNA) and the Azoarcus intron (9X6B, 0.92 vs 0.83). So two independent
-  cases.
-- **The other 13** fall short by a median 0.20 TM.
+- **15 of 63** predictions are closer to the native than the nearest earlier structure: four
+  RhoBAST aptamers (one RNA), a xanthine aptamer, the 2'-dG-III riboswitch, two RNA scaffolds,
+  three Azoarcus intron structures, three Anabaena tRNA-Leu intron structures and the
+  Tetrahymena ribozyme. That is about eight distinct RNAs, several of them long.
+- **The other 48** fall short by a median 0.16 TM, most for the raiA RNAs and GOLLD (0.54–0.70
+  TM below their near-copies).
 
 ## 3. Confidence
 
 ![Protenix confidence against accuracy](figures/protenix_confidence.png)
 
-- **pTM tracks accuracy:** ρ = 0.88, and all 5 targets below 0.5 are wrong. The ranking score
-  is 0.2 × pTM for a single chain, so the top sample is the one with the highest pTM.
-- **Over-confident sometimes:** 3 of the 12 targets with pTM ≥ 0.5 are wrong (the two variant
-  riboswitches, pTM 0.51, and DGR-1A, 0.65).
-- **pLDDT is less useful** (ρ = 0.40): the two wrong duplexes have pLDDT 84–90.
+- **pTM tracks accuracy:** ρ = 0.85. The ranking score is 0.2 × pTM for a single chain, so the
+  top sample is the one with the highest pTM. It falls with novelty (median 0.67 seen, 0.56
+  related, 0.44 novel).
+- **Below 0.5 means wrong:** 12 of the 13 targets with pTM < 0.5 are wrong; the exception is an
+  RNA scaffold (9NAS, TM 0.53, pTM 0.49).
+- **Over-confident sometimes:** 14 of the 50 targets with pTM ≥ 0.5 are wrong, mostly with pTM
+  0.50–0.59: aptamers, riboswitch variants, two raiA RNAs, the T4 *td* introns and an Azoarcus
+  intermediate (32–284 nt).
+- **pTM ≥ 0.7 is reliable:** 20 of 21 right; the exception is the 33-nt theophylline aptamer
+  (9JA7, pTM 0.71, TM 0.33), which TM-score judges harshly for its size.
+- **pLDDT is less useful** (ρ = 0.59).
 
 ## 4. Base pairs
 
 | Group | Targets | INF, all | INF, canonical | INF, non-canonical |
 |---|---|---|---|---|
-| novel | 1 | 0.00 | 0.00 | 0.00 |
-| related | 10 | 0.71 | 0.86 | 0.38 |
-| seen | 6 | 0.76 | 0.91 | 0.33 |
+| novel | 4 | 0.67 | 0.83 | 0.04 |
+| related | 31 | 0.74 | 0.92 | 0.27 |
+| seen | 28 | 0.76 | 0.92 | 0.35 |
 
-- **Helices:** canonical INF 0.96 on right folds, 0.82 on wrong ones (5 of 8 wrong folds ≥ 0.7).
-- **Tertiary contacts:** non-canonical INF 0.55 on right folds, 0.16 on wrong ones.
+- **Helices:** canonical INF 0.97 on right folds, 0.83 on wrong ones (20 of 26 wrong folds
+  ≥ 0.7). The long wrong targets keep most helices too (median 0.82 at 200 nt or more).
+- **Tertiary contacts:** non-canonical INF 0.44 on right folds, 0.16 on wrong ones. Its overall
+  median (0.31) is the highest of the five models.
 - **Single strands of a duplex** (23JY, 9VSN) have no pair within the chain, so their INF is 0.
 
 ## 5. Runtime and errors
 
 ![Protenix runtime by target length](figures/protenix_runtime.png)
 
-- **Time:** 59 min for 17 targets. One call per target runs all three seeds; up to ~150 nt a call
-  takes about 140 s whatever the length, mostly start-up (372 s median at 301–500 nt).
-- **Memory:** peak 8.3 GB (9XRD, 442 nt).
-- **Errors:** all 17 calls succeeded first time. Its own CUDA layer norm failed to compile on
-  MyDocker, so it runs with the PyTorch one ([models/README.md](../../models/README.md)).
+- **Time:** 3.5 h for 63 targets. One call per target runs all three seeds; up to ~150 nt a call
+  takes about 140 s whatever the length, mostly start-up (359 s median at 301–500 nt).
+- **Memory:** peak 10.1 GB (9QTJ, 481 nt); 4.9 GB or less up to 256 nt.
+- **Errors:** all 63 calls succeeded first time, over three jobs. Its own CUDA layer norm failed
+  to compile on MyDocker, so it runs with the PyTorch one
+  ([models/README.md](../../models/README.md)).
 
 ## Caveats
 
-1. **17 targets is a small set:** 11 independent clusters and one novel target, so the numbers
-   are descriptive only.
-2. **Deposition-date rule.** Targets count as new only if deposited on or after 2025-06-30. The
-   release date would give 63 targets; the group has not decided which rule to use.
+1. **Four novel targets.** The 63 targets form 45 clusters and include several families of
+   variants (four RhoBAST, four c-di-GMP-II riboswitches, four RNase P conformers, four Azoarcus
+   intron structures, three raiA RNAs). Nothing can be said about new folds.
+2. **Release-date rule.** A target counts if it was released on or after 2025-06-30, the date
+   Protenix's training data is cut at (`docs/protocol_changelog.md`, 2026-12-11). 46 of the 63
+   were deposited before that date but released after it.
 3. **Homomers were predicted as one chain:** 23JY and 9VSN are one strand of a duplex.
 4. **Single-sequence mode:** no MSA, so these numbers may be a lower bound.
 5. **`max_seqid` misses distant relatives:** the four c-di-GMP-II riboswitches have `max_seqid`
    0 but `max_tm` 0.73–0.75 against the same class from another species.
+6. **Two runs:** the first 17 targets ran on 2026-12-04, before the PyTorch version was
+   recorded; the other 46 ran on 2026-12-11 with PyTorch 2.7.1 (CUDA 12.6). Same package and
+   weights.
 
 ## Files
 

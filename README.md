@@ -9,20 +9,26 @@ structures each model could have trained on.
 
 **Results:** [results/comparison/final_results.md](results/comparison/final_results.md) summarises
 all five models and compares them. Each model's full report is in
-`results/<model>/<model>_results.md`.
+`results/<model>/<model>_results.md`, and the probing-data check is in
+[supplementary/icshape/icshape_results.md](supplementary/icshape/icshape_results.md).
+
+**Status (2026-12-11):** all five models are run and scored. Each is judged only on the targets
+released after its own training cutoff: AF3 165, Boltz-2 127, Chai-1 183, Protenix and OpenFold3
+63 (184 targets in all). All 1,551 runs succeeded.
 
 ## Where things are
 
 | Folder | What it holds |
 |---|---|
-| [config/](config/dataset.yaml) | `dataset.yaml`: every rule, threshold, seed and model cutoff. `mvp_targets.txt`: the frozen 118 targets. `extended_targets.txt`: extra targets for the 2021 models |
+| [config/](config/dataset.yaml) | `dataset.yaml`: every rule, threshold, seed and model cutoff. `mvp_targets.txt`: the frozen 118 targets. `extended_targets.txt`: extra targets released after a model's cutoff but deposited before the MVP date (AF3, Boltz-2, Chai-1) |
 | [src/rnadata/](src/rnadata/) | the Python package: data pipeline (stages 1–8), model inputs and outputs, scoring |
 | [scripts/](scripts/) | MyDocker setup and the data pipeline run (`setup_mydocker.sh`, `run_data.sh`, `mydocker_env.sh`) |
 | [models/](models/README.md) | the prediction models: `setup.sh`, `run.sh`, `status.sh` take the model name; one folder per model (AF3 in `models/af3/`) |
-| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `compare_models.py` (all models) |
+| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `base_pairs.py <model>` (INF), `compare_models.py` (all models), `icshape.py` (probing data) |
 | [results/](results/) | small shared tables: targets, natives, and one folder per model's predictions and scores |
 | [tests/](tests/) | offline tests: `python -m pytest` |
-| `docs/`, `supplementary/` | reports and side analyses; [docs/protocol_changelog.md](docs/protocol_changelog.md) lists every change since the protocol freeze |
+| [docs/](docs/protocol_changelog.md) | [protocol_changelog.md](docs/protocol_changelog.md): every change since the protocol freeze, with its reason |
+| [supplementary/](supplementary/icshape/icshape_results.md) | side analyses: agreement of the predictions with chemical probing data (icSHAPE, SHAPE-MaP) |
 
 Large files (the data cache, raw predictions, weights, venvs) never go in git. They live under
 `BASE` on MyDocker (see `scripts/mydocker_env.sh`).

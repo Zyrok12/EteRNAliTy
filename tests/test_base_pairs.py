@@ -17,8 +17,12 @@ def test_is_canonical_uses_the_seqres_letter():
 
 
 def test_seqres_covers_every_target():
+    # Every frozen target (config/mvp_targets.txt + config/extended_targets.txt) has a sequence.
+    config = Path(__file__).parents[1] / "config"
+    frozen = {line.split()[0] for f in ("mvp_targets.txt", "extended_targets.txt")
+              for line in (config / f).read_text().splitlines() if line.strip() and not line.startswith("#")}
     s = bp.seqres()
-    assert len(s) == 168 and s["9DE6_A"].startswith("GG")
+    assert set(s) == frozen and len(s) == 184 and s["9DE6_A"].startswith("GG")
 
 
 def test_resolved_skips_missing_bases():
