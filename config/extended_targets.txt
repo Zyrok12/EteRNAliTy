@@ -1,25 +1,26 @@
-# Extended targets (frozen 2026-12-03): RNAs new to models trained before 2023-06-01,
-# selected with the MVP rules at each model's own cutoff, sequences not already in
-# the MVP. Column 2: the models evaluated on the target. See src/rnadata/targets.py
-# and docs/protocol_changelog.md. Change only with the team's agreement.
+# Extended targets: RNAs deposited before 2023-06-01 (so not in the MVP) but released on/after
+# a model's cutoff, selected with the MVP rules at that cutoff, sequences not already in the MVP.
+# Frozen 2026-12-03 (deposit rule); release-rule additions 2026-12-11. Column 2: the models
+# evaluated on the target. See src/rnadata/targets.py and docs/protocol_changelog.md.
+# Change only with the team's agreement.
 7SXP_A	af3,chai1
-7EDL_A	chai1
-7EDN_A	chai1
-7MKT_A	chai1
-7VFT_A	chai1
+7EDL_A	af3,chai1
+7EDN_A	af3,chai1
+7MKT_A	af3,chai1
+7VFT_A	af3,chai1
 7QP2_A	af3,chai1
 7QSH_A	af3,chai1
-8FZA_A	af3,chai1
-7E9E_A	chai1
-7E9I_A	chai1
+8FZA_A	af3,boltz2,chai1
+7E9E_A	af3,chai1
+7E9I_A	af3,chai1
 7REX_A	chai1
 8FB3_A	af3
-8HZE_B	af3,chai1
-8HZK_B	af3,chai1
+8HZE_B	af3,boltz2,chai1
+8HZK_B	af3,boltz2,chai1
 7ELQ_B	chai1
-8ITS_A	af3,chai1
-7EOG_A	chai1
-7EOH_A	chai1
+8ITS_A	af3,boltz2,chai1
+7EOG_A	af3,chai1
+7EOH_A	af3,chai1
 8EYU_B	af3,chai1
 8F0N_B	af3,chai1
 7WIA_A	af3,chai1
@@ -28,27 +29,43 @@
 8HB8_A	af3,chai1
 8HBA_B	af3,chai1
 7MKY_A	chai1
-7V9E_A	chai1
-7U4A_A	af3,chai1
-7EQJ_A	chai1
+7V9E_A	af3,chai1
+7U4A_A	af3,boltz2,chai1
+7EQJ_A	af3,chai1
 7VNV_B	af3,chai1
 7VNW_B	af3,chai1
 7TZS_B	af3,chai1
 7TDA_A	af3,chai1
-8HZL_B	af3,chai1
+8HZL_B	af3,boltz2,chai1
 7UQ6_A	af3,chai1
 7UZ0_A	af3,chai1
 7UR5_C	af3,chai1
 7URI_A	af3,chai1
 7EAF_A	chai1
-7MLW_A	chai1
+7MLW_A	af3,chai1
 7LYF_A	chai1
 7LYG_A	chai1
-8SP9_A	af3,chai1
-8S95_A	af3,chai1
-8SA3_B	af3,chai1
+8SP9_A	af3,boltz2,chai1
+8S95_A	af3,boltz2,chai1
+8SA3_B	af3,boltz2,chai1
 7XSN_A	af3,chai1
 7XD7_A	af3,chai1
 8I7N_A	af3,chai1
 8HD7_A	af3,chai1
 7XD4_A	af3,chai1
+6YMC_B	af3,chai1
+6Y0T_B	chai1
+6Y0Y_A	chai1
+7L3R_A	chai1
+7JRR_A	chai1
+7L0Z_A	chai1
+6WZR_A	chai1
+7KVU_A	af3,chai1
+7KD1_A	chai1
+7KGA_B	chai1
+6XKN_A	af3,chai1
+6XKO_A	af3,chai1
+6WTL_A	chai1
+6WTR_A	chai1
+7JRS_B	chai1
+7JRT_B	chai1
