@@ -74,13 +74,13 @@ Which targets each model runs on (column `new_to_model` in `scores.tsv`):
 
 | Model | Targets run (default) | With `--all` |
 |---|---|---|
-| Boltz-2 | 118 MVP | same |
-| Chai-1 | 118 MVP + 49 extended = 167 | same |
-| AF3 | 118 MVP + 32 extended = 150 | same |
-| OpenFold3, Protenix | 17 MVP (deposited after 2025-06-30) | 118 MVP (only the 17 are judged) |
+| Boltz-2, Chai-1, AF3 | 118 MVP + its extended targets | same |
+| OpenFold3, Protenix | 63 MVP (released on/after 2025-06-30) + its extended targets | 118 MVP (only the 63 are judged) |
 
-The extended targets (`results/targets_extended.tsv`) are RNAs deposited between the model's
-cutoff and 2023-06-01. See `docs/protocol_changelog.md`.
+A model is judged on the targets released on or after its cutoff (every cutoff is a PDB release
+date). The extended targets (`results/targets_extended.tsv`, column `extended_for`) are RNAs
+deposited before 2023-06-01, so not in the MVP, but released on or after the model's cutoff. See
+`docs/protocol_changelog.md`.
 
 ## 5. Similarity for each model's cutoff (CPU, once for all models)
 
@@ -91,7 +91,8 @@ nohup python -m rnadata model-similarity --workers $(nproc) > "$BASE/logs/model_
 
 This writes `results/similarity_by_model.tsv`: `max_seqid` and `max_tm` of each target against
 the structures released before each model's cutoff.
-- **Boltz-2:** its cutoff is the stage 7 cutoff, so its values are copied from stage 7.
+- **Boltz-2:** its cutoff is the stage 7 cutoff, so the MVP values are copied from stage 7; only
+  its extended targets are aligned.
 - **Other models:** the work reuses stage 7's saved US-align results and only aligns what changed.
   The extended targets are searched in full; for the MVP targets, earlier runs are reused.
 - **Resuming:** if the session ends, re-run the same command and it carries on.

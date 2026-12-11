@@ -1,6 +1,6 @@
 # Protenix (protenix_base_20250630_v1.0.0: open weights trained on the most data, training cutoff
 # 2025-06-30) on the MVP targets: single RNA chain, no protein/RNA MSA, no templates, 5 samples for
-# each seed. It is judged only on the targets deposited on/after 2025-06-30, like OpenFold3.
+# each seed. It is judged only on the targets released on/after 2025-06-30, like OpenFold3.
 # (protenix-v2 weights are proprietary; protenix_base_default_v1.0.0 stops at 2021-09-30.)
 # Loaded by models/run.sh and models/status.sh: defines UNITS, unit_command and has_output.
 export PROTENIX_ROOT_DIR="$WEIGHTS/protenix" # checkpoints and data cache live here

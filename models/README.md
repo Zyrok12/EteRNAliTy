@@ -19,14 +19,13 @@ Each model runs with its newest weights, so models have different training cutof
 
 - **Which targets count:** a model is judged only on targets it cannot have trained on
   (`new_to_model` in `scores.tsv`):
-  - the MVP targets deposited on or after its own cutoff: all 118, except 17 for OpenFold3
-    and Protenix (cutoff 2025-06-30);
-  - for the models trained before 2023-06-01, also their **extended targets**: RNAs deposited
-    between their cutoff and 2023-06-01, selected with the MVP rules. That is 49 for Chai-1 and
-    32 for AF3 (`results/targets_extended.tsv`, `docs/protocol_changelog.md`).
-    `run.sh` includes them automatically.
+  - the MVP targets **released** on or after its own cutoff (every cutoff is a PDB release
+    date): all 118, except 63 for OpenFold3 and Protenix (cutoff 2025-06-30);
+  - its **extended targets**: RNAs deposited before 2023-06-01 (so not in the MVP) but released
+    on or after its cutoff, selected with the MVP rules (`results/targets_extended.tsv`,
+    `docs/protocol_changelog.md`). `run.sh` includes them automatically.
   - `run.sh` runs only these judged targets. `--all` adds the MVP targets the model may have
-    trained on (OpenFold3, Protenix: 118 instead of 17); they get `new_to_model = False`.
+    trained on (OpenFold3, Protenix: 118 instead of 63); they get `new_to_model = False`.
 - **Similarity:** `python -m rnadata model-similarity` measures `max_seqid` and `max_tm`
   against the RNA structures released before that model's cutoff. The output is
   `results/similarity_by_model.tsv`.

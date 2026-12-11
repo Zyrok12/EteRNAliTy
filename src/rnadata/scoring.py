@@ -5,7 +5,7 @@ SEQRES numbering), the prediction is superposed on the native, and the TM-score 
 the native's length. TM >= 0.45 = same RNA fold.
 
 Option A: each model is judged only on the targets new to it (column new_to_model): the MVP targets
-deposited on/after its own training cutoff, plus its extended targets (src/rnadata/targets.py).
+released on/after its own training cutoff, plus its extended targets (src/rnadata/targets.py).
 
 results/<model>/scores.tsv is the complete per-model table, one row per target with a prediction:
 accuracy (tm, rmsd, right_fold), the model's own confidence for that prediction (ranking_score,

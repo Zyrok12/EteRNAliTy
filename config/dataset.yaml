@@ -2,7 +2,8 @@
 # Any change after the protocol freeze goes into docs/protocol_changelog.md with its reason.
 
 # Training cutoff of the exact weights each model is run with (the newest weights of each model).
-# Each model is evaluated on the MVP targets deposited on/after its own cutoff, and its similarity
+# Each model is evaluated on the targets released on/after its own cutoff (the cutoffs are PDB
+# release dates; release rule since 2026-12-11, before: deposited on/after), and its similarity
 # (max_tm) is measured against chains released before its own cutoff (Option A, 2026-12-03).
 cutoffs:
   boltz2:    {date: 2023-06-01, semantics: release, weights: "boltz 2.2.1",          source: "Boltz-2 report / model card"}
@@ -33,7 +34,7 @@ similarity:
   chunk_size: 500         # references per saved work unit (each a few minutes at most)
 
 mvp_targets: config/mvp_targets.txt   # frozen 118-target list (2026-11-28); null = recompute from the data
-extended_targets: config/extended_targets.txt   # extra targets for models with a cutoff before 2023-06-01 (2026-12-03)
+extended_targets: config/extended_targets.txt   # targets deposited before 2023-06-01 but released after a model's cutoff (2026-12-03, release rule 2026-12-11)
 
 seeds: [1, 2, 3]               # shared with the Boltz-2 / Chai-1 runners
 rfam_release: "15.1"

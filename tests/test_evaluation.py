@@ -12,7 +12,8 @@ def _targets():
                          "length": [150, 30, 60], "context": ["rna_monomer", "rna_homomer", "rna_monomer"],
                          "clu90": ["c1", "c2", None], "target_set": ["mvp", "mvp", "extended"],
                          "extended_for": ["", "", "protenix"],
-                         "deposit_date": ["2025-08-01", "2024-01-01", "2022-01-01"]})
+                         "deposit_date": ["2025-08-01", "2024-01-01", "2022-01-01"],
+                         "release_date": ["2025-09-01", "2024-02-01", "2022-03-01"]})
 
 
 def _results(tmp_path):

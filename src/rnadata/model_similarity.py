@@ -1,7 +1,7 @@
 """Similarity of each MVP target to what a given model could have trained on (Option A).
 
 For a model with training cutoff C:
-  new to the model = MVP targets deposited on/after C (same deposition rule as the test split),
+  new to the model = MVP targets released on/after C (the cutoffs are PDB release dates),
                      plus the model's extended targets (src/rnadata/targets.py); only these are
                      scored for that model
   references       = RNA chains released before C, by the reference rules (not NA-hybrid,
@@ -46,10 +46,10 @@ def _key(df: pd.DataFrame) -> pd.Series:
 
 def new_to_model(targets: pd.DataFrame, cutoff: date, models: list[str] | None = None) -> pd.Series:
     """Targets evaluated by any of `models` (all with this cutoff); without models, the MVP
-    deposition rule alone."""
+    release rule alone."""
     from .targets import in_model_set
     if not models:
-        return targets["deposit_date"].fillna("").astype(str) >= cutoff.isoformat()
+        return targets["release_date"].fillna("").astype(str) >= cutoff.isoformat()
     mask = pd.Series(False, index=targets.index)
     for m in models:
         mask |= in_model_set(targets, m, cutoff)
@@ -238,6 +238,10 @@ def run_model_similarity(cfg: dict, models: list[str] | None = None, workers: in
                 "seq_hit": mvp["seq_hit"].values, "max_tm": mvp["max_tm"].values,
                 "max_tm_ref": mvp["max_tm_ref"].values})
             log.info("cutoff %s: stage 7 values copied", cut)
+            ext = targets[targets["target_set"] == "extended"]
+            if len(ext) and new_to_model(ext, cut, same).any():   # e.g. Boltz-2's release-rule targets
+                per_cutoff[cut] = pd.concat([per_cutoff[cut], cutoff_similarity(
+                    cut, ext, cfg, workers, plan_only, same)], ignore_index=True)
         elif not _has_rows(old, same, cut) and                 (hit := reuse_same_cutoff(old, cut, needed, set(cutoffs))) is not None:
             per_cutoff[cut] = hit
         else:

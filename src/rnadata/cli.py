@@ -185,6 +185,8 @@ def main(argv: list[str] | None = None) -> None:
     et = sub.add_parser("extended-targets",
                         help="extra targets for models trained before the primary cutoff")
     et.add_argument("--workers", type=int, default=8)
+    et.add_argument("--reselect", action="store_true",
+                    help="run the selection again and add what it finds to the frozen list")
     et.add_argument("--config", type=Path, default=REPO_ROOT / "config" / "dataset.yaml")
     ms = sub.add_parser("model-similarity",
                         help="max_seqid / max_tm against each model's own pre-cutoff structures")
@@ -245,18 +247,30 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"  {int(new['max_tm'].isna().sum())} judged targets have no similarity yet "
                       f"(python -m rnadata model-similarity --models {m})")
     elif a.cmd == "extended-targets":
-        from .targets import add_clusters, build_extended, read_frozen_extended, write_extended
+        from .targets import (add_clusters, build_extended, merge_extended, read_frozen_extended,
+                              target_key, write_extended, write_frozen_extended)
         cfg = load_config(a.config)
         p = cfg.get("extended_targets")
         frozen_path = (REPO_ROOT / p) if p else None
         frozen = read_frozen_extended(frozen_path) if frozen_path and frozen_path.exists() else None
-        ext = build_extended(read_table(cache_dir(cfg) / "chains.tsv"),
-                             read_table(REPO_ROOT / "results" / "targets_mvp.tsv"), cfg, a.workers, frozen)
+        chains = read_table(cache_dir(cfg) / "chains.tsv")
+        mvp = read_table(REPO_ROOT / "results" / "targets_mvp.tsv")
+        if a.reselect and frozen is not None:
+            new = build_extended(chains, mvp, cfg, a.workers)
+            seq_of = dict(zip(target_key(chains), chains["seqres_seq"]))
+            merged = merge_extended(frozen, seq_of, new)
+            added = {t: m for t, m in merged.items() if frozen.get(t) != m}
+            print(f"reselect: {len(new)} selected now; {len(added)} targets new or with new models")
+            for t, m in sorted(added.items()):
+                print(f"  {t}\t{frozen.get(t, '-')} -> {m}")
+            write_frozen_extended(frozen_path, merged)
+            frozen = merged
+        ext = build_extended(chains, mvp, cfg, a.workers, frozen)
         ext = add_clusters(ext, read_table(cache_dir(cfg) / "stage6.tsv"))
         write_extended(ext, cfg, frozen_path=frozen_path)
         print(f"{len(ext)} extended targets{' (frozen list)' if frozen else ''} -> results/targets_extended.tsv")
         for m in sorted({m for v in ext["extended_for"] for m in str(v).split(",") if m}):
-            print(f"  {m}: {int(ext['extended_for'].str.contains(m).sum())}")
+            print(f"  {m}: {int(ext['extended_for'].str.split(',').map(lambda s: m in s).sum())}")
     elif a.cmd == "model-similarity":
         from .model_similarity import run_model_similarity
         cfg = load_config(a.config)

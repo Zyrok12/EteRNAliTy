@@ -17,7 +17,8 @@ TID = "9XYZ_A"
 def targets():
     return pd.DataFrame({"pdb_id": ["9XYZ", "8ABC"], "label_asym_id": ["A", "B"],
                          "seqres_seq": ["GGAXU", "ACGUACGU"], "length": [150, 30],
-                         "deposit_date": ["2025-08-01", "2024-01-01"]})
+                         "deposit_date": ["2025-08-01", "2024-01-01"],
+                         "release_date": ["2025-09-01", "2024-02-01"]})
 
 
 def test_input_formats_single_rna_chain_no_msa():
@@ -138,12 +139,14 @@ def test_parse_tm_rmsd_uses_native_normalisation():
     assert parse_tm_rmsd(out) == (0.48, 6.21)
 
 
-def test_new_to_model_uses_each_models_own_cutoff():
+def test_new_to_model_uses_each_models_own_cutoff_by_release_date():
     from rnadata.config import load_config
     from rnadata.scoring import new_to_model
     cfg = load_config()
-    t = pd.DataFrame({"deposit_date": ["2023-07-01", "2025-06-29", "2025-07-15"]})
-    assert list(new_to_model(t, "openfold3", cfg)) == [False, False, True]
+    # the third was deposited before OpenFold3's cutoff but released after: never public to it
+    t = pd.DataFrame({"deposit_date": ["2023-07-01", "2025-06-01", "2025-05-15", "2025-07-15"],
+                      "release_date": ["2023-09-01", "2025-06-29", "2025-08-20", "2025-09-01"]})
+    assert list(new_to_model(t, "openfold3", cfg)) == [False, False, True, True]
     assert new_to_model(t, "boltz2", cfg).all() and new_to_model(t, "af3", cfg).all()
 
 
@@ -209,7 +212,8 @@ def test_cutoff_similarity_reuses_stage7_and_aligns_only_the_rest(tmp_path, monk
     monkeypatch.setattr(sim, "make_c3", lambda *a, **k: None)
     monkeypatch.setattr(sim, "usalign_max_tm", fake_usalign)
     targets = pd.DataFrame({"pdb_id": ["8OLD", "9NEW"], "label_asym_id": "A",
-                            "deposit_date": ["2024-01-01", "2025-08-01"], "length": 50,
+                            "deposit_date": ["2024-01-01", "2025-08-01"],
+                            "release_date": ["2024-02-01", "2025-09-01"], "length": 50,
                             "n_observed": 50, "structure_path": "x", "seqres_seq": "A" * 50})
 
     early = ms.cutoff_similarity(date(2021, 9, 30), targets, cfg, workers=1).set_index("target_id")
@@ -260,6 +264,7 @@ def _write_sets(res):
                      max_tm_ref=["1ABC_A", "2DEF_B"]).to_csv(res / "targets_mvp.tsv", sep="\t", index=False)
     pd.DataFrame({"pdb_id": ["7AAA", "7BBB"], "label_asym_id": "A", "seqres_seq": ["GGGG", "CCCC"],
                   "length": [40, 60], "deposit_date": ["2021-05-01", "2022-03-01"],
+                  "release_date": ["2021-06-01", "2022-04-01"],
                   "extended_for": ["chai1", "af3,chai1"]}).to_csv(
         res / "targets_extended.tsv", sep="\t", index=False)
 
@@ -309,31 +314,53 @@ def test_build_extended_new_sequences_per_early_cutoff(tmp_path, monkeypatch):
     monkeypatch.setattr(extract, "run_extract", lambda df, cfg, workers=4: (
         df.assign(n_observed=df["length"], coverage=1.0, structure_path="none"), df.iloc[:0]))
     base = dict(label_asym_id="A", polymer_type="RNA", context="rna_monomer", resolution=2.5,
-                n_unknown=0, release_date="2024-01-01", split="reference")
+                n_unknown=0, split="reference")
+    c = lambda pdb, seq, dep, rel, **kw: {**base, "pdb_id": pdb, "seqres_seq": seq, "length": len(seq),
+                                          "deposit_date": dep, "release_date": rel, **kw}
     chains = pd.DataFrame([
-        {**base, "pdb_id": "7AAA", "seqres_seq": "G" * 40, "length": 40, "deposit_date": "2021-05-01"},
-        {**base, "pdb_id": "7BBB", "seqres_seq": "C" * 60, "length": 60, "deposit_date": "2022-03-01"},
-        {**base, "pdb_id": "7CCC", "seqres_seq": "A" * 50, "length": 50, "deposit_date": "2022-04-01"},
-        {**base, "pdb_id": "7DDD", "seqres_seq": "U" * 30, "length": 30, "deposit_date": "2022-05-01",
-         "context": "protein_rna"},
-        {**base, "pdb_id": "7EEE", "seqres_seq": "AC" * 300, "length": 600, "deposit_date": "2022-06-01"},
-        {**base, "pdb_id": "9XYZ", "seqres_seq": "GA" * 40, "length": 80, "deposit_date": "2024-02-01",
-         "split": "test"},
+        c("7AAA", "G" * 40, "2021-05-01", "2021-06-01"),
+        c("7BBB", "C" * 60, "2022-03-01", "2022-04-01"),
+        c("7CCC", "A" * 50, "2022-04-01", "2022-05-01"),
+        c("7DDD", "U" * 30, "2022-05-01", "2022-06-01", context="protein_rna"),
+        c("7EEE", "AC" * 300, "2022-06-01", "2022-07-01"),
+        c("7GGG", "GC" * 20, "2021-08-01", "2021-11-01"),         # held: deposited before AF3's cutoff
+        c("7FFF", "GU" * 20, "2023-05-01", "2023-08-01", split="grey"),
+        c("6OLD", "CU" * 20, "2020-05-01", "2020-06-01"),
+        c("9XYZ", "GA" * 40, "2024-02-01", "2024-03-01", split="test"),
     ])
     mvp = pd.DataFrame({"seqres_seq": ["A" * 50, "GA" * 40]})     # 7CCC's sequence is in the MVP
     cfg = load_config()
     ext = build_extended(chains, mvp, cfg, workers=1).set_index("pdb_id")
-    # 7DDD: protein context; 7EEE: > 500 nt; 7CCC: sequence already an MVP target; 9XYZ: in MVP
-    assert list(ext.index) == ["7AAA", "7BBB"]
-    assert ext.loc["7AAA", "extended_for"] == "chai1"                  # deposited before AF3's cutoff
+    # 7DDD: protein context; 7EEE: > 500 nt; 7CCC: sequence already an MVP target; 9XYZ: deposited
+    # after 2023-06-01 (MVP); 6OLD: released before every cutoff
+    assert sorted(ext.index) == ["7AAA", "7BBB", "7FFF", "7GGG"]
+    assert ext.loc["7AAA", "extended_for"] == "chai1"                  # released before AF3's cutoff
     assert ext.loc["7BBB", "extended_for"] == "af3,chai1"
+    assert ext.loc["7GGG", "extended_for"] == "af3,chai1"              # released after it
+    assert ext.loc["7FFF", "extended_for"] == "af3,boltz2,chai1"       # grey: new to Boltz-2 too
     assert ext.loc["7AAA", "split"] == "reference"                     # main split kept
     frozen = tmp_path / "extended_targets.txt"
     write_extended(ext.reset_index(), cfg, results=tmp_path / "res", frozen_path=frozen)
-    assert read_frozen_extended(frozen) == {"7AAA_A": "chai1", "7BBB_A": "af3,chai1"}
+    assert read_frozen_extended(frozen) == {"7AAA_A": "chai1", "7GGG_A": "af3,chai1",
+                                            "7FFF_A": "af3,boltz2,chai1", "7BBB_A": "af3,chai1"}
     again = build_extended(chains, mvp, cfg, workers=1, frozen=read_frozen_extended(frozen))
-    assert list(again["pdb_id"]) == ["7AAA", "7BBB"]
-    assert list(again["extended_for"]) == ["chai1", "af3,chai1"]
+    assert list(again["pdb_id"]) == ["7AAA", "7FFF", "7GGG", "7BBB"]     # by length
+    assert list(again["extended_for"]) == ["chai1", "af3,boltz2,chai1", "af3,chai1", "af3,chai1"]
+
+
+def test_merge_extended_keeps_frozen_targets_and_one_target_per_sequence():
+    from rnadata.targets import merge_extended
+    frozen = {"7AAA_A": "chai1", "7BBB_A": "af3", "7CCC_A": "chai1"}
+    seq_of = {"7AAA_A": "GGGG", "7BBB_A": "CCCC", "7CCC_A": "CCCC"}    # 7BBB and 7CCC: same sequence
+    new = pd.DataFrame({"pdb_id": ["7AAA", "7DDD", "7EEE", "7FFF"], "label_asym_id": "A",
+                        "seqres_seq": ["GGGG", "CCCC", "UUUU", "AAAA"],
+                        "extended_for": ["af3,chai1", "af3,boltz2,chai1", "af3,chai1", "boltz2"]})
+    out = merge_extended(frozen, seq_of, new)
+    assert out["7AAA_A"] == "af3,chai1"            # model added to the frozen target
+    assert out["7BBB_A"] == "af3,boltz2"           # same sequence as 7DDD: no second target
+    assert out["7CCC_A"] == "chai1" and "7DDD_A" not in out
+    assert out["7EEE_A"] == "af3,chai1" and out["7FFF_A"] == "boltz2"
+    assert merge_extended(frozen, seq_of, new.iloc[:0]) == frozen      # nothing found: unchanged
 
 
 def test_add_clusters_takes_stage6_clusters_by_sequence():
@@ -391,3 +418,25 @@ def test_same_cutoff_similarity_is_reused_not_recomputed(tmp_path, monkeypatch):
     # recomputing openfold3 itself never reuses its own rows
     ms.run_model_similarity(load_config(), models=["openfold3"], workers=1, results=tmp_path)
     assert called == [date(2025, 6, 30)]
+
+
+def test_primary_cutoff_copies_stage7_and_computes_boltz2_extended_targets(tmp_path, monkeypatch):
+    import rnadata.model_similarity as ms
+    from rnadata.config import load_config
+    _write_sets(tmp_path)
+    ext = pd.read_csv(tmp_path / "targets_extended.tsv", sep="\t")
+    ext.loc[ext["pdb_id"] == "7BBB", "extended_for"] = "af3,boltz2,chai1"    # a grey target
+    ext.to_csv(tmp_path / "targets_extended.tsv", sep="\t", index=False)
+    calls = {}
+
+    def fake(cut, targets, cfg, workers, plan_only=False, models=None):
+        q = targets[ms.new_to_model(targets, cut, models)]
+        calls[cut] = sorted(ms._key(q))
+        return pd.DataFrame({"target_id": ms._key(q).values, "max_tm": 0.5})
+
+    monkeypatch.setattr(ms, "cutoff_similarity", fake)
+    table = ms.run_model_similarity(load_config(), models=["boltz2"], workers=1, results=tmp_path)
+    assert calls == {date(2023, 6, 1): ["7BBB_A"]}          # only the extended target is aligned
+    b = table[table["model"] == "boltz2"].set_index("target_id")
+    assert b.loc["9XYZ_A", "max_tm"] == 0.7 and b.loc["7BBB_A", "max_tm"] == 0.5   # stage 7 / new
+    assert not b.loc["7AAA_A", "new_to_model"]

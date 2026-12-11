@@ -173,9 +173,9 @@ write_versions() {  # key=value lines; copied into results/<model>/ by `rnadata 
 # ---- the run loop ----------------------------------------------------------------------------
 
 # Writes the input files and sets IN_DIR and LIST. By default only the targets the model is
-# judged on (MVP deposited on/after its cutoff, plus its extended targets).
+# judged on (MVP released on/after its cutoff, plus its extended targets).
 #   --smoke  only 3 of them (~76, 150, 400 nt)
-#   --all    also the MVP targets it may have trained on (OpenFold3/Protenix: 118 instead of 17)
+#   --all    also the MVP targets it may have trained on (OpenFold3/Protenix: 118 instead of 63)
 prepare_inputs() {
   local flags=() a
   IN_DIR="$OUT/inputs"

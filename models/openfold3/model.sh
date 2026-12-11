@@ -1,6 +1,6 @@
 # OpenFold3 (OpenBind-0 weights, training cutoff 2025-06-30) on the MVP targets: single RNA
 # chain, no MSA server, no templates, 5 samples for each seed. It is judged only on the
-# targets deposited on/after 2025-06-30 (new_to_model in results/openfold3/scores.tsv).
+# targets released on/after 2025-06-30 (new_to_model in results/openfold3/scores.tsv).
 # Loaded by models/run.sh and models/status.sh: defines UNITS, unit_command and has_output.
 export OPENFOLD_CACHE="$WEIGHTS/openfold3"
 UNITS=all                                    # one call runs every seed (seeds in runner.yml)

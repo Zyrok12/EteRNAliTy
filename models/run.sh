@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run ONE model in the background (keeps going if the terminal closes), on the targets it is
-# judged on: the MVP targets deposited on/after its cutoff plus its extended targets
-# (Boltz-2 118, Chai-1 167, OpenFold3 17, Protenix 17).
+# judged on: the MVP targets released on/after its cutoff plus its extended targets
+# (MVP part: 118 for Boltz-2 and Chai-1, 63 for OpenFold3 and Protenix).
 # Usage:  bash models/run.sh <boltz2 | chai1 | protenix | openfold3> [--smoke] [--all]
 #   --smoke   only 3 targets (~76, 150, 400 nt): checks runtime and memory before the full run
 #   --all     also the MVP targets the model may have trained on (OpenFold3/Protenix: all 118).

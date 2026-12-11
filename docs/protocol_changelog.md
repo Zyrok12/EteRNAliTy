@@ -210,3 +210,27 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Affected:** the `clu90` column of `results/af3/scores.tsv` and `results/chai1/scores.tsv`, and
   the per-cluster numbers in the AF3 and Chai-1 reports. No TM-score, similarity value or
   similarity group changes.
+
+## 2026-12-11: targets chosen by release date (protocol change)
+
+- **Change:** a model is judged on the targets **released** on or after its training cutoff.
+  Before, it was those **deposited** on or after it.
+- **Reason:** every model's cutoff is a PDB release date (AF3, Boltz-2 and Chai-1 papers; the
+  OpenBind-0 announcement for OpenFold3; Protenix gives only the date, and its first model's
+  cutoff is "aligned with AlphaFold3"). An entry deposited before the cutoff but released after it
+  was not public when the model was trained, so the deposit rule threw away valid targets. The
+  similarity (`max_tm`) was already measured against chains released before each cutoff.
+- **What changes:**
+  - MVP: OpenFold3 and Protenix are judged on 63 MVP targets instead of 17. The other models
+    already had all 118.
+  - Extended targets: RNAs deposited before 2023-06-01 (so not in the MVP) but released on or
+    after a model's cutoff, selected with the MVP rules. This adds targets for AF3 and Chai-1
+    (deposited before their cutoff, released after), and gives Boltz-2 extended targets for the
+    first time (the `grey` split: deposited before 2023-06-01, released after).
+    `rnadata extended-targets --reselect` runs the selection and adds what it finds to
+    `config/extended_targets.txt`. Every target already there is kept, and a model gets at most
+    one target per sequence.
+- **Unchanged:** the MVP itself (118 targets deposited on or after 2023-06-01, `split.py` and the
+  spec's §4.2), the selection rules, existing predictions and TM-scores.
+- **Affected:** every model's `scores.tsv`, `similarity_by_model.tsv`, all reports. New
+  predictions are needed for the added targets.

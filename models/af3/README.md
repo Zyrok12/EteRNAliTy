@@ -16,7 +16,7 @@ out of git.
 ```bash
 source scripts/mydocker_env.sh                    # AF3_DIR, AF3_WEIGHTS, AF3_INPUTS, AF3_OUT
 bash models/af3/setup_af3.sh                      # once: AF3 source + venv, unpacks the weights
-python -m rnadata af3-inputs                      # input JSONs -> $AF3_INPUTS (MVP + AF3's 32 extended targets)
+python -m rnadata af3-inputs                      # input JSONs -> $AF3_INPUTS (MVP + AF3's extended targets)
 
 bash models/af3/smoke_list.sh > "$AF3_OUT/smoke.txt"          # 3 targets (~76/150/400 nt)
 bash models/af3/run_af3.sbatch "$AF3_OUT/smoke.txt"
@@ -29,8 +29,8 @@ git add results/af3 && git commit -m "AF3 results" && git push
 ```
 
 - **Resuming:** targets that already have a model are skipped, so re-run the script after a
-  session ends. To run only the 32 extended targets, re-run the full list: the 118 already done
-  are skipped.
+  session ends. To run only new targets, re-run the full list: the ones already done are
+  skipped.
 - **Collecting:** `af3-collect` writes `results/af3/af3_runs.tsv` and `versions.txt`, and copies
   each new target's top-ranked model (gzipped), `summary_confidences.json` and
   `ranking_scores.csv` into `results/af3/single_seq/<target>/`. Targets already there are left
