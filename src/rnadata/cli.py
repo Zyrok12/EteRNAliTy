@@ -245,13 +245,14 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"  {int(new['max_tm'].isna().sum())} judged targets have no similarity yet "
                       f"(python -m rnadata model-similarity --models {m})")
     elif a.cmd == "extended-targets":
-        from .targets import build_extended, read_frozen_extended, write_extended
+        from .targets import add_clusters, build_extended, read_frozen_extended, write_extended
         cfg = load_config(a.config)
         p = cfg.get("extended_targets")
         frozen_path = (REPO_ROOT / p) if p else None
         frozen = read_frozen_extended(frozen_path) if frozen_path and frozen_path.exists() else None
         ext = build_extended(read_table(cache_dir(cfg) / "chains.tsv"),
                              read_table(REPO_ROOT / "results" / "targets_mvp.tsv"), cfg, a.workers, frozen)
+        ext = add_clusters(ext, read_table(cache_dir(cfg) / "stage6.tsv"))
         write_extended(ext, cfg, frozen_path=frozen_path)
         print(f"{len(ext)} extended targets{' (frozen list)' if frozen else ''} -> results/targets_extended.tsv")
         for m in sorted({m for v in ext["extended_for"] for m in str(v).split(",") if m}):

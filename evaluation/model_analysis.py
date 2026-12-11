@@ -190,7 +190,7 @@ def summary(d: pd.DataFrame, name: str) -> None:
               f"{mannwhitneyu(g.get_group('novel'), g.get_group('seen')).pvalue:.1e}")
     else:
         print(f"novel vs seen test skipped: fewer than {MIN_GROUP} targets in a group {sizes.to_dict()}")
-    # extended targets have no 90% cluster: the per-cluster view covers the MVP targets only
+    # one value per 90% sequence cluster (stage 6), MVP and extended targets alike
     c = d.dropna(subset=["clu90"]).groupby("clu90").agg(tm=("tm", "median"), max_tm=("max_tm", "median"))
     if len(c) >= 5:
         c["g"] = pd.cut(c.max_tm, [lo for lo, _, _ in GROUPS] + [np.inf], right=False,

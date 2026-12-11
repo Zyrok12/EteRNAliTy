@@ -36,7 +36,7 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor":
 
 def fig_by_group(summary: pd.DataFrame, out) -> None:
     """Median TM per similarity group, one cluster of bars per model (each at its own cutoff)."""
-    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    fig, ax = plt.subplots(figsize=(9.0, 4.2))
     x = np.arange(len(summary))
     w = 0.26
     for i, (_, _, g) in enumerate(GROUPS):
@@ -45,7 +45,7 @@ def fig_by_group(summary: pd.DataFrame, out) -> None:
         for xi, v, n in zip(x + (i - 1) * w, vals, summary[f"{g}_n"]):
             ax.text(xi, (0 if np.isnan(v) else v) + 0.01, f"n={n}", ha="center", fontsize=7, color=INK2)
     ax.axhline(GOOD_FOLD, color=INK2, lw=1, ls=(0, (4, 3)))
-    ax.set_xticks(x, [f"{NAMES[m]}\n(cutoff {c})" for m, c in zip(summary.model, summary.cutoff)])
+    ax.set_xticks(x, [f"{NAMES[m]}\ncutoff {c}" for m, c in zip(summary.model, summary.cutoff)], fontsize=9)
     ax.set_ylim(0, 1)
     ax.set_ylabel("median TM-score on judged targets")
     ax.grid(axis="y", color=GRID, lw=0.8)

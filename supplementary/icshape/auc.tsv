@@ -2,63 +2,92 @@ dataset	method	condition	target_id	structure	n_probed	n_scored	n_paired	n_unpair
 sars2_invivo	icSHAPE	in cells	9E9Q_A	native	97	95	74	21	8	0	0.9508	0.9226
 sars2_invivo	icSHAPE	in cells	9E9Q_A	af3	97	95	74	21	10	0	0.9508	0.9069
 sars2_invivo	icSHAPE	in cells	9E9Q_A	boltz2	97	95	74	21	8	0	0.9508	0.9146
+sars2_invivo	icSHAPE	in cells	9E9Q_A	chai1	97	95	72	23	10	4	0.8859	0.811
 sars2_invivo	icSHAPE	in cells	7MKY_A	native	60	59	49	10	8	0	0.6571	0.6404
+sars2_invivo	icSHAPE	in cells	7MKY_A	chai1	60	59	50	9	2	3	0.6333	0.5824
 sars2_invitro	icSHAPE	refolded	9E9Q_A	native	97	95	74	21	8	0	0.8098	0.8523
 sars2_invitro	icSHAPE	refolded	9E9Q_A	af3	97	95	74	21	10	0	0.8098	0.8122
 sars2_invitro	icSHAPE	refolded	9E9Q_A	boltz2	97	95	74	21	8	0	0.8098	0.7894
+sars2_invitro	icSHAPE	refolded	9E9Q_A	chai1	97	95	72	23	10	4	0.7811	0.7364
 sars2_invitro	icSHAPE	refolded	7MKY_A	native	60	59	49	10	8	0	0.7194	0.9298
+sars2_invitro	icSHAPE	refolded	7MKY_A	chai1	60	59	50	9	2	3	0.74	0.6676
 zika_invivo	icSHAPE	in cells	7U4A_A	native	62	62	46	16	7	0	0.8315	0.8491
 zika_invivo	icSHAPE	in cells	7U4A_A	af3	62	62	47	15	2	11	0.5894	0.6146
+zika_invivo	icSHAPE	in cells	7U4A_A	chai1	62	62	43	19	5	7	0.6726	0.7054
 zika_invivo	icSHAPE	in cells	8TJX_A	af3	54	54	37	17	5		0.7194	0.745
 zika_invivo	icSHAPE	in cells	8TJX_A	boltz2	54	54	39	15	7		0.7991	0.7921
+zika_invivo	icSHAPE	in cells	8TJX_A	chai1	54	54	25	29	5		0.7738	0.7292
 zika_invivo	icSHAPE	in cells	7LYG_A	native	64	64	41	23	3	0	0.7625	0.6909
+zika_invivo	icSHAPE	in cells	7LYG_A	chai1	64	64	43	21	8	14	0.8422	0.7655
 zika_invivo	icSHAPE	in cells	8TSV_D	af3	20	20	18	2	0		1.0	1.0
 zika_invivo	icSHAPE	in cells	8TSV_D	boltz2	20	20	18	2	0		1.0	1.0
+zika_invivo	icSHAPE	in cells	8TSV_D	chai1	20	20	19	1	0		0.9737	0.9737
 zika_invitro	icSHAPE	refolded	7U4A_A	native	62	62	46	16	7	0	0.7853	0.7505
 zika_invitro	icSHAPE	refolded	7U4A_A	af3	62	62	47	15	2	11	0.7305	0.763
+zika_invitro	icSHAPE	refolded	7U4A_A	chai1	62	62	43	19	5	7	0.787	0.8348
 zika_invitro	icSHAPE	refolded	8TJX_A	af3	54	54	37	17	5		0.7178	0.7579
 zika_invitro	icSHAPE	refolded	8TJX_A	boltz2	54	54	39	15	7		0.7769	0.7514
+zika_invitro	icSHAPE	refolded	8TJX_A	chai1	54	54	25	29	5		0.6579	0.6951
 zika_invitro	icSHAPE	refolded	7LYG_A	native	64	64	41	23	3	0	0.8526	0.7909
+zika_invitro	icSHAPE	refolded	7LYG_A	chai1	64	64	43	21	8	14	0.9302	0.8643
 zika_invitro	icSHAPE	refolded	8TSV_D	af3	20	20	18	2	0		1.0	1.0
 zika_invitro	icSHAPE	refolded	8TSV_D	boltz2	20	20	18	2	0		1.0	1.0
+zika_invitro	icSHAPE	refolded	8TSV_D	chai1	20	20	19	1	0		0.9737	0.9737
 dengue_exvirion	SHAPE-MaP	ex virion	7LYF_A	native	55	55	33	22	5	0	0.8189	0.8421
+dengue_exvirion	SHAPE-MaP	ex virion	7LYF_A	chai1	55	55	28	27	6	9	0.793	0.7346
 dengue_virion	SHAPE-MaP	in virions	7LYF_A	native	55	55	33	22	5	0	0.6336	0.6424
+dengue_virion	SHAPE-MaP	in virions	7LYF_A	chai1	55	55	28	27	6	9	0.6362	0.6485
 dengue_refolded	SHAPE-MaP	refolded	7LYF_A	native	55	55	33	22	5	0	0.5964	0.6796
+dengue_refolded	SHAPE-MaP	refolded	7LYF_A	chai1	55	55	28	27	6	9	0.6389	0.5952
 k562_invivo	icSHAPE	in cells	8V1I_B	native	57	56	40	16	6	0	0.7359	0.7152
 k562_invivo	icSHAPE	in cells	8V1I_B	af3	57	56	44	12	8	4	0.7462	0.7981
 k562_invivo	icSHAPE	in cells	8V1I_B	boltz2	57	56	44	12	9	4	0.7462	0.7296
+k562_invivo	icSHAPE	in cells	8V1I_B	chai1	57	56	32	24	11	12	0.5964	0.4436
 k562_invivo	icSHAPE	in cells	8V1H_A	native	57	53	44	9	5	0	0.6654	0.5918
 k562_invivo	icSHAPE	in cells	8V1H_A	af3	57	53	44	9	7	0	0.6654	0.6373
 k562_invivo	icSHAPE	in cells	8V1H_A	boltz2	57	53	44	9	5	0	0.6654	0.5918
+k562_invivo	icSHAPE	in cells	8V1H_A	chai1	57	53	36	17	6	8	0.5466	0.4762
 k562_invivo	icSHAPE	in cells	8K2Z_A	native	55	55	42	13	7	0	0.7216	0.7313
 k562_invivo	icSHAPE	in cells	8K2Z_A	af3	55	55	42	13	11	0	0.7216	0.6509
 k562_invivo	icSHAPE	in cells	8K2Z_A	boltz2	55	55	42	13	9	0	0.7216	0.6324
+k562_invivo	icSHAPE	in cells	8K2Z_A	chai1	55	55	32	23	10	10	0.5774	0.5476
 k562_invitro	icSHAPE	refolded	8V1I_B	native	57	56	40	16	6	0	0.6047	0.6848
 k562_invitro	icSHAPE	refolded	8V1I_B	af3	57	56	44	12	8	4	0.6496	0.8678
 k562_invitro	icSHAPE	refolded	8V1I_B	boltz2	57	56	44	12	9	4	0.6496	0.8145
+k562_invitro	icSHAPE	refolded	8V1I_B	chai1	57	56	32	24	11	12	0.556	0.5832
 k562_invitro	icSHAPE	refolded	8V1H_A	native	57	53	44	9	5	0	0.5909	0.7347
 k562_invitro	icSHAPE	refolded	8V1H_A	af3	57	53	44	9	7	0	0.5909	0.7353
 k562_invitro	icSHAPE	refolded	8V1H_A	boltz2	57	53	44	9	5	0	0.5909	0.7347
+k562_invitro	icSHAPE	refolded	8V1H_A	chai1	57	53	36	17	6	8	0.5327	0.513
 k562_invitro	icSHAPE	refolded	8K2Z_A	native	55	55	42	13	7	0	0.6438	0.733
 k562_invitro	icSHAPE	refolded	8K2Z_A	af3	55	55	42	13	11	0	0.6438	0.7311
 k562_invitro	icSHAPE	refolded	8K2Z_A	boltz2	55	55	42	13	9	0	0.6438	0.7304
+k562_invitro	icSHAPE	refolded	8K2Z_A	chai1	55	55	32	23	10	10	0.5727	0.5971
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	native	53	50	46	4	3	0	0.962	0.9796
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	af3	53	50	46	4	2	0	0.962	0.9271
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	boltz2	53	50	46	4	2	0	0.962	0.9271
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE6_A	chai1	53	50	44	6	4	2	0.9261	0.8542
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	native	51	48	45	3	2	0	0.9556	0.8723
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	af3	51	48	44	4	2	1	0.8977	0.7826
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	boltz2	51	48	44	4	2	1	0.8977	0.7826
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE7_A	chai1	51	48	44	4	2	1	0.8977	0.7826
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	native	51	48	43	5	1	0	0.9814	0.9773
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	af3	51	48	42	6	3	1	0.9405	0.8741
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	boltz2	51	48	42	6	2	1	0.9405	0.9091
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	9DE8_A	chai1	51	48	42	6	3	1	0.9405	0.8741
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	native	72	72	55	17	3	0	0.7155	0.7377
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	af3	72	72	57	15	7	6	0.7988	0.8633
 hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	boltz2	72	72	57	15	8	4	0.7883	0.7341
+hiv_1m7	SHAPE-MaP	genomic RNA (RASP: in vivo)	8UO6_B	chai1	72	72	51	21	9	8	0.732	0.7403
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	native	46	44	24	20	16	0	0.7698	0.825
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	af3	46	44	24	20	12	0	0.7698	0.6319
 ecoli_incell	SHAPE-MaP	in cells	9J4N_A	boltz2	46	44	24	20	16	0	0.7698	0.7
+ecoli_incell	SHAPE-MaP	in cells	9J4N_A	chai1	46	44	22	22	14	2	0.7407	0.691
 ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	native	76	76	44	32	20	0	0.6914	0.7689
+ecoli_incell	SHAPE-MaP	in cells	7EQJ_A	chai1	76	76	44	32	14	0	0.6914	0.7045
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	native	46	44	24	20	16	0	0.8052	0.7594
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	af3	46	44	24	20	12	0	0.8052	0.7656
 ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	boltz2	46	44	24	20	16	0	0.8052	0.7812
+ecoli_cellfree	SHAPE-MaP	cell-free	9J4N_A	chai1	46	44	22	22	14	2	0.7273	0.7951
 ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	native	76	76	44	32	20	0	0.4467	0.3581
+ecoli_cellfree	SHAPE-MaP	cell-free	7EQJ_A	chai1	76	76	44	32	14	0	0.4467	0.3918

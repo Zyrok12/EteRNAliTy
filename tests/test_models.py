@@ -336,6 +336,21 @@ def test_build_extended_new_sequences_per_early_cutoff(tmp_path, monkeypatch):
     assert list(again["extended_for"]) == ["chai1", "af3,chai1"]
 
 
+def test_add_clusters_takes_stage6_clusters_by_sequence():
+    from rnadata.targets import add_clusters
+    ext = pd.DataFrame({"pdb_id": ["7AAA", "7BBB"], "label_asym_id": ["A", "B"],
+                        "seqres_seq": ["GGGA", "CCCU"]})
+    s6 = pd.DataFrame({"seqres_seq": ["GGGA", "GGGA", "CCCU", "AAAA"],
+                       "clu100": ["u1", "u1", "u2", "u3"], "clu90": ["u1", "u1", "u3", "u3"],
+                       "clu80": ["u3", "u3", "u3", "u3"]})
+    out = add_clusters(ext, s6)
+    assert list(out["clu90"]) == ["u1", "u3"] and list(out["clu80"]) == ["u3", "u3"]
+    assert len(out) == 2                                       # duplicate stage 6 rows not repeated
+    with pytest.raises(ValueError, match="7CCC_A"):
+        add_clusters(pd.DataFrame({"pdb_id": ["7CCC"], "label_asym_id": ["A"],
+                                   "seqres_seq": ["UUUU"]}), s6)
+
+
 def test_similarity_queries_include_extended_targets(tmp_path, monkeypatch):
     import rnadata.model_similarity as ms
     from rnadata.config import load_config

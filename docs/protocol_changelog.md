@@ -199,3 +199,14 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Also:** two targets added to the probing check, 7LYF (dengue SHAPE-MaP) and 8TJX (Zika icSHAPE),
   for 16 in total.
 - **Unchanged:** predictions, TM-scores, RMSD, similarity groups.
+
+## 2026-12-11: sequence clusters for the extended targets (no protocol change)
+
+- **Change:** `rnadata extended-targets` now adds the stage 6 sequence clusters (`clu100`,
+  `clu90`, `clu80`) to `results/targets_extended.tsv`, looked up by SEQRES sequence.
+- **Reason:** stage 6 clustered every unique sequence once, MVP targets and references together,
+  so the extended targets already had clusters; the table simply did not carry them. The
+  per-cluster check can now cover every judged target, not only the MVP.
+- **Affected:** the `clu90` column of `results/af3/scores.tsv` and `results/chai1/scores.tsv`, and
+  the per-cluster numbers in the AF3 and Chai-1 reports. No TM-score, similarity value or
+  similarity group changes.

@@ -112,6 +112,20 @@ def build_extended(chains: pd.DataFrame, mvp: pd.DataFrame, cfg: dict, workers: 
     return pd.DataFrame(rows).sort_values(["length", "pdb_id"]).reset_index(drop=True)
 
 
+CLUSTER_COLS = ["clu100", "clu90", "clu80"]
+
+
+def add_clusters(ext: pd.DataFrame, stage6: pd.DataFrame) -> pd.DataFrame:
+    """The stage 6 sequence clusters (clu100/90/80) of each extended target, looked up by its
+    SEQRES sequence: stage 6 clustered every unique sequence once, MVP and references together,
+    so these are the same clusters as the MVP's."""
+    by_seq = stage6.drop_duplicates("seqres_seq").set_index("seqres_seq")[CLUSTER_COLS]
+    missing = sorted(target_key(ext[~ext["seqres_seq"].isin(by_seq.index)]))
+    if missing:
+        raise ValueError(f"{len(missing)} extended targets have no stage 6 cluster: {missing[:10]}")
+    return ext.drop(columns=CLUSTER_COLS, errors="ignore").join(by_seq, on="seqres_seq")
+
+
 def write_extended(ext: pd.DataFrame, cfg: dict, results: Path = RESULTS,
                    frozen_path: Path | None = None) -> None:
     """results/targets_extended.tsv (+ .fasta), natives in results/natives/, and the frozen list

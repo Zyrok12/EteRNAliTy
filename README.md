@@ -7,6 +7,10 @@ predict them with AlphaFold 3, Boltz-2, Chai-1, Protenix and OpenFold3. Each pre
 against the experimental structure. The score is then related to how similar the target is to the
 structures each model could have trained on.
 
+**Results:** [results/comparison/final_results.md](results/comparison/final_results.md) summarises
+all five models and compares them. Each model's full report is in
+`results/<model>/<model>_results.md`.
+
 ## Where things are
 
 | Folder | What it holds |

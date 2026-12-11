@@ -120,3 +120,39 @@ It is never chosen by comparing with the native.
 - **bf16:** Boltz-2 and Chai-1 compute in bf16, which the V100 does not support natively. It may
   be slow, or it may fail. The smoke test shows which; check `<model>_runs.tsv`.
 - **Chai-1:** RNA sequences containing `N` only produce a warning.
+
+## Problems met during setup, and their fixes
+
+The model reports keep only a one-line summary of these.
+
+- **AF3:**
+  1. It refused to start on the V100 until XLA flash attention was set (plus an XLA flag for
+     compute capability 7.x and unified memory for cards under 40 GB).
+  2. The resume check missed finished targets, because AF3 v3.0.5 keeps the job name's case and
+     adds a timestamp to repeated output folders.
+  3. Copying the top predictions into `results/` was manual until `af3-collect` took it over
+     (2026-12-04).
+- **Boltz-2:**
+  1. Its own weights downloader shows no progress, cannot resume, and takes a cut-off file for a
+     complete one; the first setup unpacked a truncated `mols.tar`. Setup now downloads the files
+     itself, resumes, checks each size against the server's, and unpacks again if an earlier
+     unpacking did not finish.
+  2. PyTorch without V100 kernels: see "V100 notes" above.
+- **Chai-1:**
+  1. Its own downloader has the same problems and leaves a temporary copy behind after each
+     failure. Setup downloads the six model components and the conformer cache (about 1.3 GB)
+     itself, at the paths `chai_lab` expects, and deletes those leftovers.
+  2. It refuses a non-empty output folder, so each call starts from an empty one; a call cut off
+     by the session limit is rerun cleanly.
+  3. ESM embeddings are off (`--no-use-esm-embeddings`): protein only, and a multi-GB download.
+- **Protenix:** the first smoke test failed twice on 22MW because its CUDA layer norm failed to
+  compile; `LAYERNORM_TYPE=torch` fixed it.
+- **OpenFold3:**
+  1. **Disk space:** the first install stopped with "No space left on device", because the uv
+     cache was on `/home`. Caches now go to `/tmp`, and setup checks free space first.
+  2. **Input format:** OpenFold3 0.5.1 rejects unknown fields in a chain; the input had a
+     `use_msas` field. Removing it fixed the inputs (the MSA server stays off).
+  3. **No V100 kernels:** the install pulled PyTorch 2.15.0 built for CUDA ≥ 12.8. Setup now
+     installs the newest PyTorch built for CUDA 12.6 (`models/common.sh`, for every model).
+
+Failed setup jobs are not in `<model>_runs.tsv`, which keeps each target's first successful job.
