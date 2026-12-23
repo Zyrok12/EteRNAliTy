@@ -270,3 +270,11 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
 - **Added at the same time:** the brief's primary analysis (68 monomers deposited on or after
   2023-06-01, AF3, Boltz-2 and Chai-1 against the same pre-2023-06-01 reference), in
   `evaluation/robustness.py` (`primary_set_*`).
+
+## 2026-12-23: steric-clash proxy (no protocol change)
+
+- **Added:** `evaluation/clash.py` counts heavy-atom pairs of residues at least 2 apart closer than
+  2.2 Å, for each prediction and its native (`results/<model>/clash.tsv`, `results/comparison/clash.tsv`).
+- **Reason:** the brief lists clash among the RNAdvisor metrics. RNAdvisor (Docker) and MolProbity
+  (hydrogens) were not run, so this is a proxy: compare the numbers with each other, not with
+  published clashscores.

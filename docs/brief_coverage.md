@@ -36,7 +36,7 @@ Each requirement of Brief 1 (Postic, M2 GENIOMHE RNA) and where it is met. Statu
 | RMSD | done | `scores.tsv` (US-align) |
 | INF | done | `results/<model>/base_pairs.tsv` (RNApolis; canonical and non-canonical) |
 | lDDT against the experimental structure | **done differently** | `results/<model>/lddt.tsv`, `src/rnadata/lddt.py`: our own implementation of the standard all-atom lDDT (15 Å, thresholds 0.5/1/2/4 Å), tested, not RNAdvisor (a Docker wrapper) |
-| Clash | not done | RNAdvisor's clash score was not run |
+| Clash | **done differently** | heavy-atom proxy (pairs closer than 2.2 Å, no hydrogens), not MolProbity's clashscore: `evaluation/clash.py`, `results/comparison/clash.tsv`, [robustness_results.md §9](../results/comparison/robustness_results.md) |
 | MMseqs2 and Infernal similarity, US-align structural similarity | done | `results/similarity_by_model.tsv` |
 | Primary analysis: 68 MVP monomers deposited on/after 2023-06-01, AF3, Boltz-2 and Chai-1, both curves, paired statistics | done | [robustness_results.md §8](../results/comparison/robustness_results.md), `primary_set_*.tsv` |
 | Curve against max sequence identity, with bootstrap intervals | done | [robustness_results.md §1](../results/comparison/robustness_results.md), `similarity_curves.tsv` |

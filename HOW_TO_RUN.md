@@ -58,6 +58,7 @@ python -m rnadata score boltz2                 # -> results/boltz2/scores.tsv (n
 python evaluation/model_analysis.py boltz2     # figures + numbers -> results/boltz2/figures/
 python evaluation/base_pairs.py boltz2         # base-pair INF -> results/boltz2/base_pairs.tsv
 python evaluation/lddt.py boltz2               # lDDT -> results/boltz2/lddt.tsv
+python evaluation/clash.py boltz2              # steric-clash proxy -> results/boltz2/clash.tsv
 python evaluation/compare_models.py            # every model so far -> results/comparison/
 python evaluation/robustness.py                # similarity curves, breakdowns -> results/comparison/
 python evaluation/case_studies.py             # five case studies -> results/comparison/case_studies.png

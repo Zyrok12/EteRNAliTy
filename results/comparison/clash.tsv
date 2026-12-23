@@ -1,0 +1,11 @@
+model	targets	n	native_with_clash	pred_with_clash	median_native_per_1000	median_pred_per_1000	median_pred_per_1000_right_fold	median_pred_per_1000_wrong_fold	mean_pred_clashes
+af3	own judged targets	165	31	150	0.0	6.272	5.024	7.712	26.212
+af3	targets new to every model	63	14	59	0.0	8.055	5.372	8.718	35.968
+boltz2	own judged targets	127	28	120	0.0	8.912	6.319	14.075	37.512
+boltz2	targets new to every model	63	14	59	0.0	12.318	6.423	16.998	53.0
+chai1	own judged targets	183	33	171	0.0	18.465	11.067	22.034	75.481
+chai1	targets new to every model	63	14	62	0.0	25.452	13.9	28.061	117.794
+protenix	own judged targets	63	14	57	0.0	6.032	4.162	10.75	34.508
+protenix	targets new to every model	63	14	57	0.0	6.032	4.162	10.75	34.508
+openfold3	own judged targets	63	14	58	0.0	9.406	4.902	11.312	42.079
+openfold3	targets new to every model	63	14	58	0.0	9.406	4.902	11.312	42.079

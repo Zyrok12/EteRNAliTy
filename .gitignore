@@ -57,8 +57,10 @@ desktop.ini
 !/HOW_TO_RUN.md
 !docs/protocol_changelog.md
 !docs/brief_coverage.md
+!docs/manuscript_notes.md
 !models/README.md
 !models/*/README.md
 !results/*/*_results.md
 !supplementary/*/*_results.md
 docs/*.html
+

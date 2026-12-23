@@ -340,6 +340,30 @@ predictions for most of these (they ran only on targets released from 2025-06-30
   The sequence axis is again weaker and non-monotone, with 5–7 targets in most bins.
 - **Same ranking as the main analysis** (Boltz-2 > AF3 > Chai-1), with wider intervals on 68 targets.
 
+## 9. Steric clashes
+
+A heavy-atom proxy, not MolProbity's clashscore (`src/rnadata/clash.py`, `tests/test_clash.py`):
+pairs of atoms from residues at least 2 apart in the numbering that lie closer than 2.2 Å.
+Without hydrogens the published clashscore cannot be reproduced, so the numbers compare the models
+with each other and with the experimental structure, not with other papers. Median clashes per
+1,000 heavy atoms (`clash.tsv`), on the targets new to all five models:
+
+| | Native | AF3 | Boltz-2 | Chai-1 | Protenix | OpenFold3 |
+|---|---|---|---|---|---|---|
+| Predictions with at least one clash | 14 of 63 | 59 | 59 | 62 | 57 | 58 |
+| Median clashes per 1,000 atoms | 0.0 | 8.1 | 12.3 | 25.5 | 6.0 | 9.4 |
+| Right folds | – | 5.4 | 6.4 | 13.9 | 4.2 | 4.9 |
+| Wrong folds | – | 8.7 | 17.0 | 28.1 | 10.8 | 11.3 |
+
+- **Every model clashes more than the native**, and about nine in ten of their predictions have at
+  least one clash against one in five of the natives.
+- **Chai-1 clashes most** (25.5 per 1,000 atoms, about three times AF3 and four times Protenix), and
+  **Protenix and AF3 least**.
+- **Wrong folds clash 1.6 to 2.7 times as much as right folds** in every model. The clashes are mostly
+  base-on-base overlaps (C2–N1, N1–N1) between residues far apart in the sequence, as in
+  collapsed or interpenetrating strands.
+- On each model's own judged targets Chai-1 is again highest and Protenix and AF3 lowest (`clash.tsv`).
+
 ## What was not done
 
 - **Seeds as a robustness check.** Only the top-ranked of the 15 candidates (3 seeds × 5 samples) is
@@ -347,8 +371,8 @@ predictions for most of these (they ran only on targets released from 2025-06-30
   MyDocker.
 - **Protenix with and without RNA MSA.** Only the single-sequence run exists. See
   [models/README.md](../../models/README.md).
-- **RNAdvisor itself** (a Docker wrapper) and its clash score. lDDT, INF and RMSD come from our own
-  code and RNApolis.
+- **RNAdvisor itself** (a Docker wrapper) and MolProbity's clashscore. lDDT and INF come from our own
+  code and RNApolis, and the clash numbers are a heavy-atom proxy (§9).
 - **Complexes with interface metrics** (the brief's stretch goal) and **CASP17 targets** (optional).
 
 ## Files
@@ -360,6 +384,7 @@ predictions for most of these (they ran only on targets released from 2025-06-30
 | `factor_tests.tsv` | the tests |
 | `pairwise.tsv` | paired comparisons with Wilcoxon p and bootstrap intervals |
 | `primary_set_curves.tsv`, `primary_set_curves.png`, `primary_set_pairwise.tsv` | the brief's primary analysis (68 monomers, §8) |
+| `clash.tsv` | steric-clash proxy per model (§9) |
 | `case_studies.png`, `case_studies.tsv` | the five case studies and every model's TM and lDDT on them |
 | `../rfam_types.tsv` | Rfam type of each family (Rfam REST API, release 15.2 at download; the family labels come from Rfam 15.1) |
 | `../<model>/lddt.tsv`, `../<model>/base_pairs.tsv` | lDDT and INF/pseudoknot per target |
