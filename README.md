@@ -27,7 +27,7 @@ released after its own training cutoff: AF3 165, Boltz-2 127, Chai-1 183, Proten
 | [src/rnadata/](src/rnadata/) | the Python package: data pipeline (stages 1–8), model inputs and outputs, scoring |
 | [scripts/](scripts/) | MyDocker setup and the data pipeline run (`setup_mydocker.sh`, `run_data.sh`, `mydocker_env.sh`) |
 | [models/](models/README.md) | the prediction models: `setup.sh`, `run.sh`, `status.sh` take the model name; one folder per model (AF3 in `models/af3/`) |
-| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `base_pairs.py <model>` (INF, pseudoknots), `lddt.py <model>`, `clash.py <model>`, `compare_models.py` (all models), `robustness.py` (similarity curves, breakdowns), `case_studies.py`, `icshape.py` (probing data) |
+| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `base_pairs.py <model>` (INF, pseudoknots), `lddt.py <model>`, `clash.py <model>`, `compare_models.py` (all models), `robustness.py` (similarity curves, breakdowns), `case_studies.py`, `manuscript_figures.py` (extra comparison figures), `icshape.py` (probing data) |
 | [results/](results/) | small shared tables: targets, natives, and one folder per model's predictions and scores |
 | [tests/](tests/) | offline tests: `python -m pytest` |
 | [docs/](docs/protocol_changelog.md) | [protocol_changelog.md](docs/protocol_changelog.md): every change since the protocol freeze, with its reason |

@@ -61,6 +61,7 @@ python evaluation/lddt.py boltz2               # lDDT -> results/boltz2/lddt.tsv
 python evaluation/clash.py boltz2              # steric-clash proxy -> results/boltz2/clash.tsv
 python evaluation/compare_models.py            # every model so far -> results/comparison/
 python evaluation/robustness.py                # similarity curves, breakdowns -> results/comparison/
+python evaluation/manuscript_figures.py      # extra comparison figures -> results/comparison/fig_*.png
 python evaluation/case_studies.py             # five case studies -> results/comparison/case_studies.png
 git add results && git commit -m "Boltz-2 results" && git push
 ```

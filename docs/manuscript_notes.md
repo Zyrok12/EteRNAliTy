@@ -260,18 +260,98 @@ AF3 / Boltz-2 / Chai-1 / Protenix / OpenFold3:
 - No complexes, no CASP17 targets, no RNAPro.
 - The reference-set boundary: similarity uses 90% cluster representatives for US-align.
 
-## 7. Figures and tables to reuse
+## 7. Figures
+
+Main-text candidates first (the claim each supports is named), then figures for a supplement. Every
+figure is a PNG in `results/comparison/` unless stated; the script that draws it is named under it.
+Regenerate the new ones with `python evaluation/manuscript_figures.py`.
+
+### Main text
+
+**Figure 1. Accuracy falls with structural similarity to earlier structures** (supports finding 1, §4.2).
+Median TM-score in bins of `max_tm` (bottom row) and of sequence identity (top row), with 95%
+cluster-bootstrap intervals; dashed line = right fold (TM > 0.45); hollow = fewer than 5 targets.
+The bottom row rises for every model and the top row does not rise as clearly.
+
+![Both similarity curves, all models](../results/comparison/similarity_curves.png)
+
+*(`evaluation/robustness.py`. The three-group version, `comparison_by_group.png`, is the simpler
+alternative for a first figure.)*
+
+![Median TM by similarity group](../results/comparison/comparison_by_group.png)
+
+**Figure 2. The brief's primary analysis** (§4.2): 68 monomers deposited on or after 2023-06-01, AF3,
+Boltz-2 and Chai-1, similarity against structures before 2023-06-01 for all three.
+
+![Primary set, both curves](../results/comparison/primary_set_curves.png)
+
+**Figure 3. Models compared on the same targets** (§4.3). Top: every model on the 63 targets new to
+all five (lines join one target; black ticks = medians). Bottom: paired mean TM differences with 95%
+intervals; blue = the interval excludes 0.
+
+![All models on the 63 shared targets](../results/comparison/comparison_shared.png)
+
+![Paired differences](../results/comparison/fig_pairwise_differences.png)
+
+*(`evaluation/compare_models.py`, `evaluation/manuscript_figures.py`.)*
+
+**Figure 4. Right helices, wrong fold** (§4.4). Median and interquartile range of lDDT, canonical INF
+and non-canonical INF for right and wrong folds. Wrong folds keep most helices (canonical INF 0.72–0.87)
+and lose almost all tertiary contacts (non-canonical INF 0.06–0.16, against 0.32–0.52 for right folds).
+
+![Local against global accuracy](../results/comparison/fig_local_vs_global.png)
+
+**Figure 5. Is a good prediction just copying the nearest earlier structure?** (§5, finding 3). Each
+dot is a target: x = TM-score of the closest earlier structure (the copy baseline), y = the model's TM.
+Blue dots are above the diagonal (the model beats the copy): 21 of 127 for Boltz-2. One panel per model
+in `results/<model>/figures/<model>_vs_nearest_structure.png`; Boltz-2 and Protenix (15 of 63, the most in
+proportion) are the ones to show.
+
+![Boltz-2 against the nearest earlier structure](../results/boltz2/figures/boltz2_vs_nearest_structure.png)
+
+![Protenix against the nearest earlier structure](../results/protenix/figures/protenix_vs_nearest_structure.png)
+
+**Figure 6. Confidence scores are not interchangeable** (§4.5). The model's pTM against the TM-score it
+earned. AF3's pTM is below 0.5 for 44 of its 56 right folds; 62 of Chai-1's 133 wrong folds have a pTM of 0.5 or more.
+
+![pTM against TM, all models](../results/comparison/fig_confidence.png)
+
+**Figure 7. Case studies** (§4.9). Native (grey) and each model's prediction (blue) for five targets
+chosen by rule: easy, hard, split (models disagree), novel (`max_tm` 0.44) and pseudoknot.
+
+![Case studies](../results/comparison/case_studies.png)
+
+### Supplement or second tier
+
+**Breakdowns** (§4.6): median TM by RNA length and by Rfam type, per model. Riboswitches and group I/II
+introns split the models; ribozymes (RNase P, hammerhead) are wrong for all; length is not monotone.
+
+![TM by length and Rfam type](../results/comparison/fig_breakdowns.png)
+
+**Clashes** (§4.8): heavy-atom clash proxy on the 63 shared targets, with the native structures.
+
+![Clash proxy](../results/comparison/fig_clash.png)
+
+**Cost against accuracy** (§4.8, finding 8): wall time and right folds on the 63 shared targets.
+
+![Cost against accuracy](../results/comparison/fig_cost_accuracy.png)
+
+**Per-model figures** in `results/<model>/figures/`: `<model>_by_similarity.png`,
+`<model>_confidence.png`, `<model>_runtime.png` (time and GPU memory against length),
+`<model>_similarity_curves.png`, `max_tm_distribution.png` (how similar the targets are to earlier
+structures; useful for the dataset description). Chemical probing: `supplementary/icshape/figures/<PDB>.png`
+(16 targets, reactivity against each model's pairing) and the table in
+`supplementary/icshape/icshape_results.md`.
+
+### Tables to reuse
 
 | Use | File |
 |---|---|
-| Accuracy by similarity group, all models | `results/comparison/comparison_by_group.png` |
-| Both similarity curves with intervals, all models | `results/comparison/similarity_curves.png` |
-| Brief's primary set, both curves | `results/comparison/primary_set_curves.png` |
-| All models on the 63 shared targets | `results/comparison/comparison_shared.png` |
-| Case studies | `results/comparison/case_studies.png` |
-| One model: TM by group, versus nearest earlier structure, confidence, runtime | `results/<model>/figures/` |
-| Probing-data comparison | `supplementary/icshape/figures/` |
-| Summary table, pairwise tests, breakdowns | `results/comparison/summary.tsv`, `pairwise.tsv`, `breakdowns.tsv` |
+| Summary, one row per model | `results/comparison/summary.tsv` |
+| Paired tests and bootstrap differences | `results/comparison/pairwise.tsv`, `primary_set_pairwise.tsv` |
+| Curves, breakdowns, factor tests | `similarity_curves.tsv`, `breakdowns.tsv`, `factor_tests.tsv` |
+| Clash and lDDT per target | `results/<model>/clash.tsv`, `lddt.tsv` |
+| Targets used | `results/targets_mvp.tsv`, `results/targets_extended.tsv`, `results/comparison/shared_targets.tsv` |
 
 ## 8. Reference candidates
 
