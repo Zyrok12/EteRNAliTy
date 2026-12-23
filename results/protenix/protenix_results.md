@@ -5,7 +5,7 @@ package), training cutoff 2025-06-30 · no MSA, no templates · definitions in
 [How the models were judged](../comparison/final_results.md#how-the-models-were-judged)*
 
 **In short:**
-- **Accuracy:** right fold (TM ≥ 0.45) for **37 of 63** targets, median TM 0.49.
+- **Accuracy:** right fold (TM > 0.45) for **37 of 63** targets, median TM 0.49.
 - **Similarity helps, less steeply than for the other models:** 17 of 28 seen targets right, 20
   of 31 related (ρ = 0.40 between `max_tm` and TM). Several seen targets are long RNAs it still
   gets wrong.

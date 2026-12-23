@@ -5,8 +5,8 @@ MSA, no templates · definitions in
 [How the models were judged](../comparison/final_results.md#how-the-models-were-judged)*
 
 **In short:**
-- **Accuracy:** right fold (TM ≥ 0.45) for **58 of 127** targets, median TM 0.42.
-- **Similarity decides, steeply:** 23 of 31 seen targets right (median TM 0.76), 35 of 61
+- **Accuracy:** right fold (TM > 0.45) for **57 of 127** targets, median TM 0.42.
+- **Similarity decides, steeply:** 23 of 31 seen targets right (median TM 0.76), 34 of 61
   related, **0 of 35 novel** (ρ = 0.67 between `max_tm` and TM). Sequence identity adds nothing
   once structural similarity is known.
 - **Sometimes beats a template:** closer to the native than the nearest earlier structure for
@@ -21,7 +21,7 @@ MSA, no templates · definitions in
 |---|---|
 | Targets | 127 (118 MVP + 9 extended) in 89 clusters at 90% identity |
 | Similarity groups (`max_tm` at 2023-06-01) | 35 novel · 61 related · 31 seen |
-| Median TM · right folds | 0.42 · 58 (46%) |
+| Median TM · right folds | 0.42 · 57 (45%) |
 | Base pairs, median INF | 0.93 canonical · 0.22 non-canonical · 0.74 all |
 | Spearman ρ with TM | `max_tm` 0.67 · `max_seqid` 0.45 · length 0.19 (p = 0.03) · pTM 0.82 · pLDDT 0.55 |
 | Runtime · peak memory · failures | 7.2 h (median 161 s per target) · 6.2 GB · 0 of 381 calls |
@@ -33,7 +33,7 @@ MSA, no templates · definitions in
 | Group | Targets | Median TM | Right fold | Median pTM |
 |---|---|---|---|---|
 | novel | 35 | 0.28 | 0 (0%) | 0.39 |
-| related | 61 | 0.49 | 35 (57%) | 0.51 |
+| related | 61 | 0.49 | 34 (56%) | 0.51 |
 | seen | 31 | 0.76 | 23 (74%) | 0.58 |
 
 Being released after the cutoff does not make an RNA new: 31 targets are near-copies of an
@@ -42,12 +42,12 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 
 | Check | Result (novel → related → seen) |
 |---|---|
-| One value per 90% cluster (89 clusters) | median TM 0.27 → 0.48 → 0.72; right 0 of 29, 23 of 40, 16 of 20 |
+| One value per 90% cluster (89 clusters) | median TM 0.27 → 0.48 → 0.72; right 0 of 29, 22 of 40, 16 of 20 |
 | Length and homomers in one model | only `max_tm` matters (coefficient 0.83, p = 7 × 10⁻¹⁷); length p = 0.36, homomer p = 0.78 |
-| Monomers only | median TM 0.23 → 0.50 → 0.77; right 0 of 11, 21 of 36, 19 of 25 |
+| Monomers only | median TM 0.23 → 0.50 → 0.77; right 0 of 11, 20 of 36, 19 of 25 |
 | Related/seen boundary at 0.65 or 0.75 | seen still higher: 0.58 vs 0.46 (p = 0.001); 0.81 vs 0.48 (p = 1 × 10⁻⁶) |
 | `max_seqid` and `max_tm` together | only `max_tm` matters (p = 3 × 10⁻¹³; `max_seqid` p = 0.6) |
-| MVP vs extended targets | median TM 0.43 vs 0.31; right 55 of 118 vs 3 of 9 |
+| MVP vs extended targets | median TM 0.43 vs 0.31; right 54 of 118 vs 3 of 9 |
 
 **Per target:**
 - **Best:** five group II introns (TM 0.96–0.98), all with near-copies before the cutoff, and four
@@ -82,7 +82,7 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 - **Over-confident sometimes:** 9 of the 58 targets with pTM ≥ 0.5 are wrong, with pTM
   0.51–0.58 and TM 0.26–0.44. Eight are aptamers, riboswitches or scaffolds of 160 nt or less;
   the ninth is the 210-nt cobalamin riboswitch dimer strand 8SA3.
-- **Under-confident sometimes:** 9 of the 69 targets with pTM < 0.5 are right, such as 8TJX (TM
+- **Under-confident sometimes:** 8 of the 69 targets with pTM < 0.5 are right, such as 8TJX (TM
   0.91, pTM 0.49) and the coxsackievirus cloverleaf (8SP9, TM 0.70, pTM 0.49).
 - **pLDDT is less useful** (ρ = 0.55).
 
@@ -94,7 +94,7 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 | related | 61 | 0.72 | 0.93 | 0.22 |
 | seen | 31 | 0.81 | 0.97 | 0.52 |
 
-- **Helices:** canonical INF 0.97 on right folds, still 0.87 on wrong ones (52 of 69 wrong folds
+- **Helices:** canonical INF 0.97 on right folds, still 0.87 on wrong ones (53 of 70 wrong folds
   ≥ 0.7).
 - **Tertiary contacts:** non-canonical INF 0.52 on right folds, 0.07 on wrong ones.
 - **Single strands of a duplex** (23JY, 9VSN, 8TSV, 8VFS) have no pair within the chain, so their
@@ -104,12 +104,12 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 
 Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
 
-- **Overall:** median TM 0.42 [0.36–0.52]; right fold 58 of 127 (46%, 34–57%).
+- **Overall:** median TM 0.42 [0.36–0.52]; right fold 57 of 127 (45%, 34–56%).
 
 | Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
 |---|---|---|---|---|
 | novel | 35 | 0.28 [0.23–0.32] | 0 of 35 (0%, 0–0%) | 0.63 |
-| related | 61 | 0.49 [0.37–0.55] | 35 of 61 (57%, 40–73%) | 0.70 |
+| related | 61 | 0.49 [0.37–0.55] | 34 of 61 (56%, 38–72%) | 0.70 |
 | seen | 31 | 0.76 [0.50–0.85] | 23 of 31 (74%, 54–93%) | 0.79 |
 
 - **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.70 all-atom and 0.73 on C3' atoms. Right folds 0.80, wrong folds 0.63; ρ(lDDT, TM) = 0.82. lDDT credits correct local geometry that a wrong global fold hides.

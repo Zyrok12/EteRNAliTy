@@ -9,7 +9,7 @@ Each requirement of Brief 1 (Postic, M2 GENIOMHE RNA) and where it is met. Statu
 |---|---|---|
 | RCSB query: RNA, resolution ≤ 4 Å, 20–500 nt, no nucleotide-only ligands | done | `config/dataset.yaml`, `src/rnadata/query.py`, `filters.py` |
 | Keep deposition and release date of every entry | done | `results/metadata.tsv` (`deposit_date`, `release_date`) |
-| Primary set by deposition date, release-date rule as sensitivity | **done differently** | All five models are judged by release date since 2026-12-11, because every cutoff is a release date ([changelog](protocol_changelog.md)). The MVP is the 118 targets deposited on or after 2023-06-01; the deposition rule is recomputed inside each model's judged set in [robustness_results.md §5](../results/comparison/robustness_results.md) |
+| Primary set: monomers deposited on/after the latest cutoff (2023-06-01); release-date rule as sensitivity | **done** (primary set) and **done differently** (all-model analysis) | All five models are judged by release date since 2026-12-11, because every cutoff is a release date ([changelog](protocol_changelog.md)). The MVP is the 118 targets deposited on or after 2023-06-01; the deposition rule is recomputed inside each model's judged set in [robustness_results.md §5](../results/comparison/robustness_results.md) |
 | Cutoff of each model and its date semantics, primary cutoff = latest | done | `config/dataset.yaml`; [final_results.md](../results/comparison/final_results.md) (How the models were judged) |
 | Reference set: RNA chains released before the cutoff | done | `results/reference.tsv`, `results/similarity_by_model.tsv` |
 | Clustering as in RNA3DB (sequence and structure), Rfam family labels | done | `src/rnadata/cluster.py` (MMseqs2 100/90/80%, Infernal against Rfam 15.1) |
@@ -32,12 +32,13 @@ Each requirement of Brief 1 (Postic, M2 GENIOMHE RNA) and where it is met. Statu
 
 | Requirement | Status | Where |
 |---|---|---|
-| TM-score (US-align), fraction with TM > 0.45 | done | `results/<model>/scores.tsv` |
+| TM-score (US-align), fraction with TM > 0.45 (strictly greater, since 2026-12-23) | done | `results/<model>/scores.tsv` |
 | RMSD | done | `scores.tsv` (US-align) |
 | INF | done | `results/<model>/base_pairs.tsv` (RNApolis; canonical and non-canonical) |
 | lDDT against the experimental structure | **done differently** | `results/<model>/lddt.tsv`, `src/rnadata/lddt.py`: our own implementation of the standard all-atom lDDT (15 Å, thresholds 0.5/1/2/4 Å), tested, not RNAdvisor (a Docker wrapper) |
 | Clash | not done | RNAdvisor's clash score was not run |
 | MMseqs2 and Infernal similarity, US-align structural similarity | done | `results/similarity_by_model.tsv` |
+| Primary analysis: 68 MVP monomers deposited on/after 2023-06-01, AF3, Boltz-2 and Chai-1, both curves, paired statistics | done | [robustness_results.md §8](../results/comparison/robustness_results.md), `primary_set_*.tsv` |
 | Curve against max sequence identity, with bootstrap intervals | done | [robustness_results.md §1](../results/comparison/robustness_results.md), `similarity_curves.tsv` |
 | Curve against max TM-score to a pre-cutoff structure, with intervals | done | same |
 | Paired Wilcoxon between tools | done | `results/comparison/pairwise.tsv` |

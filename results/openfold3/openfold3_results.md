@@ -5,7 +5,7 @@
 in [How the models were judged](../comparison/final_results.md#how-the-models-were-judged)*
 
 **In short:**
-- **Accuracy:** right fold (TM ≥ 0.45) for **24 of 63** targets, median TM 0.36.
+- **Accuracy:** right fold (TM > 0.45) for **24 of 63** targets, median TM 0.36.
 - **Length matters as much as similarity:** 17 of the 33 targets under 100 nt right, 4 of the 24
   of 200 nt or more (ρ = −0.36 with length). `max_tm` alone does not follow accuracy (ρ = 0.18),
   because many long targets with near-copies are wrong. Taken together, both matter.

@@ -2,7 +2,7 @@
 
 US-align -mol RNA -TMscore 1: residues are paired by position (prediction and native share the
 SEQRES numbering), the prediction is superposed on the native, and the TM-score is normalised by
-the native's length. TM >= 0.45 = same RNA fold.
+the native's length. TM > 0.45 = same RNA fold (strictly greater: a TM of exactly 0.45 is not a right fold).
 
 Option A: each model is judged only on the targets new to it (column new_to_model): the MVP targets
 released on/after its own training cutoff, plus its extended targets (src/rnadata/targets.py).
@@ -25,7 +25,9 @@ from .tools import run_tool
 
 RESULTS = REPO_ROOT / "results"
 GOOD_FOLD = 0.45
-# similarity groups by max_tm: no earlier structure with the same fold / related fold / near-copy
+# similarity groups by max_tm: no earlier structure with the same fold / related fold / near-copy.
+# No target has a max_tm of exactly 0.45 or 0.70, so the boundary side does not matter (a fold is the
+# same when TM > 0.45, so strictly "novel" is max_tm <= 0.45).
 GROUPS = [(0.0, 0.45, "novel"), (0.45, 0.70, "related"), (0.70, float("inf"), "seen")]
 COLUMNS = ["target_id", "model", "target_set", "length", "context", "clu90", "new_to_model",
            "tm", "rmsd", "right_fold", "beats_nearest", "ranking_score", "ptm", "plddt",
@@ -117,7 +119,7 @@ def score_model(model: str, targets: pd.DataFrame, cfg: dict, results: Path = RE
         rows.append({"target_id": tid, "model": model, "target_set": t.get("target_set", "mvp"),
                      "length": t.get("length"), "context": t.get("context"), "clu90": t.get("clu90"),
                      "new_to_model": bool(new[tid]), "tm": tm, "rmsd": rmsd,
-                     "right_fold": tm >= GOOD_FOLD})
+                     "right_fold": tm > GOOD_FOLD})
     df = pd.DataFrame(rows, columns=COLUMNS[:10])
     df = df.merge(confidences(model, df["target_id"].tolist(), results), on="target_id", how="left")
     df = df.merge(model_similarity(model, results), on="target_id", how="left")

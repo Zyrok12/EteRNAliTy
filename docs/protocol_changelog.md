@@ -256,3 +256,17 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   every `base_pairs.tsv` were recomputed and are identical to the previous ones.
 - **Not run:** seeds as a robustness check (only the top-ranked candidate is kept in the
   repository) and Protenix with its RNA MSA (needs MyDocker).
+
+## 2026-12-23: a right fold is TM > 0.45, strictly (protocol change)
+
+- **Change:** `right_fold` is `tm > 0.45`; it was `tm >= 0.45`. The brief's metric is "TM-score > 0.45".
+  "No earlier structure of the same fold" accordingly means `max_tm <= 0.45`.
+- **Effect:** one prediction changes, Boltz-2 on 9HRF_A (TM 0.4500 as stored to four decimals):
+  Boltz-2 right folds 58 to 57 of 127 (46% to 45%), related 35 to 34 of 61, MVP 55 to 54 of 118,
+  and 24 to 23 on the 63 shared targets. No other model has a TM of exactly 0.45. No TM-score,
+  similarity group, INF, lDDT or pTM changes, and no `max_tm` or `max_seqid` equals 0.45 or 0.70.
+- **Affected:** `results/boltz2/scores.tsv`, `results/comparison/*` and the reports of Boltz-2 and the
+  comparison. Boltz-2 pTM < 0.5 among right folds 9 to 8 of 57. All analyses were rerun.
+- **Added at the same time:** the brief's primary analysis (68 monomers deposited on or after
+  2023-06-01, AF3, Boltz-2 and Chai-1 against the same pre-2023-06-01 reference), in
+  `evaluation/robustness.py` (`primary_set_*`).

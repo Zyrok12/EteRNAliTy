@@ -18,6 +18,11 @@ released before its own cutoff, as in evaluation/model_analysis.py. Writes to re
     factor_tests.tsv         one test per breakdown (Mann-Whitney for two levels, Kruskal-Wallis else)
 and results/<model>/figures/<model>_similarity_curves.png.
 
+It also runs the brief's own primary analysis (primary_set): the MVP monomers deposited on or after
+the primary cutoff (2023-06-01), the same targets for AF3, Boltz-2 and Chai-1, with similarity
+measured against structures released before that date for all three (so, unlike the rest, not
+against each model's own cutoff). Writes primary_set_curves.tsv/.png and primary_set_pairwise.tsv.
+
 Intervals are percentile bootstrap intervals that resample 90% sequence clusters (rnadata.bootstrap),
 because near-identical targets are not independent. A bin with fewer than MIN_CI targets gets no
 interval. The curves and tests describe association with similarity, not memorisation: the training
@@ -94,12 +99,12 @@ def stats(d: pd.DataFrame) -> dict:
     """Median TM and share of right folds with cluster-bootstrap intervals, plus median lDDT/INF."""
     n = len(d)
     row = {"n": n, "clusters": d.clu90.nunique(), "median_tm": d.tm.median() if n else np.nan,
-           "tm_lo": np.nan, "tm_hi": np.nan, "right_fold": int((d.tm >= GOOD_FOLD).sum()),
-           "frac_right": float((d.tm >= GOOD_FOLD).mean()) if n else np.nan, "frac_lo": np.nan,
+           "tm_lo": np.nan, "tm_hi": np.nan, "right_fold": int((d.tm > GOOD_FOLD).sum()),
+           "frac_right": float((d.tm > GOOD_FOLD).mean()) if n else np.nan, "frac_lo": np.nan,
            "frac_hi": np.nan}
     if n >= MIN_CI:
         row["tm_lo"], row["tm_hi"] = cluster_bootstrap(d.tm, d.clu90, np.median)
-        row["frac_lo"], row["frac_hi"] = cluster_bootstrap((d.tm >= GOOD_FOLD).astype(float), d.clu90, np.mean)
+        row["frac_lo"], row["frac_hi"] = cluster_bootstrap((d.tm > GOOD_FOLD).astype(float), d.clu90, np.mean)
     for col in ("lddt_all", "inf_wc", "inf_nwc"):
         row[f"median_{col}"] = d[col].median() if col in d and n else np.nan
     return row
@@ -168,7 +173,8 @@ def breakdowns(d: pd.DataFrame, model: str) -> tuple[list[dict], list[dict]]:
     return rows, tests
 
 
-def fig_curves(df: pd.DataFrame, models: list[str], out) -> None:
+def fig_curves(df: pd.DataFrame, models: list[str], out,
+               title="Median TM-score by similarity to structures before each model's own cutoff") -> None:
     fig, axes = plt.subplots(2, len(models), figsize=(2.9 * len(models) + 0.6, 6.0), sharey=True,
                              squeeze=False)
     for c, m in enumerate(models):
@@ -193,12 +199,41 @@ def fig_curves(df: pd.DataFrame, models: list[str], out) -> None:
                 ax.set_title(NAMES[m], loc="left", fontsize=10, color=INK)
             if c == 0:
                 ax.set_ylabel("median TM-score vs native")
-    fig.suptitle("Median TM-score by similarity to structures before each model's own cutoff "
-                 "(95% bootstrap interval; hollow = fewer than 5 targets, no interval)", x=0.01,
+    fig.suptitle(f"{title} (95% bootstrap interval; hollow = fewer than 5 targets, no interval)", x=0.01,
                  ha="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
+
+
+def primary_set(out) -> None:
+    """The brief's primary analysis: MVP monomers deposited on/after the primary cutoff, the same
+    targets for AF3, Boltz-2 and Chai-1 (the models with predictions for all 118 MVP targets),
+    similarity against structures released before that cutoff (Boltz-2's similarity columns)."""
+    from rnadata.config import load_config, primary_cutoff
+    from rnadata.evaluation import pairwise
+    cutoff = primary_cutoff(load_config()).isoformat()
+    ref = read_scores("boltz2").set_index("target_id")
+    t = pd.concat([pd.read_csv(RESULTS / f"targets_{s}.tsv", sep="\t") for s in ("mvp", "extended")])
+    t["target_id"] = t.pdb_id + "_" + t.label_asym_id
+    t = t.set_index("target_id")
+    ids = [i for i in ref.index if ref.loc[i, "target_set"] == "mvp" and t.loc[i, "context"] == "rna_monomer"
+           and t.loc[i, "deposit_date"] >= cutoff]
+    models = [m for m in ("af3", "boltz2", "chai1")]
+    scores, rows = {}, []
+    for m in models:
+        s = read_scores(m).set_index("target_id").loc[ids].copy()
+        for c in ("cutoff", "max_seqid", "max_tm", "max_tm_ref", "similarity_group"):
+            s[c] = ref.loc[ids, c]
+        s["new_to_model"] = True
+        scores[m] = s.reset_index()
+        rows += curves(scores[m], m)
+    cur = pd.DataFrame(rows)
+    cur.round(4).to_csv(out / "primary_set_curves.tsv", sep="\t", index=False, lineterminator="\n")
+    pairwise(scores).round(4).to_csv(out / "primary_set_pairwise.tsv", sep="\t", index=False, lineterminator="\n")
+    fig_curves(cur, models, out / "primary_set_curves.png",
+               f"Primary set: {len(ids)} monomers deposited on/after {cutoff}; similarity to structures before it")
+    print(f"primary set: {len(ids)} targets, {scores['boltz2'].clu90.nunique()} clusters")
 
 
 def main() -> None:
@@ -225,6 +260,7 @@ def main() -> None:
                      (pd.DataFrame(test_rows), "factor_tests")):
         df.round(4).to_csv(out / f"{name}.tsv", sep="\t", index=False, lineterminator="\n")
     fig_curves(cur, list(data), out / "similarity_curves.png")
+    primary_set(out)
     for m in data:
         (RESULTS / m / "figures").mkdir(parents=True, exist_ok=True)
         fig_curves(cur, [m], RESULTS / m / "figures" / f"{m}_similarity_curves.png")

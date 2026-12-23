@@ -68,7 +68,7 @@ def fig_shared(shared: pd.DataFrame, out) -> None:
         y = shared[m].to_numpy(dtype=float)
         ax.scatter(np.full(len(y), i), y, s=20, color=BLUE["related"], edgecolor="white", lw=0.5, zorder=3)
         ax.plot([i - 0.25, i + 0.25], [np.median(y)] * 2, color=INK, lw=2, zorder=4)
-        ax.text(i, 1.02, f"{(y >= GOOD_FOLD).sum()} of {len(y)}\nright fold", ha="center", va="bottom", fontsize=8.5)
+        ax.text(i, 1.02, f"{(y > GOOD_FOLD).sum()} of {len(y)}\nright fold", ha="center", va="bottom", fontsize=8.5)
     ax.axhline(GOOD_FOLD, color=INK2, lw=1, ls=(0, (4, 3)))
     ax.set_xticks(x, [NAMES[m] for m in models])
     ax.set_ylim(0, 1.14)

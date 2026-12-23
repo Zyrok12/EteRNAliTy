@@ -132,7 +132,7 @@ def pairwise(scores: dict[str, pd.DataFrame], n_boot: int = N_BOOT) -> pd.DataFr
         d_lo, d_hi = cluster_bootstrap(diff, clu, np.median, n_boot)
         rows.append({"model_a": a, "model_b": b, "shared": len(both),
                      "median_tm_a": x.median(), "median_tm_b": y.median(),
-                     "right_fold_a": int((x >= GOOD_FOLD).sum()), "right_fold_b": int((y >= GOOD_FOLD).sum()),
+                     "right_fold_a": int((x > GOOD_FOLD).sum()), "right_fold_b": int((y > GOOD_FOLD).sum()),
                      "a_better": int((diff > 0).sum()), "b_better": int((diff < 0).sum()),
                      "wilcoxon_p": p,
                      "mean_diff": diff.mean(), "mean_diff_lo": m_lo, "mean_diff_hi": m_hi,

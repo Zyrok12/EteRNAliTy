@@ -1,0 +1,4 @@
+model_a	model_b	shared	median_tm_a	median_tm_b	right_fold_a	right_fold_b	a_better	b_better	wilcoxon_p	mean_diff	mean_diff_lo	mean_diff_hi	median_diff	median_diff_lo	median_diff_hi
+af3	boltz2	68	0.4005	0.4954	27	36	17	51	0.0	-0.1039	-0.158	-0.0529	-0.0758	-0.1126	-0.0399
+af3	chai1	68	0.4005	0.3177	27	18	44	24	0.0034	0.0553	0.0045	0.1065	0.0484	0.0014	0.1022
+boltz2	chai1	68	0.4954	0.3177	36	18	64	4	0.0	0.1592	0.1116	0.2155	0.1038	0.0746	0.1216

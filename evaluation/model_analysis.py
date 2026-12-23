@@ -55,7 +55,7 @@ def fig_similarity_hist(d: pd.DataFrame, name: str, cutoff: str, fig_dir) -> Non
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=9)
     ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    ax.set_title(f"{name}: {(d.max_tm < GOOD_FOLD).sum()} of {len(d)} targets have no earlier "
+    ax.set_title(f"{name}: {(d.max_tm <= GOOD_FOLD).sum()} of {len(d)} targets have no earlier "
                  "structure with the same fold", loc="left", fontsize=11, color=INK)
     fig.savefig(fig_dir / "max_tm_distribution.png")
     plt.close(fig)
@@ -72,7 +72,7 @@ def fig_by_group(d: pd.DataFrame, name: str, model: str, fig_dir) -> None:
         ax.scatter(x, y, s=22, color=BLUE[g], alpha=0.85, edgecolor="white", linewidth=0.6, zorder=3)
         ax.plot([i - 0.28, i + 0.28], [np.median(y)] * 2, color=INK, lw=2, zorder=4)
         ax.text(i + 0.31, np.median(y), f"median {np.median(y):.2f}", va="center", fontsize=9, color=INK)
-        ax.text(i, 0.97, f"{(y >= GOOD_FOLD).sum()} of {len(y)} right fold", ha="center", fontsize=9, color=INK)
+        ax.text(i, 0.97, f"{(y > GOOD_FOLD).sum()} of {len(y)} right fold", ha="center", fontsize=9, color=INK)
     ax.axhline(GOOD_FOLD, color=INK2, lw=1, ls=(0, (4, 3)), zorder=1)
     ax.text(-0.47, GOOD_FOLD + 0.012, "TM 0.45: right fold", ha="left", fontsize=8.5, color=INK2)
     labels = [f"{g}\nmax_tm {lo:.2f}–{min(hi, 1):.2f}\n(n = {(d.similarity_group == g).sum()})"
@@ -134,7 +134,7 @@ def fig_confidence(d: pd.DataFrame, name: str, model: str, fig_dir) -> None:
         ax.scatter(s[conf], s.tm, s=22, color=BLUE[g], edgecolor="white", lw=0.6, label=g, zorder=3)
     ax.axhline(GOOD_FOLD, color=INK2, lw=1, ls=(0, (4, 3)))
     ax.axvline(cut, color=INK2, lw=1, ls=(0, (4, 3)))
-    wrong_conf = ((d[conf] >= cut) & (d.tm < GOOD_FOLD)).sum()
+    wrong_conf = ((d[conf] >= cut) & (d.tm <= GOOD_FOLD)).sum()
     ax.text(0.98, 0.05, f"confident but wrong: {wrong_conf}", fontsize=9, color=INK,
             transform=ax.transAxes, ha="right")
     ax.set_ylim(0, 1.0)
@@ -173,13 +173,13 @@ def fig_runtime(t: pd.DataFrame, name: str, model: str, fig_dir) -> None:
 def summary(d: pd.DataFrame, name: str) -> None:
     print(f"\n{name}: {len(d)} judged targets ({d.target_set.value_counts().to_dict()})")
     print(d.groupby("target_set").agg(n=("tm", "size"), median=("tm", "median"),
-                                      right_fold=("tm", lambda x: (x >= GOOD_FOLD).sum()),
+                                      right_fold=("tm", lambda x: (x > GOOD_FOLD).sum()),
                                       max_tm=("max_tm", "median")).round(3).to_string())
-    print(f"all | median TM {d.tm.median():.3f} | right fold {(d.tm >= GOOD_FOLD).sum()} | "
+    print(f"all | median TM {d.tm.median():.3f} | right fold {(d.tm > GOOD_FOLD).sum()} | "
           f"rho(max_tm, TM) {spearmanr(d.max_tm, d.tm).statistic:.2f} | "
           f"beats nearest {(d.tm > d.max_tm).sum()}: {d.loc[d.tm > d.max_tm, 'target_id'].tolist()}")
     print(d.groupby("similarity_group").agg(n=("tm", "size"), median=("tm", "median"),
-                                            right_fold=("tm", lambda x: (x >= GOOD_FOLD).sum()),
+                                            right_fold=("tm", lambda x: (x > GOOD_FOLD).sum()),
                                             ptm=("ptm", "median"), length=("length", "median"),
                                             homomer=("context", lambda x: (x == "rna_homomer").mean()),
                                             clusters=("clu90", "nunique")).round(3).to_string())
@@ -197,12 +197,12 @@ def summary(d: pd.DataFrame, name: str) -> None:
                         labels=[g for _, _, g in GROUPS])
         print("per 90% cluster:", c.groupby("g", observed=True).agg(
               n=("tm", "size"), median=("tm", "median"),
-              right=("tm", lambda x: (x >= GOOD_FOLD).sum())).round(3).to_dict("index"),
+              right=("tm", lambda x: (x > GOOD_FOLD).sum())).round(3).to_dict("index"),
               f"rho {spearmanr(c.max_tm, c.tm).statistic:.2f}")
     mono = d[d.context == "rna_monomer"]
     print("monomers only:", mono.groupby("similarity_group").agg(
           n=("tm", "size"), median=("tm", "median"),
-          right=("tm", lambda x: (x >= GOOD_FOLD).sum())).round(2).to_dict("index"))
+          right=("tm", lambda x: (x > GOOD_FOLD).sum())).round(2).to_dict("index"))
     if len(d) >= 10:
         import statsmodels.formula.api as smf
         m = smf.ols("tm ~ max_tm + np.log(length) + I(context == 'rna_homomer')", data=d).fit()
@@ -210,19 +210,19 @@ def summary(d: pd.DataFrame, name: str) -> None:
     seen_threshold_check(d)
     conf = d.ptm if d.ptm.notna().any() else d.plddt / 100
     print(f"confidence: rho(conf, TM) {spearmanr(conf, d.tm, nan_policy='omit').statistic:.2f}, "
-          f"right folds with conf < 0.5: {((d.tm >= GOOD_FOLD) & (conf < 0.5)).sum()} of {(d.tm >= GOOD_FOLD).sum()}")
+          f"right folds with conf < 0.5: {((d.tm > GOOD_FOLD) & (conf < 0.5)).sum()} of {(d.tm > GOOD_FOLD).sum()}")
 
 
 def seen_threshold_check(d: pd.DataFrame, cuts=(0.65, 0.70, 0.75)) -> None:
     """Sensitivity of the related/seen boundary (0.70 is our own convention; 0.45 is RNA-align's)."""
     print("seen threshold check (related/seen boundary):")
     for cut in cuts:
-        rel, seen = d[(d.max_tm >= GOOD_FOLD) & (d.max_tm < cut)], d[d.max_tm >= cut]
+        rel, seen = d[(d.max_tm > GOOD_FOLD) & (d.max_tm < cut)], d[d.max_tm >= cut]
         p = (f"{mannwhitneyu(rel.tm, seen.tm).pvalue:.1e}"
              if min(len(rel), len(seen)) >= MIN_GROUP else "n/a")
         print(f"  {cut:.2f}: related n={len(rel)} median {rel.tm.median():.2f} right "
-              f"{(rel.tm >= GOOD_FOLD).sum()} | seen n={len(seen)} median {seen.tm.median():.2f} "
-              f"right {(seen.tm >= GOOD_FOLD).sum()} | related vs seen p={p}")
+              f"{(rel.tm > GOOD_FOLD).sum()} | seen n={len(seen)} median {seen.tm.median():.2f} "
+              f"right {(seen.tm > GOOD_FOLD).sum()} | related vs seen p={p}")
 
 
 def runtime_summary(t: pd.DataFrame, name: str) -> None:

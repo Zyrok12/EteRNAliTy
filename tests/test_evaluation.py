@@ -62,7 +62,7 @@ def _scores(model, tms, judged=None):
     return pd.DataFrame({"target_id": [f"T{i}" for i in range(n)], "model": model,
                          "new_to_model": judged if judged is not None else [True] * n,
                          "clu90": [f"c{i // 2}" for i in range(n)], "tm": tms,
-                         "right_fold": [t >= 0.45 for t in tms],
+                         "right_fold": [t > 0.45 for t in tms],
                          "beats_nearest": [t > 0.5 for t in tms], "ptm": tms, "cutoff": "2021-09-30",
                          "max_tm": [0.3, 0.5, 0.6, 0.8, 0.9, 0.95][:n],
                          "similarity_group": ["novel", "related", "related", "seen", "seen", "seen"][:n]})

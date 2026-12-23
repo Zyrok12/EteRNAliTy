@@ -19,7 +19,7 @@ import pandas as pd
 
 from rnadata.evaluation import NAMES, judged, read_scores
 from rnadata.lddt import lddt_files
-from rnadata.scoring import RESULTS, prediction_path
+from rnadata.scoring import GOOD_FOLD, RESULTS, prediction_path
 
 
 def run(model: str) -> None:
@@ -43,8 +43,8 @@ def run(model: str) -> None:
     print("all:", d.agg({"lddt_all": "median", "lddt_c3": "median"}).round(2).to_dict())
     from scipy.stats import spearmanr
     print(f"rho(lddt_all, TM) {spearmanr(d.lddt_all, d.tm, nan_policy='omit').statistic:.2f} | "
-          f"wrong fold (TM < 0.45): median lddt_all "
-          f"{d.loc[d.tm < 0.45, 'lddt_all'].median():.2f}, right fold {d.loc[d.tm >= 0.45, 'lddt_all'].median():.2f}")
+          f"wrong fold (TM <= 0.45): median lddt_all "
+          f"{d.loc[d.tm <= GOOD_FOLD, 'lddt_all'].median():.2f}, right fold {d.loc[d.tm > GOOD_FOLD, 'lddt_all'].median():.2f}")
 
 
 def main() -> None:

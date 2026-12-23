@@ -124,8 +124,8 @@ def run(model: str) -> None:
                inf_nwc=("inf_nwc", "median"))
     print(d.groupby("similarity_group").agg(**agg).round(2).to_string())
     print("all:", d.agg({"inf_all": "median", "inf_wc": "median", "inf_nwc": "median"}).round(2).to_dict())
-    right = d.tm >= GOOD_FOLD
-    print("right fold (TM >= 0.45):", d[right].agg({"inf_wc": "median", "inf_nwc": "median"}).round(2).to_dict(),
+    right = d.tm > GOOD_FOLD
+    print("right fold (TM > 0.45):", d[right].agg({"inf_wc": "median", "inf_nwc": "median"}).round(2).to_dict(),
           "| wrong fold:", d[~right].agg({"inf_wc": "median", "inf_nwc": "median"}).round(2).to_dict())
     print(f"wrong fold but inf_wc >= 0.7: {int((~right & (d.inf_wc >= 0.7)).sum())} of {int((~right).sum())}")
     from scipy.stats import spearmanr

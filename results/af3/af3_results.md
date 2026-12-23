@@ -5,7 +5,7 @@ no MSA, no templates · definitions in
 [How the models were judged](../comparison/final_results.md#how-the-models-were-judged)*
 
 **In short:**
-- **Accuracy:** right fold (TM ≥ 0.45) for **56 of 165** targets, median TM 0.37.
+- **Accuracy:** right fold (TM > 0.45) for **56 of 165** targets, median TM 0.37.
 - **Similarity decides:** 30 of 47 seen targets right, 25 of 70 related, **1 of 48 novel**
   (ρ = 0.64 between `max_tm` and TM). Structural similarity matters; sequence identity adds
   nothing once it is known.

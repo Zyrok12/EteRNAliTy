@@ -1,6 +1,6 @@
 model	cutoff	judged	median_tm	right_fold	right_fold_pct	beats_nearest	rho_max_tm_tm	median_ptm	rho_ptm_tm	no_similarity	novel_n	novel_median_tm	novel_right_fold	related_n	related_median_tm	related_right_fold	seen_n	seen_median_tm	seen_right_fold	targets_run	total_wall_h	median_wall_s	max_wall_s	peak_gpu_mib	peak_gpu_mib_after_warmup	failed	oom	timeout	error	retried	gpu
 af3	2021-09-30	165	0.3747	56	33.9	16	0.6435	0.34	0.8131	0	48	0.2606	1	70	0.4144	25	47	0.4864	30	165	8.06	77.3	594.15	6500	6500	0	0	0	0	0	Tesla V100S-PCIE-32GB
-boltz2	2023-06-01	127	0.4238	58	45.7	21	0.6729	0.4884	0.8198	0	35	0.2766	0	61	0.4893	35	31	0.7597	23	127	7.18	160.61	469.4	6240	6240	0	0	0	0	0	Tesla V100S-PCIE-32GB
+boltz2	2023-06-01	127	0.4238	57	44.9	21	0.6729	0.4884	0.8198	0	35	0.2766	0	61	0.4893	34	31	0.7597	23	127	7.18	160.61	469.4	6240	6240	0	0	0	0	0	Tesla V100S-PCIE-32GB
 chai1	2021-01-12	183	0.3344	50	27.3	9	0.5936	0.5523	0.811	0	54	0.2557	1	78	0.3548	23	51	0.4861	26	183	20.3	331.8	2655.13	13398	13398	0	0	0	0	0	Tesla V100S-PCIE-32GB
 protenix	2025-06-30	63	0.4861	37	58.7	15	0.4034	0.5825	0.8477	0	4	0.3366	0	31	0.4815	20	28	0.6048	17	63	3.48	148.1	451.4	10056	10056	0	0	0	0	0	Tesla V100S-PCIE-32GB
 openfold3	2025-06-30	63	0.3599	24	38.1	5	0.1758	0.5392	0.6323	0	4	0.322	0	31	0.3599	11	28	0.4245	13	63	2.04	82.06	294.21	6484	6484	0	0	0	0	0	Tesla V100S-PCIE-32GB

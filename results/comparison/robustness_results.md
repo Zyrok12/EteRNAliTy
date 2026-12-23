@@ -5,7 +5,8 @@ headline accuracy: both similarity curves with bootstrap intervals, paired diffe
 intervals, lDDT, and breakdowns by length, Rfam family, pseudoknot, cutoff rule and resolution.
 Every model is judged on its own targets (released on or after its own training cutoff) and its
 similarity is measured against structures released before that cutoff, so columns describe
-different target sets; the pairwise table compares like with like.
+different target sets; the pairwise table compares like with like. Section 8 runs the brief's own
+primary set (monomers deposited on or after 2023-06-01). A right fold is TM > 0.45, strictly.
 
 **How to read the intervals.** Each interval is a 95% percentile bootstrap interval that resamples
 whole 90% sequence clusters (`src/rnadata/bootstrap.py`, 5,000 resamples, fixed seed), because
@@ -65,13 +66,13 @@ test on targets. Positive means the first model is better.
 
 | Pair (a − b) | Shared | Median TM a / b | Right fold a / b | Mean difference [95% interval] | Median difference [95% interval] | Wilcoxon p |
 |---|---|---|---|---|---|---|
-| AF3 − Boltz-2 | 127 | 0.36 / 0.42 | 42 / 58 | -0.074 [-0.107, -0.041] | -0.042 [-0.071, -0.012] | <0.001 |
+| AF3 − Boltz-2 | 127 | 0.36 / 0.42 | 42 / 57 | -0.074 [-0.107, -0.041] | -0.042 [-0.071, -0.012] | <0.001 |
 | AF3 − Chai-1 | 164 | 0.37 / 0.33 | 56 / 40 | +0.038 [+0.010, +0.067] | +0.030 [+0.007, +0.058] | <0.001 |
 | AF3 − Protenix | 63 | 0.33 / 0.49 | 18 / 37 | -0.144 [-0.194, -0.094] | -0.125 [-0.191, -0.074] | <0.001 |
 | AF3 − OpenFold3 | 63 | 0.33 / 0.36 | 18 / 24 | -0.027 [-0.097, +0.048] | -0.027 [-0.063, -0.003] | 0.081 |
-| Boltz-2 − Chai-1 | 127 | 0.42 / 0.32 | 58 / 26 | +0.118 [+0.086, +0.155] | +0.083 [+0.056, +0.108] | <0.001 |
-| Boltz-2 − Protenix | 63 | 0.39 / 0.49 | 24 / 37 | -0.076 [-0.125, -0.031] | -0.047 [-0.079, -0.020] | <0.001 |
-| Boltz-2 − OpenFold3 | 63 | 0.39 / 0.36 | 24 / 24 | +0.042 [-0.029, +0.118] | +0.010 [-0.022, +0.040] | 0.301 |
+| Boltz-2 − Chai-1 | 127 | 0.42 / 0.32 | 57 / 26 | +0.118 [+0.086, +0.155] | +0.083 [+0.056, +0.108] | <0.001 |
+| Boltz-2 − Protenix | 63 | 0.39 / 0.49 | 23 / 37 | -0.076 [-0.125, -0.031] | -0.047 [-0.079, -0.020] | <0.001 |
+| Boltz-2 − OpenFold3 | 63 | 0.39 / 0.36 | 23 / 24 | +0.042 [-0.029, +0.118] | +0.010 [-0.022, +0.040] | 0.301 |
 | Chai-1 − Protenix | 63 | 0.33 / 0.49 | 13 / 37 | -0.184 [-0.244, -0.126] | -0.135 [-0.238, -0.080] | <0.001 |
 | Chai-1 − OpenFold3 | 63 | 0.33 / 0.36 | 13 / 24 | -0.067 [-0.122, -0.019] | -0.052 [-0.098, -0.005] | <0.001 |
 | Protenix − OpenFold3 | 63 | 0.49 / 0.36 | 37 / 24 | +0.117 [+0.061, +0.184] | +0.080 [+0.040, +0.129] | <0.001 |
@@ -97,7 +98,7 @@ installed, so the numbers were not cross-checked against it).
 | Protenix | 63 | 0.74 | 0.78 | 0.82 | 0.56 | 0.79 | 0.75 | 0.73 | 0.76 |
 | OpenFold3 | 63 | 0.68 | 0.70 | 0.79 | 0.48 | 0.82 | 0.69 | 0.70 | 0.62 |
 
-- **Local geometry survives wrong folds:** the median lDDT of a wrong fold (TM < 0.45) is 0.48–0.63,
+- **Local geometry survives wrong folds:** the median lDDT of a wrong fold (TM ≤ 0.45) is 0.48–0.63,
   against 0.76–0.82 for right folds.
 - **Agreement with TM:** ρ(lDDT, TM) is 0.71–0.82.
 - **By similarity group**, lDDT changes less than TM does (Boltz-2: 0.63, 0.70, 0.79 against TM
@@ -286,6 +287,59 @@ These are single targets chosen for contrast; they illustrate the tables, they d
 conclusions on their own. The panels are for orientation. For publication-quality renderings, load
 the native and a model in ChimeraX or PyMOL and align with US-align's own superposition.
 
+## 8. The brief's primary analysis
+
+The brief's MVP is Boltz-2 and Chai-1 on post-cutoff **monomers**, with the primary cutoff the
+latest among the models and the cutoff applied to the **deposition** date, reported against both
+similarity axes. The rest of this report judges every model on its own release-date set. This
+section runs the brief's version on its own: the MVP targets that are single RNA chains
+(`context = rna_monomer`) and were deposited on or after 2023-06-01, 68 targets in 46 clusters.
+AF3, Boltz-2 and Chai-1 have predictions for all of them. Unlike everywhere else, similarity is
+measured against structures released before 2023-06-01 for all three (Boltz-2's columns), so the
+three are compared on the same targets and the same reference. Protenix and OpenFold3 have no
+predictions for most of these (they ran only on targets released from 2025-06-30). Tables:
+`primary_set_curves.tsv`, `primary_set_pairwise.tsv`; figure: [primary_set_curves.png](primary_set_curves.png).
+
+![Primary set: both similarity curves](primary_set_curves.png)
+
+| Similarity group (max_tm) | AF3 | Boltz-2 | Chai-1 |
+|---|---|---|---|
+| novel | 0.21 [0.17–0.31] (n=10) | 0.22 [0.19–0.34] (n=10) | 0.18 [0.16–0.29] (n=10) |
+| related | 0.39 [0.31–0.44] (n=33) | 0.46 [0.34–0.55] (n=33) | 0.25 [0.21–0.36] (n=33) |
+| seen | 0.51 [0.44–0.62] (n=25) | 0.77 [0.50–0.85] (n=25) | 0.47 [0.33–0.61] (n=25) |
+
+| Max sequence identity | AF3 | Boltz-2 | Chai-1 |
+|---|---|---|---|
+| no hit | 0.31 [0.21–0.38] (n=21) | 0.34 [0.20–0.45] (n=21) | 0.24 [0.18–0.33] (n=21) |
+| 0–0.3 | 0.34 [0.21–0.64] (n=7) | 0.29 [0.26–0.37] (n=7) | 0.20 [0.15–0.22] (n=7) |
+| 0.3–0.5 | 0.44 [0.31–0.65] (n=7) | 0.62 [0.53–0.91] (n=7) | 0.31 [0.18–0.50] (n=7) |
+| 0.5–0.7 | 0.47 [0.39–0.62] (n=5) | 0.85 [0.70–0.96] (n=5) | 0.58 [0.21–0.66] (n=5) |
+| 0.7–0.9 | 0.50 [0.43–0.69] (n=5) | 0.55 [0.50–0.83] (n=5) | 0.42 [0.38–0.47] (n=5) |
+| ≥0.9 | 0.47 [0.30–0.60] (n=23) | 0.58 [0.35–0.81] (n=23) | 0.38 [0.30–0.60] (n=23) |
+
+| Max TM-score | AF3 | Boltz-2 | Chai-1 |
+|---|---|---|---|
+| <0.35 | 0.18 (n=2) | 0.21 (n=2) | 0.16 (n=2) |
+| 0.35–0.45 | 0.25 [0.17–0.32] (n=8) | 0.24 [0.19–0.36] (n=8) | 0.21 [0.17–0.30] (n=8) |
+| 0.45–0.55 | 0.38 [0.32–0.45] (n=17) | 0.45 [0.35–0.56] (n=17) | 0.32 [0.21–0.40] (n=17) |
+| 0.55–0.7 | 0.39 [0.18–0.61] (n=16) | 0.52 [0.25–0.62] (n=16) | 0.24 [0.19–0.38] (n=16) |
+| 0.7–0.85 | 0.47 [0.35–0.65] (n=14) | 0.55 [0.41–0.80] (n=14) | 0.42 [0.30–0.56] (n=14) |
+| ≥0.85 | 0.58 [0.47–0.68] (n=11) | 0.90 [0.67–0.98] (n=11) | 0.59 [0.38–0.91] (n=11) |
+
+| Pair (a − b) | Shared | Median TM a / b | Right fold a / b | a better / b better | Mean difference [95% interval] | Wilcoxon p |
+|---|---|---|---|---|---|---|
+| AF3 − Boltz-2 | 68 | 0.40 / 0.50 | 27 / 36 | 17 / 51 | -0.104 [-0.158, -0.053] | <0.001 |
+| AF3 − Chai-1 | 68 | 0.40 / 0.32 | 27 / 18 | 44 / 24 | +0.055 [+0.004, +0.106] | 0.003 |
+| Boltz-2 − Chai-1 | 68 | 0.50 / 0.32 | 36 / 18 | 64 / 4 | +0.159 [+0.112, +0.215] | <0.001 |
+
+- **Boltz-2 is best**: median TM 0.50 and 36 of 68 right folds, against AF3 0.40 and 27, and Chai-1
+  0.32 and 18. It beats AF3 on 51 of 68 targets and Chai-1 on 64.
+- **None of the 10 novel targets** (`max_tm` ≤ 0.45) is a right fold for any of the three.
+- **The hypothesis holds on this set for the structure axis**: the median TM rises from 0.18–0.22 for
+  novel targets to 0.47–0.77 for seen ones, and for Boltz-2 to 0.90 [0.67–0.98] at `max_tm` ≥ 0.85.
+  The sequence axis is again weaker and non-monotone, with 5–7 targets in most bins.
+- **Same ranking as the main analysis** (Boltz-2 > AF3 > Chai-1), with wider intervals on 68 targets.
+
 ## What was not done
 
 - **Seeds as a robustness check.** Only the top-ranked of the 15 candidates (3 seeds × 5 samples) is
@@ -305,6 +359,7 @@ the native and a model in ChimeraX or PyMOL and align with US-align's own superp
 | `breakdowns.tsv` | every breakdown above with intervals, median lDDT and INF |
 | `factor_tests.tsv` | the tests |
 | `pairwise.tsv` | paired comparisons with Wilcoxon p and bootstrap intervals |
+| `primary_set_curves.tsv`, `primary_set_curves.png`, `primary_set_pairwise.tsv` | the brief's primary analysis (68 monomers, §8) |
 | `case_studies.png`, `case_studies.tsv` | the five case studies and every model's TM and lDDT on them |
 | `../rfam_types.tsv` | Rfam type of each family (Rfam REST API, release 15.2 at download; the family labels come from Rfam 15.1) |
 | `../<model>/lddt.tsv`, `../<model>/base_pairs.tsv` | lDDT and INF/pseudoknot per target |

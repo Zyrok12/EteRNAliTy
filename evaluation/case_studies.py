@@ -6,7 +6,7 @@ The targets are picked by rule, not by eye (printed, with the numbers):
   1 easy      the target new to all five models whose worst model does best
   2 hard      the target new to all five models (length >= 100) whose best model does worst
   3 split     the target new to all five models where the models disagree most (best - worst TM)
-  4 novel     the target with no earlier structure of the same fold (max_tm < 0.45) that its best
+  4 novel     the target with no earlier structure of the same fold (max_tm <= 0.45) that its best
               model predicts best: the case the hypothesis is about
   5 pseudoknot the target new to all five models with a native pseudoknot and the highest mean TM
 A target already chosen is skipped. Each panel draws the C3' backbone trace (native grey, prediction
@@ -71,7 +71,7 @@ def pick() -> pd.DataFrame:
     take("split", (tm.max(axis=1) - tm.min(axis=1)).sort_values(ascending=False).index,
          "largest gap between best and worst model")
     nov = [(m, t) for m in ("af3", "boltz2", "chai1", "protenix", "openfold3")
-           for t in j[m].index[j[m].max_tm < GOOD_FOLD]]
+           for t in j[m].index[j[m].max_tm <= GOOD_FOLD]]
     best = max(nov, key=lambda mt: j[mt[0]].loc[mt[1], "tm"])
     take("novel", [best[1]], f"best prediction of a target without an earlier same-fold structure ({NAMES[best[0]]})")
     take("pseudoknot", tm[pk == True].mean(axis=1).sort_values(ascending=False).index,    # noqa: E712

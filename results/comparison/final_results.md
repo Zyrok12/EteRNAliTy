@@ -8,7 +8,7 @@ Tesla V100S · 2026-12-11*
 - **Same pattern in every model:** accuracy depends on whether a similar fold existed before the
   model's cutoff. Across the three models with enough new folds, AF3, Boltz-2 and Chai-1, only
   2 of 137 novel targets get the right fold.
-- **Best on the shared 118 targets:** Boltz-2 (median TM 0.43, 55 right folds), then AF3
+- **Best on the shared 118 targets:** Boltz-2 (median TM 0.43, 54 right folds), then AF3
   (0.37, 40), then Chai-1 (0.32, 24). Each gap is significant (paired Wilcoxon p ≤ 0.001),
   and it holds at equal similarity to each model's own training data.
 - **Best on the 63 newest targets:** Protenix (median TM 0.49, 37 of 63 right). It and OpenFold3
@@ -53,10 +53,10 @@ or after that model's cutoff.
 | Quantity | Meaning | How |
 |---|---|---|
 | **Top-ranked prediction** | Each model runs with seeds 1, 2 and 3 and produces 5 structures for each, so 15 candidates per target. We keep the one the model itself ranks first; the native is never used to choose | The model's own score (table above) |
-| **Accuracy (TM-score)** | How alike the prediction and the experimental structure are, from 0 to 1 (1 = identical). **Right fold** means TM ≥ 0.45 | US-align `-mol RNA -TMscore 1`, residues matched by position, normalised by the native |
+| **Accuracy (TM-score)** | How alike the prediction and the experimental structure are, from 0 to 1 (1 = identical). **Right fold** means TM > 0.45 (strictly greater) | US-align `-mol RNA -TMscore 1`, residues matched by position, normalised by the native |
 | **`max_tm`** | How similar the target is to anything the model could have trained on: the best TM-score between the target and every RNA chain released before the model's cutoff. It is also a baseline: the score a predictor would get by copying the closest earlier structure | US-align against one chain per 90% sequence cluster of those chains, `python -m rnadata model-similarity` |
 | **`max_seqid`** | The sequence counterpart of `max_tm`: the share of the target's nucleotides identical in its best significant alignment to an earlier RNA (0 = no significant alignment) | Local alignment against every distinct earlier sequence, E-value ≤ 0.01 (`src/rnadata/seqident.py`) |
-| **Similarity group** | **novel** `max_tm` < 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
+| **Similarity group** | **novel** `max_tm` ≤ 0.45 (no earlier structure with the same fold) · **related** 0.45–0.70 · **seen** ≥ 0.70 (a near-copy exists) | 0.45 is the usual "same RNA fold" threshold (RNA-align); 0.70 is our own cutoff for near-copies |
 | **90% cluster** | Targets whose sequences are at least 90% identical, counted once in the per-cluster checks | MMseqs2 (stage 6): 90% identity, 80% coverage |
 | **Base-pair accuracy (INF)** | Whether the prediction pairs the same nucleotides as the native, from 0 to 1. **Canonical** = Watson–Crick and G–U pairs (the secondary structure); **non-canonical** = the other pairs, mostly tertiary contacts | RNApolis (Leontis–Westhof classes), matched by residue number and class; pairs on residues the native does not resolve are ignored (`evaluation/base_pairs.py`) |
 
@@ -69,8 +69,8 @@ or after that model's cutoff.
 - **AF3** ([report](../af3/af3_results.md)): 56 of 165 right folds (median TM 0.37). 30 of 47
   seen, 25 of 70 related, 1 of 48 novel. pTM is cautious: no target with pTM ≥ 0.5 is wrong, but
   most right folds sit below 0.5. 8.1 h, 6.5 GB.
-- **Boltz-2** ([report](../boltz2/boltz2_results.md)): 58 of 127 right folds (median TM 0.42).
-  23 of 31 seen (median TM 0.76), 35 of 61 related, 0 of 35 novel. The steepest gain from
+- **Boltz-2** ([report](../boltz2/boltz2_results.md)): 57 of 127 right folds (median TM 0.42).
+  23 of 31 seen (median TM 0.76), 34 of 61 related, 0 of 35 novel. The steepest gain from
   similarity of any model. 7.2 h, 6.2 GB.
 - **Chai-1** ([report](../chai1/chai1_results.md)): 50 of 183 right folds (median TM 0.33).
   26 of 51 seen, 23 of 78 related, 1 of 54 novel. Fewest non-canonical pairs right (INF 0.12),
@@ -91,7 +91,7 @@ or after that model's cutoff.
 | Model | Judged | Median TM | Right fold | Novel | Related | Seen | Beats nearest earlier structure | ρ(`max_tm`, TM) |
 |---|---|---|---|---|---|---|---|---|
 | AF3 | 165 | 0.37 | 56 (34%) | 1 of 48 | 25 of 70 | 30 of 47 | 16 | 0.64 |
-| Boltz-2 | 127 | 0.42 | 58 (46%) | 0 of 35 | 35 of 61 | 23 of 31 | 21 | 0.67 |
+| Boltz-2 | 127 | 0.42 | 57 (45%) | 0 of 35 | 34 of 61 | 23 of 31 | 21 | 0.67 |
 | Chai-1 | 183 | 0.33 | 50 (27%) | 1 of 54 | 23 of 78 | 26 of 51 | 9 | 0.59 |
 | Protenix | 63 | 0.49 | 37 (59%) | 0 of 4 | 20 of 31 | 17 of 28 | 15 | 0.40 |
 | OpenFold3 | 63 | 0.36 | 24 (38%) | 0 of 4 | 11 of 31 | 13 of 28 | 5 | 0.18 |
@@ -100,7 +100,7 @@ or after that model's cutoff.
 
 | Model | Median TM | Right fold | Median `max_tm` | novel / related / seen |
 |---|---|---|---|---|
-| Boltz-2 | 0.43 | 55 | 0.54 | 30 / 58 / 30 |
+| Boltz-2 | 0.43 | 54 | 0.54 | 30 / 58 / 30 |
 | AF3 | 0.37 | 40 | 0.54 | 34 / 55 / 29 |
 | Chai-1 | 0.32 | 24 | 0.53 | 35 / 56 / 27 |
 
@@ -119,7 +119,7 @@ or after that model's cutoff.
 | Model | Median TM | Right fold | Median `max_tm` | novel / related / seen |
 |---|---|---|---|---|
 | Protenix | 0.49 | 37 | 0.66 | 4 / 31 / 28 |
-| Boltz-2 | 0.39 | 24 | 0.56 | 17 / 28 / 18 |
+| Boltz-2 | 0.39 | 23 | 0.56 | 17 / 28 / 18 |
 | OpenFold3 | 0.36 | 24 | 0.66 | 4 / 31 / 28 |
 | AF3 | 0.33 | 18 | 0.55 | 19 / 26 / 18 |
 | Chai-1 | 0.33 | 13 | 0.53 | 19 / 27 / 17 |
@@ -131,7 +131,7 @@ or after that model's cutoff.
   0.53–0.56), and only 4 of the 63 are novel to them. At equal `max_tm` (same linear model),
   Protenix still scores 0.09 TM above AF3 (p = 0.003) and Boltz-2 0.06 above (p = 0.03); Chai-1
   (−0.04, p = 0.19) and OpenFold3 (−0.03, p = 0.40) are not distinguishable from AF3.
-- **OpenFold3:** level with Boltz-2 on right folds (24 each) and above Chai-1 (43 of 63 targets
+- **OpenFold3:** one right fold above Boltz-2 (24 against 23) and above Chai-1 (43 of 63 targets
   better, p = 8 × 10⁻⁴), but it gets most long targets wrong, even those with a near-copy.
 - **Set composition:** the 63 targets form 45 clusters at 90% identity and include families of
   variants (four RhoBAST aptamers, four c-di-GMP-II riboswitches, four RNase P conformers, four
@@ -162,7 +162,7 @@ Median INF:
 | Model | ρ(pTM, TM) | Median pTM | Targets with pTM ≥ 0.5 | of which right | Right folds with pTM < 0.5 |
 |---|---|---|---|---|---|
 | AF3 | 0.81 | 0.34 | 12 | 12 | 44 of 56 |
-| Boltz-2 | 0.82 | 0.49 | 58 | 49 | 9 of 58 |
+| Boltz-2 | 0.82 | 0.49 | 58 | 49 | 8 of 57 |
 | Chai-1 | 0.81 | 0.55 | 112 | 50 | 0 of 50 |
 | Protenix | 0.85 | 0.58 | 50 | 36 | 1 of 37 |
 | OpenFold3 | 0.63 | 0.54 | 38 | 21 | 3 of 24 |
