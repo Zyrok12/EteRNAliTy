@@ -22,6 +22,11 @@ Tesla V100S · 2026-12-11*
 - **Cost:** on the same 63 targets OpenFold3 took 2.0 h, Protenix 3.5 h, Boltz-2 3.8 h, AF3
   4.0 h and Chai-1 7.7 h. Peak GPU memory ranged from 6.2 GB (Boltz-2) to 13.4 GB (Chai-1), so
   every model fits on a 16 GB card for this set. None of the 1,551 runs failed.
+- **Intervals, lDDT, pseudoknots, breakdowns:** [robustness_results.md](robustness_results.md) gives
+  both similarity curves with bootstrap intervals, bootstrap intervals for the paired differences,
+  lDDT, and breakdowns by length, Rfam type, pseudoknot, cutoff rule and resolution. The structure
+  axis rises for every model; the sequence axis is weaker. The deposition-date rule gives the same
+  overall result for the three models trained before 2023.
 - **Probing data:** AF3, Boltz-2, Protenix and OpenFold3 reproduce the crystal's agreement with
   SHAPE data in most comparisons, Chai-1 less often. No model fits the data consistently better
   than the crystal.
@@ -253,7 +258,8 @@ and Chai-1 on Zika stem-loop A.
 | File | Contents |
 |---|---|
 | `results/comparison/summary.tsv` | One row per model: judged targets, accuracy, similarity groups, confidence, runtime, GPU memory, errors |
-| `results/comparison/pairwise.tsv` | Every pair of models on their shared targets: medians, right folds, paired Wilcoxon |
+| `results/comparison/pairwise.tsv` | Every pair of models on their shared targets: medians, right folds, paired Wilcoxon, bootstrap interval of the paired difference |
+| `results/comparison/robustness_results.md` and its tables, figures | similarity curves, lDDT, breakdowns, date-rule and resolution sensitivity, case studies |
 | `results/comparison/shared_targets.tsv` | TM of every model on the 63 targets new to all five |
 | `results/comparison/*.png` | The two figures above |
 | `results/<model>/<model>_results.md` | The full report of each model |

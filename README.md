@@ -9,7 +9,10 @@ structures each model could have trained on.
 
 **Results:** [results/comparison/final_results.md](results/comparison/final_results.md) summarises
 all five models and compares them. Each model's full report is in
-`results/<model>/<model>_results.md`, and the probing-data check is in
+`results/<model>/<model>_results.md`. [results/comparison/robustness_results.md](results/comparison/robustness_results.md)
+adds the similarity curves with bootstrap intervals, lDDT, pseudoknot, Rfam and cutoff-rule
+breakdowns and five case studies. [docs/brief_coverage.md](docs/brief_coverage.md) maps every
+requirement of the brief to where it is met (and what is not done). The probing-data check is in
 [supplementary/icshape/icshape_results.md](supplementary/icshape/icshape_results.md).
 
 **Status (2026-12-11):** all five models are run and scored. Each is judged only on the targets
@@ -24,7 +27,7 @@ released after its own training cutoff: AF3 165, Boltz-2 127, Chai-1 183, Proten
 | [src/rnadata/](src/rnadata/) | the Python package: data pipeline (stages 1–8), model inputs and outputs, scoring |
 | [scripts/](scripts/) | MyDocker setup and the data pipeline run (`setup_mydocker.sh`, `run_data.sh`, `mydocker_env.sh`) |
 | [models/](models/README.md) | the prediction models: `setup.sh`, `run.sh`, `status.sh` take the model name; one folder per model (AF3 in `models/af3/`) |
-| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `base_pairs.py <model>` (INF), `compare_models.py` (all models), `icshape.py` (probing data) |
+| [evaluation/](evaluation/) | analysis and figures: `model_analysis.py <model>` (one model), `base_pairs.py <model>` (INF, pseudoknots), `lddt.py <model>`, `compare_models.py` (all models), `robustness.py` (similarity curves, breakdowns), `case_studies.py`, `icshape.py` (probing data) |
 | [results/](results/) | small shared tables: targets, natives, and one folder per model's predictions and scores |
 | [tests/](tests/) | offline tests: `python -m pytest` |
 | [docs/](docs/protocol_changelog.md) | [protocol_changelog.md](docs/protocol_changelog.md): every change since the protocol freeze, with its reason |

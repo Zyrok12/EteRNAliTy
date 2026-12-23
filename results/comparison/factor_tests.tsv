@@ -1,0 +1,39 @@
+model	factor	test	levels_tested	p
+af3	length (nt)	Kruskal-Wallis	5	0.0456
+af3	rfam_type	Kruskal-Wallis	6	0.0034
+af3	context	Mann-Whitney	2	0.1256
+af3	method	Mann-Whitney	2	0.7601
+af3	target_set	Mann-Whitney	2	0.5894
+af3	cutoff_rule	Mann-Whitney	2	0.5461
+af3	pseudoknot in native	Mann-Whitney	2	0.2858
+af3	resolution (<= 3 vs > 3 A)	Mann-Whitney	2	0.4752
+boltz2	length (nt)	Kruskal-Wallis	5	0.0089
+boltz2	rfam_type	Kruskal-Wallis	6	0.0098
+boltz2	context	Mann-Whitney	2	0.0056
+boltz2	method	Mann-Whitney	2	0.6266
+boltz2	target_set	Mann-Whitney	2	0.3308
+boltz2	cutoff_rule	Mann-Whitney	2	0.3308
+boltz2	pseudoknot in native	Mann-Whitney	2	0.7066
+boltz2	resolution (<= 3 vs > 3 A)	Mann-Whitney	2	0.905
+chai1	length (nt)	Kruskal-Wallis	5	0.0232
+chai1	rfam_type	Kruskal-Wallis	6	0.0024
+chai1	context	Mann-Whitney	2	0.2125
+chai1	method	Mann-Whitney	2	0.0093
+chai1	target_set	Mann-Whitney	2	0.0066
+chai1	cutoff_rule	Mann-Whitney	2	0.0484
+chai1	pseudoknot in native	Mann-Whitney	2	0.0031
+chai1	resolution (<= 3 vs > 3 A)	Mann-Whitney	2	0.8141
+protenix	length (nt)	Kruskal-Wallis	5	0.4022
+protenix	rfam_type	Kruskal-Wallis	6	0.0084
+protenix	context	Mann-Whitney	2	0.2853
+protenix	method	Mann-Whitney	2	0.7054
+protenix	cutoff_rule	Mann-Whitney	2	0.6816
+protenix	pseudoknot in native	Mann-Whitney	2	0.9942
+protenix	resolution (<= 3 vs > 3 A)	Mann-Whitney	2	0.6159
+openfold3	length (nt)	Kruskal-Wallis	5	0.0197
+openfold3	rfam_type	Kruskal-Wallis	6	0.0364
+openfold3	context	Mann-Whitney	2	0.7235
+openfold3	method	Mann-Whitney	2	0.0036
+openfold3	cutoff_rule	Mann-Whitney	2	0.3142
+openfold3	pseudoknot in native	Mann-Whitney	2	0.042
+openfold3	resolution (<= 3 vs > 3 A)	Mann-Whitney	2	0.3121

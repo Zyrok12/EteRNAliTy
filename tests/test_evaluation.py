@@ -61,7 +61,8 @@ def _scores(model, tms, judged=None):
     n = len(tms)
     return pd.DataFrame({"target_id": [f"T{i}" for i in range(n)], "model": model,
                          "new_to_model": judged if judged is not None else [True] * n,
-                         "tm": tms, "right_fold": [t >= 0.45 for t in tms],
+                         "clu90": [f"c{i // 2}" for i in range(n)], "tm": tms,
+                         "right_fold": [t >= 0.45 for t in tms],
                          "beats_nearest": [t > 0.5 for t in tms], "ptm": tms, "cutoff": "2021-09-30",
                          "max_tm": [0.3, 0.5, 0.6, 0.8, 0.9, 0.95][:n],
                          "similarity_group": ["novel", "related", "related", "seen", "seen", "seen"][:n]})
@@ -92,5 +93,6 @@ def test_pairwise_and_shared_use_only_targets_judged_for_both():
     p = pairwise({"af3": a, "protenix": b}).iloc[0]
     assert p["shared"] == 5 and p["a_better"] == 1 and p["b_better"] == 4
     assert 0 < p["wilcoxon_p"] <= 1
+    assert p["median_diff"] < 0 and p["mean_diff_lo"] <= p["mean_diff"] <= p["mean_diff_hi"]
     sh = shared_targets({"af3": a, "protenix": b})
     assert list(sh["target_id"]) == ["T1", "T2", "T3", "T4", "T5"] and list(sh.columns) == ["target_id", "af3", "protenix"]

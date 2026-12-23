@@ -103,7 +103,28 @@ group scores highest, but the long seen targets are mostly wrong, so the groups 
 - **Tertiary contacts:** non-canonical INF 0.32 on right folds, 0.12 on wrong ones.
 - **Single strands of a duplex** (23JY, 9VSN) have no pair within the chain, so their INF is 0.
 
-## 5. Runtime and errors
+## 5. Local accuracy, pseudoknots and intervals
+
+Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
+
+- **Overall:** median TM 0.36 [0.31–0.48]; right fold 24 of 63 (38%, 23–54%).
+
+| Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
+|---|---|---|---|---|
+| novel | 4 | 0.32 (n < 5, no interval) | 0 of 4 (0%) | 0.69 |
+| related | 31 | 0.36 [0.25–0.49] | 11 of 31 (35%, 14–60%) | 0.70 |
+| seen | 28 | 0.42 [0.29–0.56] | 13 of 28 (46%, 25–67%) | 0.62 |
+
+- **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.68 all-atom and 0.70 on C3' atoms. Right folds 0.79, wrong folds 0.48; ρ(lDDT, TM) = 0.82. lDDT credits correct local geometry that a wrong global fold hides.
+- **Sequence-identity axis** (`similarity_curves.tsv`): median TM 0.37 [0.28–0.46] for the 16 targets with no MMseqs2 hit against 0.36 [0.21–0.65] for the 19 with identity ≥ 0.9; the two intervals overlap. Bins of 5–15 targets have wide intervals.
+- **Structure axis:** the same curve against max_tm is the figure below; the table above uses its three groups.
+
+![OpenFold3 median TM by both similarity axes](figures/openfold3_similarity_curves.png)
+
+- **Pseudoknots** (two crossing canonical helices in the native): 42 of 63 targets. Median TM 0.33 [0.24–0.45] with one, 0.46 [0.32–0.62] without. Of the 42 with one, the prediction has a pseudoknot for 93% and forms a median 78% of the native pseudoknot pairs.
+- **Breakdowns by length, Rfam family and type, context, method and resolution filter** are in `results/comparison/breakdowns.tsv`, compared across models in [robustness_results.md](../comparison/robustness_results.md).
+
+## 6. Runtime and errors
 
 ![OpenFold3 runtime by target length](figures/openfold3_runtime.png)
 
@@ -137,13 +158,15 @@ group scores highest, but the long seen targets are mostly wrong, so the groups 
 |---|---|
 | `scores.tsv` | One row per target: TM, RMSD, right fold, confidence, `max_tm`, `max_seqid`, similarity group |
 | `base_pairs.tsv` | Base pairs and INF per target |
+| `lddt.tsv` | lDDT (all atoms and C3') per target |
 | `openfold3_runs.tsv`, `versions.txt` | One row per target: wall time, GPU memory, exit code; versions |
 | `predictions.tsv`, `models/` | Top-ranked prediction per target |
-| `figures/` | The figures above |
+| `figures/` | The figures above, including `openfold3_similarity_curves.png` (both similarity axes) |
 
 ```
 bash models/run.sh openfold3                # on MyDocker; collects into results/openfold3/
 python -m rnadata score openfold3
 python evaluation/model_analysis.py openfold3
 python evaluation/base_pairs.py openfold3
+python evaluation/lddt.py openfold3
 ```

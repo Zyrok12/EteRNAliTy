@@ -85,6 +85,26 @@ It is never chosen by comparing with the native.
 - The Python side is `src/rnadata/models.py` (writes the inputs, collects the outputs) and
   `src/rnadata/scoring.py`.
 
+## Protenix with RNA MSA (not run yet)
+
+The brief asks for Protenix with its documented RNA alignment search on and off. "Off" is the run
+in `results/protenix/` (`--use_msa false --use_rna_msa false`). "On" is not run. What Protenix
+documents (README and `docs/` of [bytedance/Protenix](https://github.com/bytedance/Protenix); check
+`runner/rna_msa_search.py --help` for the exact flags of the installed version, they were not
+checked on MyDocker):
+
+1. Install HMMER (`nhmmer`, `hmmalign`, `hmmbuild` on the `PATH`) and download the search databases
+   Rfam, RNAcentral and NT-RNA (several GB).
+2. `python3 runner/rna_msa_search.py` searches the three databases per RNA sequence, merges and
+   deduplicates the hits and writes `rna_msa.a3m`.
+3. In the input JSON, give the RNA chain `"unpairedMsaPath": "<…>/rna_msa.a3m"` and predict with the
+   RNA MSA switched on (`--use_rna_msa true`).
+
+Run it on the 63 targets Protenix is judged on, with the same seeds and settings, into a separate
+condition (a new `PRED_OUT` folder), and score it like the other runs. The comparison goes in
+`results/protenix/protenix_results.md`. The log of every run must record the alignment source,
+as the brief requires.
+
 ## Disk space on MyDocker
 
 `/home` (BASE) is 48 GB and is the only disk that survives a restart. Roughly:

@@ -16,6 +16,21 @@ def test_is_canonical_uses_the_seqres_letter():
     assert not bp.is_canonical(1, 4, "cWW", "GAUX")     # unknown parent base
 
 
+def _stem(i, j, n):   # n stacked canonical pairs (i, j), (i+1, j-1), ...
+    return {(i + k, j - k, "cWW", True) for k in range(n)}
+
+
+def test_pseudoknot_needs_two_crossing_helices():
+    nested = _stem(1, 30, 3) | _stem(8, 20, 3)
+    knot = _stem(1, 20, 3) | _stem(10, 30, 3)               # 1-20 crosses 10-30
+    assert bp.pseudoknot_pairs(nested) == set()
+    assert bp.pseudoknot_pairs(knot) == {(p[0], p[1]) for p in knot}
+    # a single stray pair that crosses a helix is not a helix and does not make a pseudoknot
+    assert bp.pseudoknot_pairs(_stem(1, 20, 3) | {(10, 30, "cWW", True)}) == set()
+    # non-canonical pairs never count
+    assert bp.pseudoknot_pairs(_stem(1, 20, 3) | {(p[0], p[1], "tHS", False) for p in _stem(10, 30, 3)}) == set()
+
+
 def test_seqres_covers_every_target():
     # Every frozen target (config/mvp_targets.txt + config/extended_targets.txt) has a sequence.
     config = Path(__file__).parents[1] / "config"

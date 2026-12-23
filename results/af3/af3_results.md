@@ -97,7 +97,28 @@ p = 7 × 10⁻¹⁴), and the trend survives every check:
   intramolecular pair in the native (23JY, 9VSN, 8TSV, 8VFS, 7EDL, 7EDN, 7VFT), so any predicted
   pair is wrong and their INF is 0.
 
-## 5. Runtime and errors
+## 5. Local accuracy, pseudoknots and intervals
+
+Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
+
+- **Overall:** median TM 0.37 [0.33–0.42]; right fold 56 of 165 (34%, 25–43%).
+
+| Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
+|---|---|---|---|---|
+| novel | 48 | 0.26 [0.22–0.30] | 1 of 48 (2%, 0–7%) | 0.62 |
+| related | 70 | 0.41 [0.34–0.45] | 25 of 70 (36%, 23–50%) | 0.64 |
+| seen | 47 | 0.49 [0.44–0.64] | 30 of 47 (64%, 46–83%) | 0.69 |
+
+- **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.65 all-atom and 0.65 on C3' atoms. Right folds 0.76, wrong folds 0.60; ρ(lDDT, TM) = 0.71. lDDT credits correct local geometry that a wrong global fold hides.
+- **Sequence-identity axis** (`similarity_curves.tsv`): median TM 0.30 [0.27–0.31] for the 75 targets with no MMseqs2 hit against 0.45 [0.32–0.60] for the 42 with identity ≥ 0.9; the two intervals do not overlap. Bins of 5–15 targets have wide intervals.
+- **Structure axis:** the same curve against max_tm is the figure below; the table above uses its three groups.
+
+![AF3 median TM by both similarity axes](figures/af3_similarity_curves.png)
+
+- **Pseudoknots** (two crossing canonical helices in the native): 76 of 165 targets. Median TM 0.37 [0.31–0.42] with one, 0.38 [0.31–0.46] without. Of the 76 with one, the prediction has a pseudoknot for 83% and forms a median 90% of the native pseudoknot pairs.
+- **Breakdowns by length, Rfam family and type, context, method and resolution filter** are in `results/comparison/breakdowns.tsv`, compared across models in [robustness_results.md](../comparison/robustness_results.md).
+
+## 6. Runtime and errors
 
 ![AF3 runtime by target length](figures/af3_runtime.png)
 
@@ -130,13 +151,15 @@ p = 7 × 10⁻¹⁴), and the trend survives every check:
 |---|---|
 | `scores.tsv` | One row per target: TM, RMSD, right fold, confidence, `max_tm`, `max_seqid`, similarity group |
 | `base_pairs.tsv` | Base pairs and INF per target |
+| `lddt.tsv` | lDDT (all atoms and C3') per target |
 | `af3_runs.tsv`, `versions.txt` | One row per target and seed: timings, GPU memory, exit code; AF3 version and weights hash |
 | `single_seq/` | Top-ranked prediction per target, with its confidences |
-| `figures/` | The figures above |
+| `figures/` | The figures above, including `af3_similarity_curves.png` (both similarity axes) |
 
 ```
 python -m rnadata af3-collect "$AF3_OUT/single_seq/runs" --condition single_seq
 python -m rnadata score af3
 python evaluation/model_analysis.py af3
 python evaluation/base_pairs.py af3
+python evaluation/lddt.py af3
 ```

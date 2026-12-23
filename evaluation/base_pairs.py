@@ -11,6 +11,9 @@ and matched by residue number (prediction and native share the SEQRES numbering)
 - inf_nwc: the other (non-canonical) pairs.
 Predicted pairs are ignored when the native does not resolve both bases: nothing says whether they
 exist. INF is empty when neither structure has a pair of that kind, and 0 when only one has.
+Pseudoknots: a structure has one when two canonical helices cross (pseudoknot_pairs); pk_native /
+pk_pred say so for the native and the prediction, n_pk_native_bp counts the native pairs involved
+and pk_recall is the share of them the prediction also forms.
 
 Writes results/<model>/base_pairs.tsv and prints INF by similarity group (scores.tsv).
 """
@@ -74,15 +77,35 @@ def inf(native: set, pred: set) -> float | None:
     return math.sqrt(tp / len(pred) * tp / len(native))
 
 
+def pseudoknot_pairs(pairs: set) -> set[tuple[int, int]]:
+    """Canonical base pairs (i, j) that cross another canonical pair (i < k < j < l): the pseudoknot.
+    A pair with no stacked neighbour ((i+1, j-1) or (i-1, j+1)) is not a helix and is ignored, so
+    one stray pair cannot make a structure a pseudoknot."""
+    wc = {(p[0], p[1]) for p in pairs if p[3]}
+    helix = sorted(p for p in wc if (p[0] + 1, p[1] - 1) in wc or (p[0] - 1, p[1] + 1) in wc)
+    out = set()
+    for a, (i, j) in enumerate(helix):
+        for k, l in helix[a + 1:]:
+            if k >= j:
+                break
+            if i < k < j < l:
+                out |= {(i, j), (k, l)}
+    return out
+
+
 def target_row(model: str, tid: str, seq: str) -> dict:
     native = RESULTS / "natives" / f"{tid}.pdb.gz"
     nat, ok = base_pairs(native, seq), resolved(native)
     pred = {p for p in base_pairs(prediction_path(model, tid), seq) if p[0] in ok and p[1] in ok}
     wc = lambda s: {p for p in s if p[3]}            # noqa: E731
     nwc = lambda s: {p for p in s if not p[3]}       # noqa: E731
+    pk_nat, pk_pred = pseudoknot_pairs(nat), pseudoknot_pairs(pred)
+    wc_pred = {(p[0], p[1]) for p in wc(pred)}
     return {"target_id": tid, "n_native_bp": len(nat), "n_pred_bp": len(pred),
             "n_shared_bp": len(nat & pred), "inf_all": inf(nat, pred),
-            "inf_wc": inf(wc(nat), wc(pred)), "inf_nwc": inf(nwc(nat), nwc(pred))}
+            "inf_wc": inf(wc(nat), wc(pred)), "inf_nwc": inf(nwc(nat), nwc(pred)),
+            "pk_native": bool(pk_nat), "pk_pred": bool(pk_pred), "n_pk_native_bp": len(pk_nat),
+            "pk_recall": len(pk_nat & wc_pred) / len(pk_nat) if pk_nat else None}
 
 
 def run(model: str) -> None:

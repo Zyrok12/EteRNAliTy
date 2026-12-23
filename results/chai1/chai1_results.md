@@ -101,7 +101,28 @@ p = 2 × 10⁻¹²), and the trend survives every check:
   have no intramolecular pair in the native, so any predicted pair is wrong and their INF is 0.
   9VSN and 7EDL have no pair in either structure and no INF; the medians use 181 targets.
 
-## 5. Runtime and errors
+## 5. Local accuracy, pseudoknots and intervals
+
+Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
+
+- **Overall:** median TM 0.33 [0.30–0.38]; right fold 50 of 183 (27%, 20–35%).
+
+| Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
+|---|---|---|---|---|
+| novel | 54 | 0.26 [0.22–0.29] | 1 of 54 (2%, 0–6%) | 0.59 |
+| related | 78 | 0.35 [0.31–0.41] | 23 of 78 (29%, 19–41%) | 0.63 |
+| seen | 51 | 0.49 [0.38–0.62] | 26 of 51 (51%, 32–73%) | 0.69 |
+
+- **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.63 all-atom and 0.66 on C3' atoms. Right folds 0.78, wrong folds 0.56; ρ(lDDT, TM) = 0.75. lDDT credits correct local geometry that a wrong global fold hides.
+- **Sequence-identity axis** (`similarity_curves.tsv`): median TM 0.30 [0.24–0.32] for the 83 targets with no MMseqs2 hit against 0.42 [0.32–0.60] for the 50 with identity ≥ 0.9; the two intervals overlap. Bins of 5–15 targets have wide intervals.
+- **Structure axis:** the same curve against max_tm is the figure below; the table above uses its three groups.
+
+![Chai-1 median TM by both similarity axes](figures/chai1_similarity_curves.png)
+
+- **Pseudoknots** (two crossing canonical helices in the native): 84 of 183 targets. Median TM 0.30 [0.24–0.36] with one, 0.38 [0.32–0.42] without. Of the 84 with one, the prediction has a pseudoknot for 87% and forms a median 75% of the native pseudoknot pairs.
+- **Breakdowns by length, Rfam family and type, context, method and resolution filter** are in `results/comparison/breakdowns.tsv`, compared across models in [robustness_results.md](../comparison/robustness_results.md).
+
+## 6. Runtime and errors
 
 ![Chai-1 runtime by target length](figures/chai1_runtime.png)
 
@@ -136,13 +157,15 @@ p = 2 × 10⁻¹²), and the trend survives every check:
 |---|---|
 | `scores.tsv` | One row per target: TM, RMSD, right fold, confidence, `max_tm`, `max_seqid`, similarity group |
 | `base_pairs.tsv` | Base pairs and INF per target |
+| `lddt.tsv` | lDDT (all atoms and C3') per target |
 | `chai1_runs.tsv`, `versions.txt` | One row per target and seed: wall time, GPU memory, exit code; versions |
 | `predictions.tsv`, `models/` | Top-ranked prediction per target |
-| `figures/` | The figures above |
+| `figures/` | The figures above, including `chai1_similarity_curves.png` (both similarity axes) |
 
 ```
 bash models/run.sh chai1                    # on MyDocker; collects into results/chai1/
 python -m rnadata score chai1
 python evaluation/model_analysis.py chai1
 python evaluation/base_pairs.py chai1
+python evaluation/lddt.py chai1
 ```

@@ -100,7 +100,28 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 - **Single strands of a duplex** (23JY, 9VSN, 8TSV, 8VFS) have no pair within the chain, so their
   INF is 0.
 
-## 5. Runtime and errors
+## 5. Local accuracy, pseudoknots and intervals
+
+Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
+
+- **Overall:** median TM 0.42 [0.36–0.52]; right fold 58 of 127 (46%, 34–57%).
+
+| Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
+|---|---|---|---|---|
+| novel | 35 | 0.28 [0.23–0.32] | 0 of 35 (0%, 0–0%) | 0.63 |
+| related | 61 | 0.49 [0.37–0.55] | 35 of 61 (57%, 40–73%) | 0.70 |
+| seen | 31 | 0.76 [0.50–0.85] | 23 of 31 (74%, 54–93%) | 0.79 |
+
+- **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.70 all-atom and 0.73 on C3' atoms. Right folds 0.80, wrong folds 0.63; ρ(lDDT, TM) = 0.82. lDDT credits correct local geometry that a wrong global fold hides.
+- **Sequence-identity axis** (`similarity_curves.tsv`): median TM 0.34 [0.27–0.42] for the 59 targets with no MMseqs2 hit against 0.55 [0.33–0.81] for the 28 with identity ≥ 0.9; the two intervals overlap. Bins of 5–15 targets have wide intervals.
+- **Structure axis:** the same curve against max_tm is the figure below; the table above uses its three groups.
+
+![Boltz-2 median TM by both similarity axes](figures/boltz2_similarity_curves.png)
+
+- **Pseudoknots** (two crossing canonical helices in the native): 66 of 127 targets. Median TM 0.42 [0.33–0.55] with one, 0.44 [0.35–0.52] without. Of the 66 with one, the prediction has a pseudoknot for 89% and forms a median 100% of the native pseudoknot pairs.
+- **Breakdowns by length, Rfam family and type, context, method and resolution filter** are in `results/comparison/breakdowns.tsv`, compared across models in [robustness_results.md](../comparison/robustness_results.md).
+
+## 6. Runtime and errors
 
 ![Boltz-2 runtime by target length](figures/boltz2_runtime.png)
 
@@ -133,13 +154,15 @@ clearly (Mann–Whitney p = 1 × 10⁻⁹), and the trend survives every check:
 |---|---|
 | `scores.tsv` | One row per target: TM, RMSD, right fold, confidence, `max_tm`, `max_seqid`, similarity group |
 | `base_pairs.tsv` | Base pairs and INF per target |
+| `lddt.tsv` | lDDT (all atoms and C3') per target |
 | `boltz2_runs.tsv`, `versions.txt` | One row per target and seed: wall time, GPU memory, exit code; versions |
 | `predictions.tsv`, `models/` | Top-ranked prediction per target |
-| `figures/` | The figures above |
+| `figures/` | The figures above, including `boltz2_similarity_curves.png` (both similarity axes) |
 
 ```
 bash models/run.sh boltz2                   # on MyDocker; collects into results/boltz2/
 python -m rnadata score boltz2
 python evaluation/model_analysis.py boltz2
 python evaluation/base_pairs.py boltz2
+python evaluation/lddt.py boltz2
 ```

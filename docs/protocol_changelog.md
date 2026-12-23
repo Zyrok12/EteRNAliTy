@@ -240,3 +240,19 @@ Changes made after the protocol freeze (2026-11-28), with their reason. The froz
   Chai-1 65; 16 of them new RNAs). After the new runs, the models are judged on AF3 165,
   Boltz-2 127, Chai-1 183, Protenix 63 and OpenFold3 63 targets, all with a prediction and a
   score. Reports and `results/comparison/final_results.md` were rewritten with these sets.
+
+## 2026-12-23: more of the brief's metrics and breakdowns (no protocol change)
+
+- **Added:** lDDT per target (`evaluation/lddt.py`, our own implementation); pseudoknot columns in
+  `base_pairs.tsv` (`pk_native`, `pk_pred`, `n_pk_native_bp`, `pk_recall`); bootstrap intervals
+  (resampling 90% sequence clusters) for the similarity curves and for the paired differences in
+  `pairwise.tsv`; the curve against sequence identity next to the one against `max_tm`;
+  breakdowns by length, Rfam family and type, pseudoknot, context, method, cutoff rule and
+  resolution filter (`evaluation/robustness.py`); five case studies
+  (`evaluation/case_studies.py`); the Rfam type of each family (`results/rfam_types.tsv`).
+- **Reason:** the brief asks for lDDT, bootstrap intervals, both similarity curves, a breakdown by
+  Rfam type and pseudoknots, and a sensitivity analysis of the date rule.
+- **Unchanged:** targets, predictions, TM-scores, INF and the frozen protocol. The INF columns of
+  every `base_pairs.tsv` were recomputed and are identical to the previous ones.
+- **Not run:** seeds as a robustness check (only the top-ranked candidate is kept in the
+  repository) and Protenix with its RNA MSA (needs MyDocker).

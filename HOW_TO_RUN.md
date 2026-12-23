@@ -57,11 +57,14 @@ the run).
 python -m rnadata score boltz2                 # -> results/boltz2/scores.tsv (needs section 5 first)
 python evaluation/model_analysis.py boltz2     # figures + numbers -> results/boltz2/figures/
 python evaluation/base_pairs.py boltz2         # base-pair INF -> results/boltz2/base_pairs.tsv
+python evaluation/lddt.py boltz2               # lDDT -> results/boltz2/lddt.tsv
 python evaluation/compare_models.py            # every model so far -> results/comparison/
+python evaluation/robustness.py                # similarity curves, breakdowns -> results/comparison/
+python evaluation/case_studies.py             # five case studies -> results/comparison/case_studies.png
 git add results && git commit -m "Boltz-2 results" && git push
 ```
 
-`score` runs US-align, so it runs on MyDocker. The other three only read `results/` and can run
+`score` runs US-align, so it runs on MyDocker. The other scripts only read `results/` and can run
 on any computer with the package installed (`pip install -e .[analysis]`, or
 `PYTHONPATH=src` with the same packages).
 

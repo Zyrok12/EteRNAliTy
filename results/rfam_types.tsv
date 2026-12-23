@@ -1,0 +1,22 @@
+rfam_acc	rfam_id	description	rfam_type
+RF00005	tRNA	tRNA	Gene; tRNA;
+RF00011	RNaseP_bact_b	Bacterial RNase P class B	Gene; ribozyme;
+RF00028	Intron_gpI	Group I catalytic intron	Intron;
+RF00163	Hammerhead_1	Hammerhead ribozyme (type I)	Gene; ribozyme;
+RF00167	Purine	Purine riboswitch aptamer	Cis-reg; riboswitch;
+RF00250	mir-TAR	Trans-activation response element (TAR)	Gene; miRNA;
+RF00504	Glycine	Glycine riboswitch aptamer	Cis-reg; riboswitch;
+RF01684	mascRNA-menRNA	MALAT1-associated small cytoplasmic RNA/MEN beta RNA	Gene;
+RF01689	AdoCbl-II	AdoCbl-II (Cobalamin/B12) riboswitch aptamer	Cis-reg; riboswitch;
+RF01750	ZMP-ZTP	ZMP/ZTP riboswitch aptamer (pfl RNA motif)	Cis-reg; riboswitch;
+RF01764	azaaromatic	azaaromatic riboswitch aptamer (yjdF RNA)	Cis-reg; riboswitch;
+RF01786	c-di-GMP-II	Cyclic di-GMP-II riboswitch aptamer	Cis-reg; riboswitch;
+RF02001	group-II-D1D4-3	Group II catalytic intron D1-D4-3	Intron;
+RF02032	GOLLD	Giant, ornate, lake- and Lactobacillales-derived (GOLLD) RNA	Gene;
+RF02680	PreQ1-III	PreQ1-III (pre queuosine) riboswitch aptamer	Cis-reg; riboswitch;
+RF02926	DUF2693-FD	DUF2693-FD RNA	Gene; sRNA;
+RF02933	ARRPOF	ARRPOF RNA	Gene; sRNA;
+RF02977	THF-II	THF-II riboswitch (folE RNA)	Cis-reg;
+RF03030	salivarius-1	salivarius-1 RNA	Gene; sRNA;
+RF03054	Xanthine	Xanthine riboswitch aptamer (NMT1 RNA)	Cis-reg; riboswitch;
+RF03072	raiA	raiA RNA	Cis-reg; riboswitch;

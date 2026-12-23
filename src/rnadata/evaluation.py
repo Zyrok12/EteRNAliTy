@@ -17,12 +17,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .bootstrap import N_BOOT, cluster_bootstrap
 from .scoring import GOOD_FOLD, GROUPS, RESULTS
 
 ALL_MODELS = ("af3", "boltz2", "chai1", "protenix", "openfold3")
 NAMES = {"af3": "AF3", "boltz2": "Boltz-2", "chai1": "Chai-1", "protenix": "Protenix",
          "openfold3": "OpenFold3"}
 STATUS_ORDER = ["ok", "error", "timeout", "oom"]      # worst last
+PAIR_COLUMNS = ["model_a", "model_b", "shared", "median_tm_a", "median_tm_b", "right_fold_a",
+                "right_fold_b", "a_better", "b_better", "wilcoxon_p", "mean_diff", "mean_diff_lo",
+                "mean_diff_hi", "median_diff", "median_diff_lo", "median_diff_hi"]
 RUN_COLUMNS = ["target_id", "wall_s", "gpu_s", "peak_mib", "status", "n_units", "retried",
                "first_in_job", "gpu_model"]
 
@@ -109,25 +113,31 @@ def model_summary(model: str, scores: pd.DataFrame, runs: pd.DataFrame) -> dict:
     return row
 
 
-def pairwise(scores: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def pairwise(scores: dict[str, pd.DataFrame], n_boot: int = N_BOOT) -> pd.DataFrame:
     """For every pair of models: the targets judged for both, each model's median TM and right
-    folds on them, how often each is more accurate, and a paired Wilcoxon test (n >= 5)."""
+    folds on them, how often each is more accurate, a paired Wilcoxon test (n >= 5), and a
+    bootstrap interval (resampling 90% sequence clusters) of the paired TM difference a - b, as
+    mean and as median."""
     from scipy.stats import wilcoxon
     rows = []
     for a, b in combinations(scores, 2):
-        ja = judged(scores[a]).set_index("target_id")["tm"]
-        jb = judged(scores[b]).set_index("target_id")["tm"]
+        ja = judged(scores[a]).set_index("target_id")
+        jb = judged(scores[b]).set_index("target_id")
         both = ja.index.intersection(jb.index)
-        x, y = ja[both], jb[both]
+        x, y = ja.loc[both, "tm"], jb.loc[both, "tm"]
         diff = x - y
         p = float(wilcoxon(x, y).pvalue) if len(both) >= 5 and (diff != 0).any() else np.nan
+        clu = ja.loc[both, "clu90"].tolist()
+        m_lo, m_hi = cluster_bootstrap(diff, clu, np.mean, n_boot)
+        d_lo, d_hi = cluster_bootstrap(diff, clu, np.median, n_boot)
         rows.append({"model_a": a, "model_b": b, "shared": len(both),
                      "median_tm_a": x.median(), "median_tm_b": y.median(),
                      "right_fold_a": int((x >= GOOD_FOLD).sum()), "right_fold_b": int((y >= GOOD_FOLD).sum()),
                      "a_better": int((diff > 0).sum()), "b_better": int((diff < 0).sum()),
-                     "wilcoxon_p": p})
-    return pd.DataFrame(rows, columns=["model_a", "model_b", "shared", "median_tm_a", "median_tm_b",
-                                       "right_fold_a", "right_fold_b", "a_better", "b_better", "wilcoxon_p"])
+                     "wilcoxon_p": p,
+                     "mean_diff": diff.mean(), "mean_diff_lo": m_lo, "mean_diff_hi": m_hi,
+                     "median_diff": diff.median(), "median_diff_lo": d_lo, "median_diff_hi": d_hi})
+    return pd.DataFrame(rows, columns=PAIR_COLUMNS)
 
 
 def shared_targets(scores: dict[str, pd.DataFrame]) -> pd.DataFrame:

@@ -103,7 +103,28 @@ are descriptive:
   median (0.31) is the highest of the five models.
 - **Single strands of a duplex** (23JY, 9VSN) have no pair within the chain, so their INF is 0.
 
-## 5. Runtime and errors
+## 5. Local accuracy, pseudoknots and intervals
+
+Intervals are 95% bootstrap intervals that resample 90% sequence clusters (`src/rnadata/bootstrap.py`), because near-identical targets are not independent. The curves and breakdowns describe association with similarity, not memorisation.
+
+- **Overall:** median TM 0.49 [0.43–0.62]; right fold 37 of 63 (59%, 44–73%).
+
+| Group | Targets | Median TM | Right fold | Median lDDT (all atoms) |
+|---|---|---|---|---|
+| novel | 4 | 0.34 (n < 5, no interval) | 0 of 4 (0%) | 0.75 |
+| related | 31 | 0.48 [0.33–0.64] | 20 of 31 (65%, 41–86%) | 0.73 |
+| seen | 28 | 0.60 [0.42–0.86] | 17 of 28 (61%, 39–80%) | 0.76 |
+
+- **lDDT** (our implementation, `src/rnadata/lddt.py`; RNAdvisor was not used): median 0.74 all-atom and 0.78 on C3' atoms. Right folds 0.82, wrong folds 0.56; ρ(lDDT, TM) = 0.79. lDDT credits correct local geometry that a wrong global fold hides.
+- **Sequence-identity axis** (`similarity_curves.tsv`): median TM 0.44 [0.25–0.47] for the 16 targets with no MMseqs2 hit against 0.56 [0.25–0.88] for the 19 with identity ≥ 0.9; the two intervals overlap. Bins of 5–15 targets have wide intervals.
+- **Structure axis:** the same curve against max_tm is the figure below; the table above uses its three groups.
+
+![Protenix median TM by both similarity axes](figures/protenix_similarity_curves.png)
+
+- **Pseudoknots** (two crossing canonical helices in the native): 42 of 63 targets. Median TM 0.50 [0.41–0.64] with one, 0.49 [0.36–0.66] without. Of the 42 with one, the prediction has a pseudoknot for 100% and forms a median 100% of the native pseudoknot pairs.
+- **Breakdowns by length, Rfam family and type, context, method and resolution filter** are in `results/comparison/breakdowns.tsv`, compared across models in [robustness_results.md](../comparison/robustness_results.md).
+
+## 6. Runtime and errors
 
 ![Protenix runtime by target length](figures/protenix_runtime.png)
 
@@ -136,13 +157,15 @@ are descriptive:
 |---|---|
 | `scores.tsv` | One row per target: TM, RMSD, right fold, confidence, `max_tm`, `max_seqid`, similarity group |
 | `base_pairs.tsv` | Base pairs and INF per target |
+| `lddt.tsv` | lDDT (all atoms and C3') per target |
 | `protenix_runs.tsv`, `versions.txt` | One row per target: wall time, GPU memory, exit code; versions |
 | `predictions.tsv`, `models/` | Top-ranked prediction per target |
-| `figures/` | The figures above |
+| `figures/` | The figures above, including `protenix_similarity_curves.png` (both similarity axes) |
 
 ```
 bash models/run.sh protenix                 # on MyDocker; collects into results/protenix/
 python -m rnadata score protenix
 python evaluation/model_analysis.py protenix
 python evaluation/base_pairs.py protenix
+python evaluation/lddt.py protenix
 ```

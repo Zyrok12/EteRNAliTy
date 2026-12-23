@@ -1,0 +1,26 @@
+kind	target_id	why	model	tm	lddt_all	judged	max_tm	title
+easy	9QU7_A	all five models right, worst model highest	af3	0.684	0.655	True	0.99	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+easy	9QU7_A	all five models right, worst model highest	boltz2	0.982	0.938	True	0.99	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+easy	9QU7_A	all five models right, worst model highest	chai1	0.959	0.846	True	0.99	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+easy	9QU7_A	all five models right, worst model highest	protenix	0.984	0.934	True	0.992	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+easy	9QU7_A	all five models right, worst model highest	openfold3	0.977	0.896	True	0.992	Cryo-EM structure of Oceanobacillus iheyensis group II intron domains D1-D5
+hard	9E75_A	no model right, best model lowest (>= 100 nt)	af3	0.151	0.314	True	0.359	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+hard	9E75_A	no model right, best model lowest (>= 100 nt)	boltz2	0.193	0.399	True	0.361	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+hard	9E75_A	no model right, best model lowest (>= 100 nt)	chai1	0.178	0.359	True	0.359	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+hard	9E75_A	no model right, best model lowest (>= 100 nt)	protenix	0.201	0.395	True	0.82	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+hard	9E75_A	no model right, best model lowest (>= 100 nt)	openfold3	0.181	0.411	True	0.82	Cryo-EM structure of RaiA RNA from Mogibacterium pumilum
+split	9X21_A	largest gap between best and worst model	af3	0.389	0.572	True	0.553	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+split	9X21_A	largest gap between best and worst model	boltz2	0.902	0.814	True	0.56	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+split	9X21_A	largest gap between best and worst model	chai1	0.24	0.422	True	0.517	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+split	9X21_A	largest gap between best and worst model	protenix	0.932	0.835	True	0.95	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+split	9X21_A	largest gap between best and worst model	openfold3	0.236	0.451	True	0.95	Tetrahymena Ribozyme scaffolded SicX sRNA in complex with C-di-GMP
+novel	9NAK_A	best prediction of a target without an earlier same-fold structure (AF3)	af3	0.52	0.742	True	0.44	RNA scaffold attached to tRNA
+novel	9NAK_A	best prediction of a target without an earlier same-fold structure (AF3)	boltz2	0.422	0.732	True	0.44	RNA scaffold attached to tRNA
+novel	9NAK_A	best prediction of a target without an earlier same-fold structure (AF3)	chai1	0.373	0.707	True	0.44	RNA scaffold attached to tRNA
+novel	9NAK_A	best prediction of a target without an earlier same-fold structure (AF3)	protenix	0.723	0.816	True	0.453	RNA scaffold attached to tRNA
+novel	9NAK_A	best prediction of a target without an earlier same-fold structure (AF3)	openfold3	0.524	0.769	True	0.453	RNA scaffold attached to tRNA
+pseudoknot	9G4J_A	native pseudoknot, highest mean TM	af3	0.639	0.727	True	0.772	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
+pseudoknot	9G4J_A	native pseudoknot, highest mean TM	boltz2	0.788	0.866	True	0.772	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
+pseudoknot	9G4J_A	native pseudoknot, highest mean TM	chai1	0.723	0.82	True	0.772	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
+pseudoknot	9G4J_A	native pseudoknot, highest mean TM	protenix	0.771	0.822	True	0.801	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
+pseudoknot	9G4J_A	native pseudoknot, highest mean TM	openfold3	0.763	0.826	True	0.801	"Group II intron assembly intermediate Domain 1 to 3 ""Fully open"" state"
