@@ -1,23 +1,34 @@
-# Brief 1: RNA co-folding benchmark
+# EteRNAliTy
 
-"Temporal, homology-stratified test of 2026 co-folding models" (Postic, M2 GENIOMHE RNA).
+**Temporal homology-stratified test of 2026 co-folding models**  
+*RNA Bioinformatics, M2 GENIOMHE-AI — Université Paris-Saclay*
+
+###### By [Bruno YOUNG DE CASTRO](https://github.com/zyrok12), [Akshay KHOKAN](https://github.com/crakshay1), [Rita RIZKALLAH](https://github.com/ritar18), [Georgy ZAOUK](https://github.com/georgyzaouk), [Phuoc Quyen LE](https://github.com/quyenlephuoc) & [Guillaume POSTIC](https://github.com/guipostic).
+
+-------
 
 We build a clean set of RNA chains from the PDB, pick 118 recent test targets (the MVP set), and
 predict them with AlphaFold 3, Boltz-2, Chai-1, Protenix and OpenFold3. Each prediction is scored
 against the experimental structure. The score is then related to how similar the target is to the
 structures each model could have trained on.
 
-**Results:** [results/comparison/final_results.md](results/comparison/final_results.md) summarises
+-------
+
+
+## Results 
+[This results file](results/comparison/final_results.md) summarises
 all five models and compares them. Each model's full report is in
-`results/<model>/<model>_results.md`. [results/comparison/robustness_results.md](results/comparison/robustness_results.md)
+`results/<model>/<model>_results.md`. [This file](results/comparison/robustness_results.md)
 adds the similarity curves with bootstrap intervals, lDDT, pseudoknot, Rfam and cutoff-rule
-breakdowns and five case studies. [docs/brief_coverage.md](docs/brief_coverage.md) maps every
+breakdowns and five case studies. Moreover, [this one](docs/brief_coverage.md) maps every
 requirement of the brief to where it is met (and what is not done). The probing-data check is in
-[supplementary/icshape/icshape_results.md](supplementary/icshape/icshape_results.md).
+[this supplementary results file](supplementary/icshape/icshape_results.md).
 
 **Status (2026-12-11):** all five models are run and scored. Each is judged only on the targets
 released after its own training cutoff: AF3 165, Boltz-2 127, Chai-1 183, Protenix and OpenFold3
 63 (184 targets in all). All 1,551 runs succeeded.
+
+-----------------------------------------------------
 
 ## Where things are
 
@@ -36,6 +47,9 @@ released after its own training cutoff: AF3 165, Boltz-2 127, Chai-1 183, Proten
 Large files (the data cache, raw predictions, weights, venvs) never go in git. They live under
 `BASE` on MyDocker (see `scripts/mydocker_env.sh`).
 
+-----------------------------------------------------
+
+
 ## Quick start (MyDocker)
 
 ```bash
@@ -47,6 +61,9 @@ bash scripts/setup_mydocker.sh          # once: pipeline venv, MMseqs2 / Inferna
 - **Data pipeline:** `bash scripts/run_data.sh`. This step is done; its results are in `results/`.
 - **A prediction model:** see [HOW_TO_RUN.md](HOW_TO_RUN.md). It covers
   `bash models/setup.sh <model>`, `bash models/run.sh <model>` and `bash models/status.sh <model>`.
+
+-----------------------------------------------------
+
 
 ## Data pipeline
 
