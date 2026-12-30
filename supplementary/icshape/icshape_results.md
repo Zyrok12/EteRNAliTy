@@ -312,3 +312,31 @@ $env:PYTHONPATH = "src"; python evaluation/icshape.py score     # needs rnapolis
 ```
 
 The scoring uses every model with a `results/<model>/scores.tsv`.
+
+
+<!-- BEGIN EteRNAliTy statistical supplement -->
+
+## 6. Chemical probing agreement on six shared RNAs
+
+![Mean probing AUC and mean difference from the experimental reference](figures/icshape_auc_comparison.png)
+
+**A.** AUC measures how well probing reactivity separates nucleotides classified as paired or unpaired. The dashed line marks chance discrimination (0.5). Mean AUC was 0.809 for Boltz-2, 0.804 for the experimental structure (Native), 0.789 for AF3 and 0.753 for Chai-1.
+
+**B.** For each RNA, the native AUC was subtracted from the predicted AUC. Positive values indicate greater agreement with probing data. Mean differences were +0.004 for Boltz-2, −0.016 for AF3 and −0.051 for Chai-1. The repeated bracket represents the same comparison because subtracting a common reference preserves paired differences.
+
+**Statistical tests.** The analysis used rounded AUCs for SL5, xrRNA1, mascRNA, TAR, RRE and tRNA-Leu. Conditions were averaged within each target, then variants within each RNA. Each RNA received equal weight. Two-sided exact paired sign tests excluded ties.
+
+| First | Second | First wins | Ties | Second wins | Raw p |
+|---|---|---:|---:|---:|---:|
+| Native | AF3 | 2 | 2 | 2 | 1.00000 |
+| Native | Boltz-2 | 2 | 2 | 2 | 1.00000 |
+| Native | Chai-1 | 5 | 0 | 1 | 0.21875 |
+| AF3 | Boltz-2 | 1 | 4 | 1 | 1.00000 |
+| AF3 | Chai-1 | 5 | 0 | 1 | 0.21875 |
+| Boltz-2 | Chai-1 | 6 | 0 | 0 | 0.03125 |
+
+The figure marks raw p < 0.05. The Boltz-2 versus Chai-1 comparison gives Holm-adjusted p = 0.1875 across six tests. Grouping TAR and RRE by their shared probing dataset gives five units and raw p = 0.0625. Treat the six-RNA result as exploratory.
+
+A separate exact Friedman permutation test compared the three prediction models only. The omnibus p-value was 0.01235 across six RNAs and 0.05556 across five probing datasets. These omnibus results are not the bracket labels.
+
+<!-- END EteRNAliTy statistical supplement -->

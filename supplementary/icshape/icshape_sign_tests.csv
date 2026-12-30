@@ -1,0 +1,7 @@
+first,second,n_non_tied,first_wins,second_wins,ties,p_unadjusted
+Native,AF3,4,2,2,2,1.0
+Native,Boltz-2,4,2,2,2,1.0
+Native,Chai-1,6,5,1,0,0.21875
+AF3,Boltz-2,2,1,1,4,1.0
+AF3,Chai-1,6,5,1,0,0.21875
+Boltz-2,Chai-1,6,6,0,0,0.03125

@@ -270,3 +270,49 @@ python evaluation/compare_models.py        # after each model's score, model_ana
 
 The base-pair, confidence, equal-similarity and same-target runtime numbers above were computed
 from `results/<model>/scores.tsv`, `base_pairs.tsv` and the run logs.
+
+
+<!-- BEGIN EteRNAliTy statistical supplement -->
+
+[Sequence clustering and statistical associations](../statistical_analysis/statistical_results.md)
+
+## 7. Total runtime and peak GPU memory
+
+![Full-run wall time and maximum GPU memory on a Tesla V100S](figures/runtime_peak_vram.png)
+
+Line length shows total wall time. Height shows the maximum GPU memory reported at any point in that framework's run. A horizontal segment does not imply constant memory usage. AF3 and OpenFold3 both peaked at 6.5 GB, so the shorter segment is dashed.
+
+Chai-1 had the highest recorded peak (13.4 GB) and longest total runtime (20.3 h for 183 targets). Boltz-2 had the lowest peak (6.2 GB). The 16 GB line is a reference. Runs used a 32 GB Tesla V100S and covered different numbers of targets.
+
+**Statistics.** Descriptive run summaries only. No time-resolved memory measurements or inferential tests are shown.
+
+## 8. Runtime on the same 63 targets
+
+![Total wall time for all five frameworks on identical targets](figures/runtime_shared_63.png)
+
+All frameworks generated 15 predictions per target on the same Tesla V100S. Bars show total hours in descending order. Chai-1 took 7.7 h, AF3 4.0 h, Boltz-2 3.8 h, Protenix 3.5 h and OpenFold3 2.0 h.
+
+**Statistics.** Descriptive totals only. Shared targets make the workloads more comparable than in Figure 7. Startup, compilation and seed handling differed between workflows, so timings apply to this setup.
+
+## 9. Paired comparisons of folding accuracy
+
+![Median TM-scores and paired Wilcoxon comparisons in the two cohorts](figures/wilcoxon_tm_scores.png)
+
+**A.** Across 118 shared targets, Boltz-2 had the highest median TM-score (0.43), followed by AF3 (0.37) and Chai-1 (0.32).
+
+**B.** Across 63 targets, Protenix had the highest median (0.49), followed by Boltz-2 (0.39), OpenFold3 (0.36), AF3 (0.33) and Chai-1 (0.33). Equal rounded medians do not establish equal performance.
+
+**Statistical tests.** Bars summarise medians. Paired Wilcoxon signed-rank tests use the differences between predictions for the same target. The following values come from the benchmark report. The plot applies no additional correction. Three stars denote reported p < 0.001.
+
+| Targets | Comparison | First model wins | Reported p |
+|---:|---|---:|---:|
+| 118 | Boltz-2 vs AF3 | 83 | 2 × 10⁻⁸ |
+| 118 | Boltz-2 vs Chai-1 | 102 | 5 × 10⁻¹⁵ |
+| 118 | AF3 vs Chai-1 | 72 | 9 × 10⁻⁴ |
+| 63 | Protenix vs each of the other four | 46–57 | 4 × 10⁻¹⁰ to 8 × 10⁻⁶ |
+| 63 | OpenFold3 vs Chai-1 | 43 | 8 × 10⁻⁴ |
+| 164 | AF3 vs Chai-1, extended comparison | 101 | 5 × 10⁻⁵ |
+
+The report supplied a range for the four Protenix comparisons. Individual values cannot be assigned from that range. The 164-target comparison uses a larger pair-specific cohort. An absent bracket does not establish equivalence. Closely related targets may reduce the effective sample size.
+
+<!-- END EteRNAliTy statistical supplement -->
